@@ -20,6 +20,7 @@ val DisplayFontFamily = PretendardFontFamily
 val BodyFontFamily = PretendardFontFamily
 
 // Reserved strictly for Latin editorial mottos (contains Latin glyphs only)
+// Latin-only serif (no Hangul glyphs): use only for English/Indonesian editorial lines.
 val EditorialSerifFamily = FontFamily(
     Font(R.font.cormorant_garamond, FontWeight.Normal),
     Font(R.font.cormorant_garamond, FontWeight.Medium),
