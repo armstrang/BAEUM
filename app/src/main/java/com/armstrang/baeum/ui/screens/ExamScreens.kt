@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.HanjiPaperTint
 import com.armstrang.baeum.ui.components.TtsUnavailableNotice
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -1115,7 +1116,7 @@ fun ActiveExamScreen(
                             color = if (extended.isDark) {
                                 extended.elevatedSurface.copy(alpha = 0.85f)
                             } else {
-                                Color(0xFFFDFBF6) // subtle Hanji paper tint in Light Mode
+                                HanjiPaperTint // subtle Hanji paper tint in Light Mode
                             },
                             border = BorderStroke(1.dp, extended.glassHighlightBorder)
                         ) {

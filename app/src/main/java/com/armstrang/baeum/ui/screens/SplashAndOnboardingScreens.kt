@@ -1,5 +1,10 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.SplashMottoAccent
+import com.armstrang.baeum.ui.theme.SplashMottoText
+import com.armstrang.baeum.ui.theme.SplashMottoShadow
+import com.armstrang.baeum.ui.theme.SplashMottoScrimBottom
+import com.armstrang.baeum.ui.theme.SplashMottoScrimTop
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -448,13 +453,13 @@ fun OnboardingScreen(
                 )
             }
             val mottoScrimBrush = androidx.compose.runtime.remember {
-                Brush.verticalGradient(listOf(Color(0x88080D1D), Color(0xCC0A0F22)))
+                Brush.verticalGradient(listOf(SplashMottoScrimTop, SplashMottoScrimBottom))
             }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(144.dp)
-                    .shadow(14.dp, mottoShape, ambientColor = Color(0x66000000))
+                    .shadow(14.dp, mottoShape, ambientColor = SplashMottoShadow)
                     .clip(mottoShape)
                     .border(
                         width = 1.dp,
@@ -495,7 +500,7 @@ fun OnboardingScreen(
                                     else -> "꾸준함이 실력이다"
                                 },
                                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                                color = Color(0xFFF6F7FD),
+                                color = SplashMottoText,
                                 textAlign = TextAlign.Center
                             )
                             Spacer(modifier = Modifier.height(6.dp))
@@ -509,7 +514,7 @@ fun OnboardingScreen(
                                     fontFamily = EditorialSerifFamily,
                                     fontSize = 18.sp
                                 ),
-                                color = Color(0xFFF6D38A),
+                                color = SplashMottoAccent,
                                 textAlign = TextAlign.Center
                             )
                         }
