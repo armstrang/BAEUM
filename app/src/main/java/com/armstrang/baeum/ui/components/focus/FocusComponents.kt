@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components.focus
 
+import com.armstrang.baeum.ui.components.FitText
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -113,10 +114,15 @@ fun NextStepHeroContent(
             )
         }
         Spacer(Modifier.height(18.dp))
+        val ctaLabel = bText(step.ctaEn, step.ctaId)
+        val spoken = "$ctaLabel: ${bText(step.titleEn, step.titleId)}. ${bText(step.reasonEn, step.reasonId)}"
         BaeumPrimaryButton(
-            text = bText(step.ctaEn, step.ctaId),
+            text = ctaLabel,
             onClick = onStart,
-            modifier = Modifier.fillMaxWidth(),
+            // TalkBack hears the whole next step on the button: "Start lesson: 6 Basic Vowels… Lesson 1 · ~3 min".
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = spoken },
             testTag = "home_next_step_cta"
         )
     }
@@ -148,8 +154,8 @@ private fun GoalRing(
             drawArc(color, -90f, 360f * animated, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(label, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = labelColor)
-            Text(bText("words", "kata"), style = MaterialTheme.typography.labelSmall, color = captionColor)
+            FitText(label, MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), labelColor, Modifier.padding(horizontal = 8.dp))
+            FitText(bText("words", "kata"), MaterialTheme.typography.labelSmall, captionColor, Modifier.padding(horizontal = 10.dp))
         }
     }
 }

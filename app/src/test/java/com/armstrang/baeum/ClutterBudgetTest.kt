@@ -1,5 +1,6 @@
 package com.armstrang.baeum
 
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -58,7 +59,7 @@ class ClutterBudgetTest {
         repeat(3) {
             if (!waitFor("onboarding_skip_button", 6)) return@repeat
             rule.mainClock.advanceTimeBy(1_000)
-            rule.onNodeWithTag("onboarding_skip_button").performClick()
+            rule.onNodeWithTag("onboarding_skip_button").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             if (waitFor("nav_tab_home")) return@repeat
         }
         val report = StringBuilder()

@@ -53,6 +53,14 @@ Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
 - Compose BOM 2024.09 → 2026.11.01 (Material3 1.5, `MotionScheme.expressive()`), compileSdk 37.
 - Reduced motion juga mengikuti pengaturan Android "Hapus animasi". Lihat `docs/MOTION.md`.
 
+### Fokus — "satu langkah berikutnya yang jelas"
+- **Beranda**: kartu *Langkah Berikutnya* dengan satu tombol utama (dipilih otomatis: ulas kartu jatuh tempo → pelajaran berikutnya → perbaiki kesalahan → target harian). Elemen yang bisa diklik di layar pertama 12 → 7, blok teks 39 → 14. Silabus, frasa harian, misi, Blitz, dan prakiraan pindah ke "Lainnya hari ini".
+- **Belajar**: kartu "Jalur kamu" + satu tombol Lanjutkan; chip jalur duplikat dihapus.
+- **Ujian**: ujian yang direkomendasikan sesuai tujuan onboarding tampil pertama; ujian lain di "Ujian lainnya"; ambang nilai dipindah ke dialog briefing.
+- **Progres**: ringkasan dulu; detail, grafik, kurikulum, dan stempel dalam bagian yang bisa dibuka.
+- Aksesibilitas: tombol utama dibacakan lengkap oleh TalkBack; label tidak terpotong di ukuran huruf 200%.
+- `ClutterBudgetTest` menjaga kepadatan tiap tab. Lihat `docs/FOCUS.md`.
+
 ### CI
 - Menambah `lintDebug`; GitHub Release & AAB bertanda tangan hanya dibuat dari tag `v*` atau jalan manual.
 

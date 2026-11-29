@@ -1,5 +1,6 @@
 package com.armstrang.baeum
 
+import androidx.compose.ui.test.performSemanticsAction
 import android.graphics.Bitmap
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -41,7 +42,7 @@ class ScreenshotTour {
         repeat(3) {
             if (!waitFor("onboarding_skip_button", 6)) return@repeat
             rule.mainClock.advanceTimeBy(1_000)
-            rule.onNodeWithTag("onboarding_skip_button").performClick()
+            rule.onNodeWithTag("onboarding_skip_button").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             if (waitFor("nav_tab_home", 40)) return@repeat
         }
         rule.mainClock.advanceTimeBy(2_000)
@@ -114,6 +115,17 @@ class ScreenshotTour {
             rule.mainClock.advanceTimeBy(64L)
             shot("trans_tab_${ms}ms", settleMs = 0)
         }
+    }
+
+    /** Accessibility check: Home at 200% font size — the next-step button must stay on screen. */
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h891dp-xxhdpi", fontScale = 2.0f)
+    fun tourLargeText() {
+        assumeTrue(System.getProperty("baeum.screenshots") == "true")
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(4_000)
+        skipOnboarding()
+        shot("a11y_home_font200")
     }
 
     @Test

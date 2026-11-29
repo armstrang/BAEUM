@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.navigation
 
+import com.armstrang.baeum.ui.components.FitText
 import kotlin.math.roundToInt
 import androidx.compose.runtime.derivedStateOf
 import com.armstrang.baeum.ui.theme.Motion
@@ -350,13 +351,12 @@ internal fun SeoulFloatingGlassDock(
                                     )
                                 }
                                 Spacer(modifier = Modifier.height(2.dp))
-                                Text(
+                                FitText(
                                     text = tabLabel,
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                                     ),
-                                    color = contentTint,
-                                    maxLines = 1
+                                    color = contentTint
                                 )
                             }
                         }

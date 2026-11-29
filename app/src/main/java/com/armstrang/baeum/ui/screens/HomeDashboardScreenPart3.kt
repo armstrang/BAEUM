@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.FitText
 import com.armstrang.baeum.ui.motion.sharedContainer
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.components.DojangSeal
@@ -122,11 +123,10 @@ internal fun QuickStudioPebble(
         ) {
             DojangSeal(icon = icon, accent = accent, size = 48.dp, iconSize = 24.dp, contentDescription = null)
             Spacer(modifier = Modifier.height(9.dp))
-            Text(
+            FitText(
                 text = label,
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }
