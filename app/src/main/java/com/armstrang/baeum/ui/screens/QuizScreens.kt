@@ -399,7 +399,7 @@ fun ActiveQuizScreen(
                 BaeumPrimaryButton(text = bText("Practice again", "Latihan lagi"), onClick = onRestart, testTag = "quiz_restart_button")
                 BaeumSecondaryButton(text = bText("Back to Quiz Center", "Kembali ke Pusat Kuis"), onClick = onBack)
             } else {
-                val q = state.currentQuestion!!
+                val q = state.currentQuestion ?: return
                 val answeredCount = state.telemetry.size
                 val runningAcc = if (answeredCount == 0) 0 else ((state.correctCount.toFloat() / answeredCount) * 100f).toInt()
 

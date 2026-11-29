@@ -357,8 +357,8 @@ fun HangulWritingScreen(
                 }
             }
 
-            if (evaluation != null) {
-                val res = evaluation!!
+            val res = evaluation
+            if (res != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 SeoulCard(
                     modifier = Modifier.fillMaxWidth(),

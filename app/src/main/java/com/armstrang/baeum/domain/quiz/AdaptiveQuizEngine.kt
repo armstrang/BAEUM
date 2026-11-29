@@ -577,9 +577,9 @@ object AdaptiveQuizEngine {
             }
         }
 
-        return candidates.mapIndexed { idx, (vocab, syllable) ->
-            val batchimChar = HangulUnicodeEngine.getBatchim(syllable)!!
-            val correctSound = batchimSounds[batchimChar]!!
+        return candidates.mapIndexedNotNull { idx, (vocab, syllable) ->
+            val batchimChar = HangulUnicodeEngine.getBatchim(syllable) ?: return@mapIndexedNotNull null
+            val correctSound = batchimSounds[batchimChar] ?: return@mapIndexedNotNull null
             val distractors = allSoundLabels.filter { it != correctSound }.shuffled(rng).take(3)
             val options = (distractors + correctSound).shuffled(rng)
             val diff = if (batchimChar in COMPLEX_BATCHIM_CHARS) 2 else 1

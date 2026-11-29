@@ -688,7 +688,7 @@ fun ActiveExamScreen(
     var hasTriggeredAutoSubmit by remember(session.startedAtEpochMs) { mutableStateOf(false) }
 
     // Speaking per-task phase timer state (Prep -> Speak)
-    val q = session.currentQuestion!!
+    val q = session.currentQuestion ?: return
     var speakingPhase by remember(q.id) { mutableStateOf("IDLE") } // IDLE, PREP, SPEAK
     var speakingPhaseSec by remember(q.id) { mutableIntStateOf(q.prepSeconds) }
 
