@@ -4,7 +4,7 @@
 
 | Metric | Before | After | How |
 |---|---|---|---|
-| Release AAB | 13.9 MB | **8.4 MB** (−40%) | `bundleRelease`, R8 on |
+| Release AAB | 13.9 MB | **8.4 MB** (−40%); **9.0 MB** after Compose BOM 2026.11 + Material3 1.5 (newer libraries) | `bundleRelease`, R8 on |
 | Pretendard fonts (4 weights) | 6.2 MB | **1.66 MB** | `tools/subset_fonts.py` (Latin + KS X 1001 2,350 hangul + jamo + every char the app uses); `FontCoverageTest` |
 | Banner images | 2.5 MB JPEG (1376 px) | **153 KB WebP** (1080 px) | visually identical |
 | Full-screen backdrop redraws | 60 fps forever, every screen | **8 fps**, paused when not resumed, off in Reduced motion / Battery Saver | code |

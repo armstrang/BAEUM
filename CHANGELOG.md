@@ -41,6 +41,18 @@ Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
 - Splash Android 12+ memakai logo 배; `reportFullyDrawn()`.
 - Modul Baseline Profile + Macrobenchmark dan job CI emulator. Lihat `docs/PERF_REPORT.md`.
 
+### Soft Atelier — bentuk rounded & motion berbasis fisika
+- **Semua sudut kini lembut**: `SoftShape` dengan *corner smoothing*; 12 radius acak → 5 token (Pill/32/24/18/12) + Seal. 141 sudut dimigrasi.
+- **Semua animasi berbasis spring**: 150 `tween` → token Motion (spatial/effects/celebrate); keluar lebih cepat dari masuk.
+- Indikator dock meluncur & berubah bentuk; ikon tab memudar ke versi duotone.
+- **Container transform**: alat di Beranda & kartu jalur di Belajar "mekar" menjadi layarnya.
+- Masuk/kembali halaman memakai shared-axis Z + *predictive back* (Android 14+).
+- Jawaban kuis: warna hasil menyebar dari titik jari; jawaban benar sedikit "pop".
+- ★★★: cap dojang emas (bentuk M3 Expressive) jatuh dengan pegas + getar konfirmasi.
+- Daftar kosakata beranimasi; empty state dengan seal mengambang.
+- Compose BOM 2024.09 → 2026.11.01 (Material3 1.5, `MotionScheme.expressive()`), compileSdk 37.
+- Reduced motion juga mengikuti pengaturan Android "Hapus animasi". Lihat `docs/MOTION.md`.
+
 ### CI
 - Menambah `lintDebug`; GitHub Release & AAB bertanda tangan hanya dibuat dari tag `v*` atau jalan manual.
 
