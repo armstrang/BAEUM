@@ -55,22 +55,29 @@
 
 ## Fix status — branch `fix/audit-beta-5` (v0.1-beta-5)
 
-Verified locally: `testDebugUnitTest` **64/64 pass**, `lintDebug` **0 errors**, `assembleDebug` and a signed `bundleRelease` (R8 on, throwaway key) build OK (AAB 14.3 MB).
+Verified locally: `testDebugUnitTest` **67/67 pass**, `lintDebug` **0 errors**, `assembleDebug` and a signed `bundleRelease` (R8 on, throwaway key) build OK (AAB 13.9 MB).
 
 | ID | Status | Notes |
 |---|---|---|
 | A-01, A-02 | ✅ Fixed | No destructive fallback; `1.json` committed; `RoomSchemaGuardTest` |
 | A-03 | ✅ Fixed | Backup = database + sharedpref + datastore only |
 | A-04 | ✅ Fixed | "Authentic/Official" removed from UI + README; non-affiliation notice in Exam Center |
-| A-05 | ✅ Fixed (TTS) / ⏸ strings | Bilingual notice + install button. Moving all UI strings to `strings.xml` is **not done**: the app switches EN/ID in-app via `LocalBaeumLang`, so a resource migration also needs per-app locales (AppCompat) — separate project |
+| A-05 | ✅ Fixed | Bilingual TTS notice + install button. Resource strings now follow the in-app language (`ProvideInAppLanguageResources`), `values-in` added, `locales_config` declared. In-app copy intentionally stays in `bText(en, id)` (already live-switching; moving ~1,000 literals to XML adds risk without user-visible gain) |
 | A-06 | ✅ Fixed | Lint in CI; releases only from `v*` tags / manual run |
 | A-07 | ✅ Fixed | Consistent FSRS-5 + golden tests |
 | A-08 | ✅ Fixed | EPS/Speaking bands labeled estimate; sources documented |
-| A-09 | 🟡 Partial | 13 files split mechanically (`*PartN.kt`). Still large: single long composables (e.g. `BeginnerSyllabusScreenPart4.kt` 1.4k lines), `BaeumViewModel.kt` (1.5k), data catalogs. Need hand refactoring + device testing |
+| A-09 | 🟡 Mostly | 13 files split; `ExamSessionController` + UI models extracted from `BaeumViewModel` (1,534 → 1,341 lines, same API). Still long: a few single composables (e.g. lesson player ~1.3k lines) and data catalogs — splitting those safely needs on-device testing |
 | A-10 | ✅ Fixed | Package `com.armstrang.baeum`; R8 rules updated |
 | A-11 | ✅ Fixed | 0 `Color(0x…)` left in screens; core text colors ≥ 4.5:1 |
 | A-12 | ✅ Fixed | All IconButtons were already labeled; Hangul text tagged `ko-KR`; exam options use radio semantics |
 | A-13 | ✅ Fixed | UI/quiz `!!` removed; ThreadLocal `get()!!` kept (safe) |
 | A-14 | ✅ Fixed | v0.1-beta-5, README, CHANGELOG |
 | A-15 | ✅ Fixed | Unused Outfit/Plus Jakarta removed; serif is Latin-only text |
-| A-16 | ⏸ Not done | Generating a Baseline Profile needs an emulator/device (no KVM here). Library profiles (Compose) already ship via profileinstaller |
+| A-16 | ⏸ Blocked | A Baseline Profile must be generated on an emulator/device; this sandbox has no KVM. Compose library profiles already ship via profileinstaller. Next step: add a `:baselineprofile` module and run it in CI on an emulator |
+
+### UI/UX pass (ui-ux-pro-max checklist + Robolectric screenshot tour, EN/ID, dark/light)
+- Launcher icon rebuilt as vector (adaptive + monochrome themed icon); notification icon uses the same "배" + sparkle mark.
+- `BaeumIcons` registry; distinct icons for Words/Cards/Quiz/Grammar; emoji-as-icons replaced with vector `IconLabel`.
+- Onboarding radio semantics; home time-of-day pill matches greeting; track chips no longer truncated (48dp).
+- Uniform level notation on exam cards; Progress readiness copy localized.
+- `ScreenshotTour` (dev-only): `./gradlew testDebugUnitTest -Pbaeum.screenshots=true --tests '*ScreenshotTour*'` → `app/build/screenshots/`.
