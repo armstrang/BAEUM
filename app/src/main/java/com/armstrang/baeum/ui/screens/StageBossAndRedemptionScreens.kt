@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -567,7 +568,7 @@ fun StageBossScreen(
                                             )
                                             Spacer(modifier = Modifier.height(10.dp))
                                             Text(
-                                                text = q.stimulusKo,
+                                                text = korean(q.stimulusKo),
                                                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
                                                 color = MaterialTheme.colorScheme.onSurface,
                                                 textAlign = TextAlign.Center
@@ -1028,7 +1029,7 @@ fun MistakeRedemptionScreen(
                                 )
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
-                                    text = chk.stimulusKo,
+                                    text = korean(chk.stimulusKo),
                                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )

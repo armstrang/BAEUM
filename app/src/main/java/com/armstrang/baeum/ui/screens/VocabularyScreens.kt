@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.korean
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -310,7 +311,7 @@ fun VocabularyLibraryScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = word.hangul,
+                                    text = korean(word.hangul),
                                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -347,7 +348,7 @@ fun VocabularyLibraryScreen(
                         }
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = word.exampleKo,
+                            text = korean(word.exampleKo),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -420,7 +421,7 @@ fun WordDetailScreen(
                 contentPadding = PaddingValues(vertical = 26.dp, horizontal = 20.dp)
             ) {
                 Text(
-                    text = word.hangul,
+                    text = korean(word.hangul),
                     style = MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
@@ -536,7 +537,7 @@ fun WordDetailScreen(
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = word.exampleKo,
+                    text = korean(word.exampleKo),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )

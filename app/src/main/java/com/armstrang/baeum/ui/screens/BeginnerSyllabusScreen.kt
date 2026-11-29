@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -1235,7 +1236,7 @@ fun BeginnerLessonScreen(
                                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                                 ) {
                                                     Text(
-                                                        text = card.hangul,
+                                                        text = korean(card.hangul),
                                                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
                                                         color = MaterialTheme.colorScheme.onSurface
                                                     )
@@ -1685,7 +1686,7 @@ fun BeginnerLessonScreen(
                                                         color = extended.mint
                                                     )
                                                     Text(
-                                                        text = exercise.fullSentenceKo,
+                                                        text = korean(exercise.fullSentenceKo),
                                                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                                                         color = MaterialTheme.colorScheme.onSurface
                                                     )
@@ -1928,7 +1929,7 @@ fun BeginnerLessonScreen(
                                             )
                                             Spacer(modifier = Modifier.height(14.dp))
                                             Text(
-                                                text = q.stimulusKo,
+                                                text = korean(q.stimulusKo),
                                                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
                                                 color = MaterialTheme.colorScheme.onSurface,
                                                 textAlign = TextAlign.Center

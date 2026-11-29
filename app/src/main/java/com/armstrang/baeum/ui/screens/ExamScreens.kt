@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
+import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HanjiPaperTint
 import com.armstrang.baeum.ui.components.TtsUnavailableNotice
 import androidx.activity.compose.BackHandler
@@ -1103,7 +1106,7 @@ fun ActiveExamScreen(
             ) { (_, activeQ) ->
                 SeoulCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = activeQ.instructionKo,
+                        text = korean(activeQ.instructionKo),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -1400,7 +1403,11 @@ fun ActiveExamScreen(
                             .fillMaxWidth()
                             .defaultMinSize(minHeight = 56.dp)
                             .clip(RoundedCornerShape(16.dp))
-                            .clickable { onSelectOption(q.id, idx) }
+                            .selectable(
+                                selected = isSelected,
+                                role = Role.RadioButton,
+                                onClick = { onSelectOption(q.id, idx) }
+                            )
                             .testTag("exam_opt_$idx"),
                         shape = RoundedCornerShape(16.dp),
                         color = containerBg,
@@ -2166,7 +2173,7 @@ fun ExamReportScreen(
                                         )
                                         Spacer(modifier = Modifier.height(3.dp))
                                         Text(
-                                            text = q.audioTranscriptKo,
+                                            text = korean(q.audioTranscriptKo),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
@@ -2228,7 +2235,7 @@ fun ExamReportScreen(
                                             )
                                             Spacer(modifier = Modifier.height(3.dp))
                                             Text(
-                                                text = q.modelAnswerKo,
+                                                text = korean(q.modelAnswerKo),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )

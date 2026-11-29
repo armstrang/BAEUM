@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HeroScrimLight
 import com.armstrang.baeum.ui.theme.HeroScrimDark
 import com.armstrang.baeum.ui.theme.HeroScrimNight
@@ -1065,7 +1066,7 @@ private fun DailySeoulSparkCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = spark.hangul,
+                    text = korean(spark.hangul),
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -1114,7 +1115,7 @@ private fun DailySeoulSparkCard(
                 )
                 if (spark.exampleKo.isNotBlank()) {
                     Text(
-                        text = spark.exampleKo,
+                        text = korean(spark.exampleKo),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                         color = MaterialTheme.colorScheme.onSurface
                     )

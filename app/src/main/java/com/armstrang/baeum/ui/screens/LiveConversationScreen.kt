@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.korean
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
@@ -258,7 +259,7 @@ fun LiveConversationScreen(
                         }
                     }
                     Text(
-                        text = currentPrompt.promptKo,
+                        text = korean(currentPrompt.promptKo),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface
                     )

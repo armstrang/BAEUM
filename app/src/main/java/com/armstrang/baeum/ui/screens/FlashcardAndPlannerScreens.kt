@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.korean
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -645,7 +646,7 @@ fun SmartFlashcardScreen(
                                 Spacer(modifier = Modifier.height(24.dp))
 
                                 Text(
-                                    text = card.hangul,
+                                    text = korean(card.hangul),
                                     style = MaterialTheme.typography.displayLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     textAlign = TextAlign.Center,
@@ -738,7 +739,7 @@ fun SmartFlashcardScreen(
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
                                                 Text(
-                                                    text = card.exampleKo,
+                                                    text = korean(card.exampleKo),
                                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                                                     color = MaterialTheme.colorScheme.onSurface,
                                                     textAlign = TextAlign.Center
