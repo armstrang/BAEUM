@@ -1,0 +1,7 @@
+com.armstrang.baeum.baselineprofile-pngs-0 /home/claude/baeum/baselineprofile/build/generated/res/pngs/benchmarkRelease
+com.armstrang.baeum.baselineprofile-updated_navigation_xml-1 /home/claude/baeum/baselineprofile/build/generated/updated_navigation_xml/benchmarkRelease
+com.armstrang.baeum.baselineprofile-packageBenchmarkReleaseResources-2 /home/claude/baeum/baselineprofile/build/intermediates/incremental/benchmarkRelease/packageBenchmarkReleaseResources/merged.dir
+com.armstrang.baeum.baselineprofile-packageBenchmarkReleaseResources-3 /home/claude/baeum/baselineprofile/build/intermediates/incremental/benchmarkRelease/packageBenchmarkReleaseResources/stripped.dir
+com.armstrang.baeum.baselineprofile-benchmarkRelease-4 /home/claude/baeum/baselineprofile/build/intermediates/merged_res/benchmarkRelease/mergeBenchmarkReleaseResources
+com.armstrang.baeum.baselineprofile-benchmarkRelease-5 /home/claude/baeum/baselineprofile/src/benchmarkRelease/res
+com.armstrang.baeum.baselineprofile-main-6 /home/claude/baeum/baselineprofile/src/main/res

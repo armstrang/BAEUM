@@ -4,16 +4,16 @@
 -keepattributes Signature, InnerClasses, EnclosingMethod, RuntimeVisibleAnnotations, *Annotation*
 -keep class kotlin.Metadata { *; }
 
--keep class com.example.data.repository.BaeumBackupPayload { *; }
--keep class com.example.data.repository.EngagementBackup { *; }
--keep class com.example.data.repository.VocabProgressBackup { *; }
--keep class com.example.data.repository.DailyStudyBackup { *; }
--keep class com.example.data.repository.QuizRecordBackup { *; }
--keep class com.example.data.repository.SpeakingSessionBackup { *; }
--keep class com.example.data.repository.ExamAttemptBackup { *; }
--keep class com.example.data.repository.GrammarBookmarkBackup { *; }
--keep class com.example.data.repository.ReviewLogBackup { *; }
--keep class com.example.data.repository.*JsonAdapter { *; }
+-keep class com.armstrang.baeum.data.repository.BaeumBackupPayload { *; }
+-keep class com.armstrang.baeum.data.repository.EngagementBackup { *; }
+-keep class com.armstrang.baeum.data.repository.VocabProgressBackup { *; }
+-keep class com.armstrang.baeum.data.repository.DailyStudyBackup { *; }
+-keep class com.armstrang.baeum.data.repository.QuizRecordBackup { *; }
+-keep class com.armstrang.baeum.data.repository.SpeakingSessionBackup { *; }
+-keep class com.armstrang.baeum.data.repository.ExamAttemptBackup { *; }
+-keep class com.armstrang.baeum.data.repository.GrammarBookmarkBackup { *; }
+-keep class com.armstrang.baeum.data.repository.ReviewLogBackup { *; }
+-keep class com.armstrang.baeum.data.repository.*JsonAdapter { *; }
 
 # Keep Room entities & generated database implementations
 -keep class * extends androidx.room.RoomDatabase

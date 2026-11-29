@@ -6,18 +6,19 @@ plugins {
   alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
+  alias(libs.plugins.androidx.baselineprofile)
 }
 
 android {
-  namespace = "com.example"
-  compileSdk { version = release(36) { minorApiLevel = 1 } }
+  namespace = "com.armstrang.baeum"
+  compileSdk { version = release(37) }
 
   defaultConfig {
     applicationId = "com.armstrang.baeum"
     minSdk = 24
     targetSdk = 36
-    versionCode = 4
-    versionName = "0.1-beta-4"
+    versionCode = 5
+    versionName = "0.1-beta-5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -67,7 +68,16 @@ android {
     compose = true
     buildConfig = true
   }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      all {
+        // Dev-only screenshot tour: ./gradlew testDebugUnitTest -Pbaeum.screenshots=true --tests '*ScreenshotTour*'
+        it.systemProperty("baeum.screenshots", project.findProperty("baeum.screenshots") ?: "false")
+        it.systemProperty("baeum.screenshotDir", layout.buildDirectory.dir("screenshots").get().asFile.absolutePath)
+      }
+    }
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
@@ -111,6 +121,8 @@ dependencies {
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.navigation.compose)
+  implementation(libs.androidx.profileinstaller)
+  "baselineProfile"(project(":baselineprofile"))
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   // implementation(libs.coil.compose)

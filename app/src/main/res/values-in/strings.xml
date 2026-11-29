@@ -1,0 +1,14 @@
+<resources>
+    <string name="brand_tagline">Perjalananmu menuju bahasa Korea.</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_learn">Belajar</string>
+    <string name="nav_speak">Bicara</string>
+    <string name="nav_exam">Ujian</string>
+    <string name="nav_progress">Progres</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_settings">Buka pengaturan</string>
+    <string name="cd_audio_play">Putar pelafalan Korea</string>
+    <string name="cd_bookmark">Tandai / hapus tanda</string>
+    <string name="cd_mic_record">Rekam ucapan bahasa Korea</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+</resources>

@@ -1,0 +1,73 @@
+name: Baseline Profile & Benchmarks
+
+# Generates the Baseline/Startup Profile on an emulator, commits it to a PR branch,
+# and runs Macrobenchmarks (cold start + scroll jank). Manual + weekly; not on every PR.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 19 * * 0" # Sundays 19:17 UTC
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Debug keystore for local signing
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Generate Baseline Profile + run Macrobenchmarks
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            gradle :app:generateBaselineProfile -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile --no-daemon
+            gradle :baselineprofile:connectedBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=Macrobenchmark -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR --no-daemon || true
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: macrobenchmark-results
+          path: baselineprofile/build/outputs/connected_android_test_additional_output/**/*.json
+          if-no-files-found: warn
+
+      - name: Open PR with updated profile
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- app/src/release/generated app/src/main/generated 2>/dev/null && [ -z "$(git status --porcelain app/src)" ]; then
+            echo "Profile unchanged"; exit 0
+          fi
+          BRANCH="chore/baseline-profile-${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add app/src
+          git commit -m "chore(perf): regenerate Baseline/Startup Profile"
+          git push origin "$BRANCH"
+          gh pr create --title "chore(perf): regenerate Baseline Profile" --body "Generated on API 34 emulator. Benchmark JSON is attached to the workflow run." --base "${{ github.ref_name }}"

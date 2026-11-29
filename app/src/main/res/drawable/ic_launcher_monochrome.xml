@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon (Android 13+) layer: single color, same geometry as the foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="0.8" android:strokeLineJoin="round" android:pathData="M40.22 39.15H34.81V66.77H51.12V39.15H45.8V48.39H40.22ZM40.22 62.17V52.89H45.8V62.17ZM69.19 35.5H63.69V51.13H60V36.09H54.55V74.61H60V55.82H63.69V76.5H69.19Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M70.59,32.50L71.30,36.38L75.19,37.10L71.30,37.82L70.59,41.70L69.87,37.82L65.99,37.10L69.87,36.38Z" />
+</vector>

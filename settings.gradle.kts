@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "Baeum"
 
 include(":app")
+include(":baselineprofile")
