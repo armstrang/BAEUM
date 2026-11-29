@@ -1,6 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
-import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CheckCircle
 import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
@@ -27,15 +29,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -170,7 +163,7 @@ fun MistakeRedemptionScreen(
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.CheckCircle,
+                                imageVector = Icons.Rounded.CheckCircle,
                                 contentDescription = null,
                                 tint = extended.mint,
                                 modifier = Modifier.size(44.dp)
@@ -284,7 +277,7 @@ fun MistakeRedemptionScreen(
                                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                                     ) {
                                                         Text(tok, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold))
-                                                        Icon(Icons.Filled.Close, contentDescription = null, modifier = Modifier.size(13.dp))
+                                                        Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(13.dp))
                                                     }
                                                 }
                                             }
@@ -294,7 +287,7 @@ fun MistakeRedemptionScreen(
                                 if (wrongFlag) {
                                     Spacer(modifier = Modifier.height(8.dp))
                                     IconLabel(
-                                        icon = Icons.Filled.Lightbulb,
+                                        icon = Icons.Rounded.Lightbulb,
                                         text = bText(ex.hintEn, ex.hintId),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = extended.gold
@@ -394,7 +387,7 @@ fun MistakeRedemptionScreen(
                                 if (wrongOpt != null) {
                                     Spacer(modifier = Modifier.height(8.dp))
                                     IconLabel(
-                                        icon = Icons.Filled.Lightbulb,
+                                        icon = Icons.Rounded.Lightbulb,
                                         text = bText(chk.explanationEn, chk.explanationId),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = extended.gold

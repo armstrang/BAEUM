@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.armstrang.baeum.ui.theme.BaeumIcons
 import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HeroScrimLight
@@ -40,24 +43,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.NightsStay
-import androidx.compose.material.icons.filled.Psychology
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Style
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -353,7 +338,7 @@ fun HomeDashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.LocalFireDepartment,
+                                    imageVector = HanjiIcons.Streak,
                                     contentDescription = bText("Study streak", "Runtutan belajar"),
                                     tint = streakText,
                                     modifier = Modifier.size(15.dp)
@@ -388,7 +373,7 @@ fun HomeDashboardScreen(
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Schedule,
+                                    imageVector = Icons.Rounded.Schedule,
                                     contentDescription = null,
                                     tint = dueIconTint,
                                     modifier = Modifier.size(13.dp)
@@ -681,7 +666,7 @@ fun HomeDashboardScreen(
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                     contentDescription = bText("Open review planner", "Buka perencana ulasan"),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(16.dp)

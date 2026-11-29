@@ -1,7 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Extension
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Bolt
 import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
@@ -28,15 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -222,7 +213,7 @@ fun StageBossScreen(
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.Timer,
+                                imageVector = HanjiIcons.Timer,
                                 contentDescription = null,
                                 tint = timerAccent,
                                 modifier = Modifier.size(15.dp)
@@ -250,7 +241,7 @@ fun StageBossScreen(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.LocalFireDepartment,
+                                imageVector = HanjiIcons.Streak,
                                 contentDescription = null,
                                 tint = extended.gold,
                                 modifier = Modifier.size(14.dp)
@@ -296,7 +287,7 @@ fun StageBossScreen(
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             IconLabel(
-                                                icon = Icons.Filled.Headphones,
+                                                icon = HanjiIcons.Listen,
                                                 text = bText("LISTENING ROUND", "RONDE DENGAR"),
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     letterSpacing = 1.4.sp,
@@ -322,7 +313,7 @@ fun StageBossScreen(
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                                    imageVector = HanjiIcons.Audio,
                                                     contentDescription = bText("Play Korean audio", "Putar audio Korea"),
                                                     tint = primary,
                                                     modifier = Modifier.size(30.dp)
@@ -403,7 +394,7 @@ fun StageBossScreen(
                                         contentPadding = PaddingValues(20.dp)
                                     ) {
                                         IconLabel(
-                                            icon = Icons.Filled.Extension,
+                                            icon = HanjiIcons.Cards,
                                             text = bText("BOSS SENTENCE BUILD", "SUSUN KALIMAT BOS"),
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 letterSpacing = 1.4.sp,
@@ -555,7 +546,7 @@ fun StageBossScreen(
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
                                             IconLabel(
-                                                icon = Icons.Filled.Bolt,
+                                                icon = Icons.Rounded.Bolt,
                                                 text = bText("RAPID BOSS CHECK", "CEK KILAT BOS"),
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     letterSpacing = 1.4.sp,

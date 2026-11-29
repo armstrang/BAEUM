@@ -58,7 +58,7 @@ import com.armstrang.baeum.ui.theme.bText
 import com.armstrang.baeum.ui.theme.isIndonesian
 import com.armstrang.baeum.ui.theme.tactileClickable
 
-internal val PathwayEmblemShape = RoundedCornerShape(18.dp)
+internal val PathwayEmblemShape: androidx.compose.ui.graphics.Shape = com.armstrang.baeum.ui.components.SquircleShape
 
 internal val TrackChipShape = RoundedCornerShape(12.dp)
 

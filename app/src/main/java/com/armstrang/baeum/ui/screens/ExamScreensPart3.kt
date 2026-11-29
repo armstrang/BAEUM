@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import com.armstrang.baeum.ui.components.korean
@@ -38,16 +40,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Flag
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -250,7 +242,7 @@ internal fun OmrAnswerSheetDialog(
                         onClick = onDismiss,
                         modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                     ) {
-                        Icon(Icons.Filled.Close, contentDescription = bText("Close", "Tutup"))
+                        Icon(Icons.Rounded.Close, contentDescription = bText("Close", "Tutup"))
                     }
                 }
 
@@ -358,7 +350,7 @@ internal fun OmrAnswerSheetDialog(
                                             )
                                             if (isLocked) {
                                                 Icon(
-                                                    imageVector = Icons.Filled.Lock,
+                                                    imageVector = HanjiIcons.Lock,
                                                     contentDescription = null,
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(14.dp)
@@ -366,7 +358,7 @@ internal fun OmrAnswerSheetDialog(
                                             }
                                             if (isFlag) {
                                                 Icon(
-                                                    imageVector = Icons.Filled.Flag,
+                                                    imageVector = HanjiIcons.Flag,
                                                     contentDescription = null,
                                                     tint = extended.gold,
                                                     modifier = Modifier.size(14.dp)

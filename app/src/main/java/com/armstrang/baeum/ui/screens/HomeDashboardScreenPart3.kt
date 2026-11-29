@@ -1,5 +1,9 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.DojangSeal
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HeroScrimLight
 import com.armstrang.baeum.ui.theme.HeroScrimDark
@@ -39,24 +43,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.NightsStay
-import androidx.compose.material.icons.filled.Psychology
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Style
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -118,9 +104,6 @@ internal fun QuickStudioPebble(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val iconBgBrush = remember(accent) {
-        Brush.verticalGradient(listOf(accent.copy(alpha = 0.24f), accent.copy(alpha = 0.10f)))
-    }
     BaeumGlassCard(
         modifier = modifier.testTag(testTag),
         style = BaeumGlassStyle.SUBTLE,
@@ -132,27 +115,7 @@ internal fun QuickStudioPebble(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(42.dp)
-                    .shadow(
-                        elevation = 8.dp,
-                        shape = CircleShape,
-                        ambientColor = accent.copy(alpha = 0.35f),
-                        spotColor = accent.copy(alpha = 0.35f)
-                    )
-                    .clip(CircleShape)
-                    .background(iconBgBrush)
-                    .border(1.dp, accent.copy(alpha = 0.42f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = label,
-                    tint = accent,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+            DojangSeal(icon = icon, accent = accent, size = 48.dp, iconSize = 24.dp, contentDescription = null)
             Spacer(modifier = Modifier.height(9.dp))
             Text(
                 text = label,
@@ -243,7 +206,7 @@ internal fun SeoulHeroRankAndRhythmStrip(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Shield,
+                    imageVector = HanjiIcons.Shield,
                     contentDescription = bText("Streak shields", "Perisai runtutan"),
                     tint = extended.mint,
                     modifier = Modifier.size(13.dp)
@@ -303,7 +266,7 @@ internal fun SeoulHeroRankAndRhythmStrip(
                                 )
                             } else if (bead.isShielded) {
                                 Icon(
-                                    imageVector = Icons.Filled.Shield,
+                                    imageVector = HanjiIcons.Shield,
                                     contentDescription = null,
                                     tint = extended.mint,
                                     modifier = Modifier.size(10.dp)
@@ -366,7 +329,7 @@ internal fun DailySeoulSparkCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Filled.AutoAwesome,
+                    imageVector = HanjiIcons.Xp,
                     contentDescription = null,
                     tint = if (isCompleted) extended.mint else extended.gold,
                     modifier = Modifier.size(16.dp)
@@ -430,7 +393,7 @@ internal fun DailySeoulSparkCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                    imageVector = HanjiIcons.Audio,
                     contentDescription = bText("Listen to Daily Spark", "Dengar Percikan Harian"),
                     tint = primary,
                     modifier = Modifier.size(20.dp)
@@ -551,7 +514,7 @@ internal fun SeoulBlitzLaunchCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Bolt,
+                    imageVector = Icons.Rounded.Bolt,
                     contentDescription = null,
                     tint = gold,
                     modifier = Modifier.size(26.dp)
@@ -591,7 +554,7 @@ internal fun SeoulBlitzLaunchCard(
                 )
             }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = bText("Play 60s Seoul Blitz", "Main 60d Seoul Blitz"),
                 tint = gold,
                 modifier = Modifier.size(24.dp)

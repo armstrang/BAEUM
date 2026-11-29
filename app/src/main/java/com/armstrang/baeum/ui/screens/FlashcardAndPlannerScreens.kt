@@ -1,5 +1,9 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Swipe
+import androidx.compose.material.icons.automirrored.rounded.Undo
 import com.armstrang.baeum.ui.components.korean
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -39,10 +43,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Swipe
-import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -185,7 +185,7 @@ fun SmartFlashcardScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.Undo,
+                                imageVector = Icons.AutoMirrored.Rounded.Undo,
                                 contentDescription = bText("Undo last rating", "Batalkan penilaian terakhir"),
                                 tint = extended.gold,
                                 modifier = Modifier.size(20.dp)
@@ -635,7 +635,7 @@ fun SmartFlashcardScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                            imageVector = HanjiIcons.Audio,
                                             contentDescription = stringResource(R.string.cd_audio_play),
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(20.dp)
@@ -675,7 +675,7 @@ fun SmartFlashcardScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.TouchApp,
+                                            imageVector = Icons.Rounded.TouchApp,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
                                             modifier = Modifier.size(16.dp)
@@ -759,7 +759,7 @@ fun SmartFlashcardScreen(
                                             horizontalArrangement = Arrangement.Center
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Filled.Swipe,
+                                                imageVector = Icons.Rounded.Swipe,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                                 modifier = Modifier.size(14.dp)

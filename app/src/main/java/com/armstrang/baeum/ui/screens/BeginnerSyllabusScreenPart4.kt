@@ -1,6 +1,12 @@
 package com.armstrang.baeum.ui.screens
 
-import androidx.compose.material.icons.filled.Visibility
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.StarBorder
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Close
 import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
@@ -35,17 +41,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -246,7 +241,7 @@ fun BeginnerLessonScreen(
                             horizontalArrangement = Arrangement.spacedBy(3.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.LocalFireDepartment,
+                                imageVector = HanjiIcons.Streak,
                                 contentDescription = null,
                                 tint = extended.gold,
                                 modifier = Modifier.size(14.dp)
@@ -356,7 +351,7 @@ fun BeginnerLessonScreen(
                                         verticalAlignment = Alignment.Top
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.Lightbulb,
+                                            imageVector = Icons.Rounded.Lightbulb,
                                             contentDescription = null,
                                             tint = extended.gold,
                                             modifier = Modifier
@@ -478,7 +473,7 @@ fun BeginnerLessonScreen(
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                                    imageVector = HanjiIcons.Audio,
                                                     contentDescription = bText("Listen", "Dengar"),
                                                     tint = trackAccent,
                                                     modifier = Modifier.size(20.dp)
@@ -589,7 +584,7 @@ fun BeginnerLessonScreen(
                                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Filled.Lightbulb,
+                                                    imageVector = Icons.Rounded.Lightbulb,
                                                     contentDescription = null,
                                                     tint = extended.gold,
                                                     modifier = Modifier.size(14.dp)
@@ -627,7 +622,7 @@ fun BeginnerLessonScreen(
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                                    imageVector = HanjiIcons.Audio,
                                                     contentDescription = bText("Play sentence", "Putar kalimat"),
                                                     tint = trackAccent,
                                                     modifier = Modifier.size(22.dp)
@@ -653,7 +648,7 @@ fun BeginnerLessonScreen(
                                         if (!audioPromptRevealed) {
                                             Spacer(modifier = Modifier.height(6.dp))
                                             IconLabel(
-                                                icon = Icons.Filled.Visibility,
+                                                icon = Icons.Rounded.Visibility,
                                                 text = bText("Show meaning cue", "Lihat arti petunjuk"),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                 color = trackAccent,
@@ -781,7 +776,7 @@ fun BeginnerLessonScreen(
                                                             )
                                                             if (!buildSolved) {
                                                                 Icon(
-                                                                    imageVector = Icons.Filled.Close,
+                                                                    imageVector = Icons.Rounded.Close,
                                                                     contentDescription = bText("Remove", "Hapus"),
                                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                                     modifier = Modifier.size(14.dp)
@@ -821,7 +816,7 @@ fun BeginnerLessonScreen(
                                                 verticalAlignment = Alignment.Top
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Filled.Lightbulb,
+                                                    imageVector = Icons.Rounded.Lightbulb,
                                                     contentDescription = null,
                                                     tint = if (buildWrongFeedback) extended.cherryPink else extended.gold,
                                                     modifier = Modifier
@@ -898,7 +893,7 @@ fun BeginnerLessonScreen(
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Icon(
-                                                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                                        imageVector = HanjiIcons.Audio,
                                                         contentDescription = bText("Hear sentence", "Dengar kalimat"),
                                                         tint = extended.mint,
                                                         modifier = Modifier.size(20.dp)
@@ -935,7 +930,7 @@ fun BeginnerLessonScreen(
                                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                                 ) {
                                                     Icon(
-                                                        imageVector = Icons.Filled.Refresh,
+                                                        imageVector = Icons.Rounded.Refresh,
                                                         contentDescription = null,
                                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                         modifier = Modifier.size(14.dp)
@@ -1133,7 +1128,7 @@ fun BeginnerLessonScreen(
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                                    imageVector = HanjiIcons.Audio,
                                                     contentDescription = bText("Hear audio", "Dengar audio"),
                                                     tint = extended.mint,
                                                     modifier = Modifier.size(20.dp)
@@ -1293,7 +1288,7 @@ fun BeginnerLessonScreen(
                                         horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.AutoAwesome,
+                                            imageVector = HanjiIcons.Xp,
                                             contentDescription = null,
                                             tint = extended.gold,
                                             modifier = Modifier.size(34.dp)
@@ -1313,7 +1308,7 @@ fun BeginnerLessonScreen(
                                                     }
                                                 }
                                                 Icon(
-                                                    imageVector = if (filled) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                                                    imageVector = if (filled) Icons.Rounded.Star else Icons.Rounded.StarBorder,
                                                     contentDescription = null,
                                                     tint = if (filled) extended.gold else MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier

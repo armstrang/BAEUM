@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import com.armstrang.baeum.ui.components.korean
 import android.Manifest
 import android.content.pm.PackageManager
@@ -41,14 +43,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -239,7 +233,7 @@ internal fun PronunciationResultCard(
             ) {
                 Text(bText("Next drill", "Berikutnya"), fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.width(6.dp))
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -262,7 +256,7 @@ internal fun PronunciationNoticeBanner(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Icon(
-                imageVector = Icons.Filled.Warning,
+                imageVector = Icons.Rounded.Warning,
                 contentDescription = null,
                 tint = accent,
                 modifier = Modifier.size(18.dp)

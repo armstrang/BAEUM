@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,9 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -82,7 +80,7 @@ fun GrammarStudioScreen(
             trailing = {
                 IconButton(onClick = { onToggleBookmark(selected.id) }) {
                     Icon(
-                        imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        imageVector = if (isBookmarked) HanjiIcons.Bookmark else HanjiIcons.BookmarkOff,
                         contentDescription = stringResource(R.string.cd_bookmark),
                         tint = if (isBookmarked) extended.gold else MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -190,7 +188,7 @@ fun GrammarStudioScreen(
                                     )
                                 }
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                    imageVector = HanjiIcons.Audio,
                                     contentDescription = stringResource(R.string.cd_audio_play),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp)

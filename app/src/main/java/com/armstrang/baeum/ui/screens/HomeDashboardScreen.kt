@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.material.icons.rounded.WbTwilight
+import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.NightsStay
 import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HeroScrimLight
 import com.armstrang.baeum.ui.theme.HeroScrimDark
@@ -39,24 +42,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.NightsStay
-import androidx.compose.material.icons.filled.Psychology
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Style
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -114,9 +99,9 @@ internal enum class SeoulSkyAtmosphere(
     val icon: ImageVector,
     val bannerRes: Int
 ) {
-    MORNING("아침", "Morning", "Pagi", Icons.Filled.WbTwilight, R.drawable.img_seoul_morning_banner),
-    DAY("낮", "Day", "Siang", Icons.Filled.WbSunny, R.drawable.img_seoul_day_banner),
-    NIGHT("밤", "Night", "Malam", Icons.Filled.NightsStay, R.drawable.img_seoul_hero_banner);
+    MORNING("아침", "Morning", "Pagi", Icons.Rounded.WbTwilight, R.drawable.img_seoul_morning_banner),
+    DAY("낮", "Day", "Siang", Icons.Rounded.WbSunny, R.drawable.img_seoul_day_banner),
+    NIGHT("밤", "Night", "Malam", Icons.Rounded.NightsStay, R.drawable.img_seoul_hero_banner);
 
     fun next(): SeoulSkyAtmosphere = when (this) {
         MORNING -> DAY

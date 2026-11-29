@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.CheckCircle
 import com.armstrang.baeum.ui.components.korean
 import android.Manifest
 import android.content.pm.PackageManager
@@ -41,14 +44,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -400,7 +395,7 @@ fun PronunciationLabScreen(
                                     contentColor = MaterialTheme.colorScheme.onError
                                 )
                             ) {
-                                Icon(Icons.Filled.Stop, contentDescription = bText("Stop listening", "Berhenti mendengarkan"), modifier = Modifier.size(20.dp))
+                                Icon(Icons.Rounded.Stop, contentDescription = bText("Stop listening", "Berhenti mendengarkan"), modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(bText("Stop", "Berhenti"), fontWeight = FontWeight.SemiBold)
                             }
@@ -418,7 +413,7 @@ fun PronunciationLabScreen(
                                     contentColor = MaterialTheme.colorScheme.onPrimary
                                 )
                             ) {
-                                Icon(Icons.Filled.Mic, contentDescription = bText("Speak Korean", "Ucapkan bahasa Korea"), modifier = Modifier.size(20.dp))
+                                Icon(HanjiIcons.Speak, contentDescription = bText("Speak Korean", "Ucapkan bahasa Korea"), modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(bText("Speak (ko-KR)", "Bicara (ko-KR)"), fontWeight = FontWeight.SemiBold)
                             }
@@ -460,7 +455,7 @@ fun PronunciationLabScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.GraphicEq,
+                            imageVector = HanjiIcons.Pronunciation,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp)
@@ -578,7 +573,7 @@ fun PronunciationLabScreen(
                                         )
                                         if (isPassed) {
                                             Icon(
-                                                imageVector = Icons.Filled.CheckCircle,
+                                                imageVector = Icons.Rounded.CheckCircle,
                                                 contentDescription = bText("Passed", "Lulus"),
                                                 tint = extended.mint,
                                                 modifier = Modifier.size(15.dp)
@@ -624,7 +619,7 @@ fun PronunciationLabScreen(
                                 )
                                 if (isPassed) {
                                     Icon(
-                                        imageVector = Icons.Filled.CheckCircle,
+                                        imageVector = Icons.Rounded.CheckCircle,
                                         contentDescription = bText("Mastered", "Dikuasai"),
                                         tint = extended.mint,
                                         modifier = Modifier.size(14.dp)
@@ -649,7 +644,7 @@ fun PronunciationLabScreen(
                             )
                         }
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                            imageVector = HanjiIcons.Audio,
                             contentDescription = bText("Listen and select", "Dengar dan pilih"),
                             tint = if (isSelected) primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )

@@ -1,5 +1,11 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.StarBorder
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
@@ -34,17 +40,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -339,7 +334,7 @@ fun BeginnerSyllabusScreen(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.School,
+                                        imageVector = HanjiIcons.Learn,
                                         contentDescription = null,
                                         tint = if (activeGrad) extended.gold else activeAccent,
                                         modifier = Modifier.size(16.dp)
@@ -392,7 +387,7 @@ fun BeginnerSyllabusScreen(
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Filled.Star,
+                                                imageVector = Icons.Rounded.Star,
                                                 contentDescription = null,
                                                 tint = extended.gold,
                                                 modifier = Modifier.size(13.dp)
@@ -437,7 +432,7 @@ fun BeginnerSyllabusScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Lightbulb,
+                                    imageVector = Icons.Rounded.Lightbulb,
                                     contentDescription = null,
                                     tint = extended.mint,
                                     modifier = Modifier.size(16.dp)
@@ -510,7 +505,7 @@ fun BeginnerSyllabusScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.LocalFireDepartment,
+                                        imageVector = HanjiIcons.Streak,
                                         contentDescription = null,
                                         tint = extended.cherryPink,
                                         modifier = Modifier.size(22.dp)
@@ -538,7 +533,7 @@ fun BeginnerSyllabusScreen(
                                     )
                                 }
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                     contentDescription = null,
                                     tint = extended.cherryPink,
                                     modifier = Modifier.size(24.dp)
@@ -722,7 +717,7 @@ fun BeginnerSyllabusScreen(
                                                     Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                                                         repeat(3) {
                                                             Icon(
-                                                                imageVector = Icons.Filled.Star,
+                                                                imageVector = Icons.Rounded.Star,
                                                                 contentDescription = null,
                                                                 tint = extended.gold,
                                                                 modifier = Modifier.size(14.dp)
@@ -740,7 +735,7 @@ fun BeginnerSyllabusScreen(
                                                     )
                                                 } else if (isDone) {
                                                     Icon(
-                                                        imageVector = Icons.Filled.CheckCircle,
+                                                        imageVector = Icons.Rounded.CheckCircle,
                                                         contentDescription = bText("Completed", "Selesai"),
                                                         tint = extended.mint,
                                                         modifier = Modifier.size(22.dp)
@@ -748,14 +743,14 @@ fun BeginnerSyllabusScreen(
                                                     Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                                                         repeat(2) {
                                                             Icon(
-                                                                imageVector = Icons.Filled.Star,
+                                                                imageVector = Icons.Rounded.Star,
                                                                 contentDescription = null,
                                                                 tint = extended.gold,
                                                                 modifier = Modifier.size(11.dp)
                                                             )
                                                         }
                                                         Icon(
-                                                            imageVector = Icons.Outlined.StarBorder,
+                                                            imageVector = Icons.Rounded.StarBorder,
                                                             contentDescription = null,
                                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                             modifier = Modifier.size(11.dp)
@@ -763,7 +758,7 @@ fun BeginnerSyllabusScreen(
                                                     }
                                                 } else {
                                                     Icon(
-                                                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                                         contentDescription = bText("Open lesson", "Buka pelajaran"),
                                                         tint = if (isRecommendedNext) stageAccent else MaterialTheme.colorScheme.onSurfaceVariant,
                                                         modifier = Modifier.size(22.dp)
@@ -834,7 +829,7 @@ fun BeginnerSyllabusScreen(
                                             )
                                         }
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                             contentDescription = null,
                                             tint = bossAccent,
                                             modifier = Modifier.size(22.dp)
@@ -881,7 +876,7 @@ fun BeginnerSyllabusScreen(
                                     )
                                 }
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                                     contentDescription = null,
                                     tint = nextAccent,
                                     modifier = Modifier.size(26.dp)

@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -25,10 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -176,7 +174,7 @@ fun SeoulBlitzScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                                     ) {
-                                        Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = extended.gold, modifier = Modifier.size(16.dp))
+                                        Icon(HanjiIcons.Stamp, contentDescription = null, tint = extended.gold, modifier = Modifier.size(16.dp))
                                         Text(
                                             text = bText("NEW PERSONAL RECORD · 신기록!", "REKOR PRIBADI BARU · 신기록!"),
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
@@ -280,7 +278,7 @@ fun SeoulBlitzScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                            imageVector = HanjiIcons.Audio,
                                             contentDescription = bText("Listen", "Dengar"),
                                             tint = primary,
                                             modifier = Modifier.size(20.dp)
@@ -320,7 +318,7 @@ fun SeoulBlitzScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
-                            Icon(Icons.Filled.Timer, contentDescription = null, tint = timerColor, modifier = Modifier.size(16.dp))
+                            Icon(HanjiIcons.Timer, contentDescription = null, tint = timerColor, modifier = Modifier.size(16.dp))
                             Text(
                                 text = "${state.remainingSec}s",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
@@ -377,7 +375,7 @@ fun SeoulBlitzScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
-                                Icon(Icons.Filled.Bolt, contentDescription = null, tint = extended.gold, modifier = Modifier.size(15.dp))
+                                Icon(Icons.Rounded.Bolt, contentDescription = null, tint = extended.gold, modifier = Modifier.size(15.dp))
                                 Text(
                                     text = bText(
                                         "SEOUL FEVER · x${state.multiplier} POINTS · +2s EVERY 5 HITS",
@@ -477,7 +475,7 @@ fun SeoulBlitzScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                        imageVector = HanjiIcons.Audio,
                                         contentDescription = bText("Hear Korean pronunciation", "Dengar pelafalan Korea"),
                                         tint = cardGlow,
                                         modifier = Modifier.size(22.dp)

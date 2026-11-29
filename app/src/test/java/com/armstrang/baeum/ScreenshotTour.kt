@@ -28,6 +28,25 @@ class ScreenshotTour {
 
     private val outDir = File(System.getProperty("baeum.screenshotDir") ?: "build/screenshots").apply { mkdirs() }
 
+    private fun waitFor(tag: String, maxSeconds: Int = 20): Boolean {
+        repeat(maxSeconds) {
+            if (rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) return true
+            Thread.sleep(300) // let real IO (first-run DB seeding) progress
+            rule.mainClock.advanceTimeBy(1_000)
+        }
+        return false
+    }
+
+    private fun skipOnboarding() {
+        repeat(3) {
+            if (!waitFor("onboarding_skip_button", 6)) return@repeat
+            rule.mainClock.advanceTimeBy(1_000)
+            rule.onNodeWithTag("onboarding_skip_button").performClick()
+            if (waitFor("nav_tab_home", 40)) return@repeat
+        }
+        rule.mainClock.advanceTimeBy(2_000)
+    }
+
     private fun shot(name: String) {
         rule.mainClock.advanceTimeBy(1_500)
         val view = rule.activity.window.decorView
@@ -43,8 +62,7 @@ class ScreenshotTour {
         runCatching { rule.onNodeWithTag("onboarding_lang_$lang").performClick() }
         rule.mainClock.advanceTimeBy(1_000)
         shot("${prefix}_00_onboarding")
-        runCatching { rule.onNodeWithTag("onboarding_skip_button").performClick() }
-        rule.mainClock.advanceTimeBy(6_000)
+        skipOnboarding()
         shot("${prefix}_01_home")
         for (tab in listOf("speak", "learn", "exam", "progress", "home")) {
             runCatching { rule.onAllNodesWithTag("nav_tab_$tab")[0].performClick() }
@@ -58,13 +76,7 @@ class ScreenshotTour {
         assumeTrue(System.getProperty("baeum.screenshots") == "true")
         rule.mainClock.autoAdvance = false
         rule.mainClock.advanceTimeBy(4_000)
-        runCatching { rule.onNodeWithTag("onboarding_skip_button").performClick() }
-        rule.mainClock.advanceTimeBy(4_000)
-        repeat(20) {
-            if (rule.onAllNodesWithTag("settings_icon_button").fetchSemanticsNodes().isNotEmpty()) return@repeat
-            rule.mainClock.advanceTimeBy(1_000)
-        }
-        shot("light_debug")
+        skipOnboarding()
         rule.onAllNodesWithTag("settings_icon_button")[0].performClick()
         rule.mainClock.advanceTimeBy(2_000)
         shot("light_settings_before")

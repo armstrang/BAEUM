@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.runtime.produceState
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.foundation.clickable
@@ -23,11 +26,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -145,11 +143,11 @@ fun VocabularyLibraryScreen(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
                 placeholder = { Text(bText("Search Hangul, romanization, or meaning...", "Cari Hangul, romanisasi, atau arti...")) },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.cd_clear_search))
+                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_clear_search))
                         }
                     }
                 },
@@ -338,14 +336,14 @@ fun VocabularyLibraryScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 IconButton(onClick = { onSpeakKorean(word.hangul) }) {
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                        imageVector = HanjiIcons.Audio,
                                         contentDescription = stringResource(R.string.cd_audio_play),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
                                 IconButton(onClick = { onToggleBookmark(word) }) {
                                     Icon(
-                                        imageVector = if (word.isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                        imageVector = if (word.isBookmarked) HanjiIcons.Bookmark else HanjiIcons.BookmarkOff,
                                         contentDescription = stringResource(R.string.cd_bookmark),
                                         tint = if (word.isBookmarked) LocalBaeumColors.current.gold else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -405,7 +403,7 @@ fun WordDetailScreen(
             trailing = {
                 IconButton(onClick = { onToggleBookmark(word) }) {
                     Icon(
-                        imageVector = if (word.isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        imageVector = if (word.isBookmarked) HanjiIcons.Bookmark else HanjiIcons.BookmarkOff,
                         contentDescription = stringResource(R.string.cd_bookmark),
                         tint = if (word.isBookmarked) extended.gold else MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -458,7 +456,7 @@ fun WordDetailScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                        imageVector = HanjiIcons.Audio,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
@@ -535,7 +533,7 @@ fun WordDetailScreen(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                        imageVector = HanjiIcons.Audio,
                         contentDescription = stringResource(R.string.cd_audio_play),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)

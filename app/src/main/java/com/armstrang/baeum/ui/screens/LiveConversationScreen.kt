@@ -1,5 +1,9 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Edit
 import com.armstrang.baeum.ui.components.korean
 import android.Manifest
 import android.content.pm.PackageManager
@@ -23,11 +27,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -252,7 +251,7 @@ fun LiveConversationScreen(
                         )
                         IconButton(onClick = { onSpeakKorean(currentPrompt.promptKo) }) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                imageVector = HanjiIcons.Audio,
                                 contentDescription = stringResource(R.string.cd_audio_play),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -389,7 +388,7 @@ fun LiveConversationScreen(
                                     contentColor = MaterialTheme.colorScheme.onPrimary
                                 )
                             ) {
-                                Icon(Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(20.dp))
+                                Icon(HanjiIcons.Speak, contentDescription = null, modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(bText("Speak (ko-KR)", "Bicara (ko-KR)"))
                             }
@@ -433,7 +432,7 @@ fun LiveConversationScreen(
                                 contentColor = MaterialTheme.colorScheme.onError
                             )
                         ) {
-                            Icon(Icons.Filled.Stop, contentDescription = null)
+                            Icon(Icons.Rounded.Stop, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(bText("Stop & preview transcript", "Berhenti & pratinjau transkrip"))
                         }
@@ -457,7 +456,7 @@ fun LiveConversationScreen(
                                     )
                                 )
                             },
-                            trailingIcon = { Icon(Icons.Filled.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                            trailingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
                             shape = RoundedCornerShape(14.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = extended.elevatedSurface,
@@ -471,7 +470,7 @@ fun LiveConversationScreen(
                         if (state.lastRecordingPath != null) {
                             Spacer(modifier = Modifier.height(8.dp))
                             TextButton(onClick = onPlayRecording) {
-                                Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     if (isPlayingRecording) bText("Playing your voice...", "Memutar suara Anda...")

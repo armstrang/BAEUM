@@ -1,5 +1,10 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -34,12 +39,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -360,7 +359,7 @@ fun ActiveQuizScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                    imageVector = HanjiIcons.Audio,
                                     contentDescription = bText("Listen", "Dengar"),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
@@ -436,7 +435,7 @@ fun ActiveQuizScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Filled.Refresh,
+                                            imageVector = Icons.Rounded.Refresh,
                                             contentDescription = bText("Clear arranged words", "Hapus susunan kata"),
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(16.dp)
@@ -491,7 +490,7 @@ fun ActiveQuizScreen(
                                                 if (!state.isChecked) {
                                                     Spacer(modifier = Modifier.width(6.dp))
                                                     Icon(
-                                                        imageVector = Icons.Filled.Close,
+                                                        imageVector = Icons.Rounded.Close,
                                                         contentDescription = "Remove $tokenText",
                                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                         modifier = Modifier.size(15.dp)
@@ -603,7 +602,7 @@ fun ActiveQuizScreen(
                                         )
                                     }
                                     Icon(
-                                        imageVector = if (isSelected || (state.isChecked && isCorrectOpt)) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
+                                        imageVector = if (isSelected || (state.isChecked && isCorrectOpt)) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                                         contentDescription = null,
                                         tint = borderColor,
                                         modifier = Modifier.size(20.dp)

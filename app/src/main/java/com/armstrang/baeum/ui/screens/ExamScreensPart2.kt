@@ -1,5 +1,9 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import com.armstrang.baeum.ui.components.korean
@@ -38,16 +42,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Flag
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -364,7 +358,7 @@ fun ActiveExamScreen(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.GridView,
+                                imageVector = Icons.Rounded.GridView,
                                 contentDescription = "OMR",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)
@@ -381,7 +375,7 @@ fun ActiveExamScreen(
                         modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                     ) {
                         Icon(
-                            imageVector = if (isFlagged) Icons.Filled.Flag else Icons.Outlined.Flag,
+                            imageVector = if (isFlagged) HanjiIcons.Flag else HanjiIcons.FlagOff,
                             contentDescription = bText("Flag question", "Tandai soal"),
                             tint = if (isFlagged) extended.gold else MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -500,7 +494,7 @@ fun ActiveExamScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                imageVector = HanjiIcons.Audio,
                                 contentDescription = null,
                                 tint = if (isTtsSpeakingThis) MaterialTheme.colorScheme.primary else extended.mint,
                                 modifier = Modifier.size(20.dp)
@@ -703,7 +697,7 @@ fun ActiveExamScreen(
                                 horizontalArrangement = Arrangement.Center
                             ) {
                                 Icon(
-                                    imageVector = if (isListeningVoice) Icons.Filled.Stop else Icons.Filled.Mic,
+                                    imageVector = if (isListeningVoice) Icons.Rounded.Stop else HanjiIcons.Speak,
                                     contentDescription = null,
                                     tint = if (isListeningVoice) extended.cherryPink else MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp)
@@ -930,7 +924,7 @@ fun ActiveExamScreen(
                                 modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Close,
+                                    imageVector = Icons.Rounded.Close,
                                     contentDescription = bText("Strike out option", "Coret pilihan"),
                                     tint = if (isEliminated) extended.cherryPink else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                     modifier = Modifier.size(18.dp)

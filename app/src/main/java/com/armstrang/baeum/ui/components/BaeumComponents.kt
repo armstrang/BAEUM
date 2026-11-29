@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -21,8 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -352,7 +352,7 @@ fun BaeumBrandHeader(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Settings,
+                    imageVector = HanjiIcons.Settings,
                     contentDescription = stringResource(R.string.cd_settings),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(21.dp)
@@ -411,7 +411,7 @@ fun BaeumTopBar(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                 contentDescription = stringResource(R.string.cd_back),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(21.dp)

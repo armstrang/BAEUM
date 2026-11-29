@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -36,11 +39,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -277,7 +275,7 @@ fun ComboFlamePill(
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Icon(
-            imageVector = if (isFever) Icons.Filled.Bolt else Icons.Filled.LocalFireDepartment,
+            imageVector = if (isFever) Icons.Rounded.Bolt else HanjiIcons.Streak,
             contentDescription = null,
             tint = accent,
             modifier = Modifier.size(14.dp)
@@ -397,7 +395,7 @@ fun GlobalCelebrationToast(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.AutoAwesome,
+                                imageVector = HanjiIcons.Xp,
                                 contentDescription = null,
                                 tint = accent,
                                 modifier = Modifier.size(13.dp)
@@ -428,7 +426,7 @@ fun GlobalCelebrationToast(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Close,
+                            imageVector = Icons.Rounded.Close,
                             contentDescription = bText("Dismiss", "Tutup"),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
@@ -511,7 +509,7 @@ fun DojangStampSeal(
                 )
             } else {
                 Icon(
-                    imageVector = Icons.Filled.Lock,
+                    imageVector = HanjiIcons.Lock,
                     contentDescription = bText("Locked stamp", "Stempel terkunci"),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     modifier = Modifier.size(18.dp)

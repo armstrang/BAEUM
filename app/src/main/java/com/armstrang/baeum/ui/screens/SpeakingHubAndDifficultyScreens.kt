@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.DojangSeal
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -25,11 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.BusinessCenter
-import androidx.compose.material.icons.filled.GraphicEq
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -141,7 +139,7 @@ fun SpeakingHubScreen(
             SpeakingModuleRow(
                 title = bText("Pronunciation & Sound Lab", "Lab Pelafalan & Bunyi"),
                 subtitle = bText("Tense consonants, aspiration, Batchim & liaison drills", "Latihan konsonan tegang, aspirasi, Batchim & penghubungan bunyi"),
-                icon = Icons.Filled.GraphicEq,
+                icon = HanjiIcons.Pronunciation,
                 accent = extended.mint,
                 onClick = onOpenPronunciationLab,
                 testTag = "speak_pronunciation_lab"
@@ -151,7 +149,7 @@ fun SpeakingHubScreen(
             SpeakingModuleRow(
                 title = bText("Workplace Speaking", "Bicara di Tempat Kerja"),
                 subtitle = bText("EPS-TOPIK & Korean office professional situations", "Situasi profesional EPS-TOPIK & kantor Korea"),
-                icon = Icons.Filled.BusinessCenter,
+                icon = HanjiIcons.Workplace,
                 accent = extended.gold,
                 onClick = onStartWorkplaceSpeaking,
                 testTag = "speak_workplace"
@@ -161,7 +159,7 @@ fun SpeakingHubScreen(
             SpeakingModuleRow(
                 title = bText("TOPIK Speaking", "Berbicara TOPIK"),
                 subtitle = bText("Structured speaking assessment practice", "Latihan penilaian berbicara terstruktur"),
-                icon = Icons.Filled.RecordVoiceOver,
+                icon = HanjiIcons.Conversation,
                 accent = primary,
                 onClick = onStartTopikSpeaking,
                 testTag = "speak_topik"
@@ -175,7 +173,7 @@ fun SpeakingHubScreen(
                 } else {
                     bText("Review $historyCount previous assessment(s)", "Tinjau $historyCount penilaian sebelumnya")
                 },
-                icon = Icons.Filled.History,
+                icon = HanjiIcons.History,
                 accent = extended.cherryPink,
                 onClick = onOpenSessionHistory,
                 testTag = "speak_history"
@@ -265,21 +263,7 @@ private fun SpeakingModuleRow(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(iconBgBrush)
-                    .border(1.dp, accent.copy(alpha = 0.4f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(21.dp)
-                )
-            }
+            DojangSeal(icon = icon, accent = accent, size = 48.dp, iconSize = 24.dp)
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -291,7 +275,7 @@ private fun SpeakingModuleRow(
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = null,
                 tint = accent.copy(alpha = 0.85f)
             )
