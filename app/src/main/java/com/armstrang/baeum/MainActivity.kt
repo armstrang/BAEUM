@@ -1,5 +1,7 @@
 package com.armstrang.baeum
 
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import androidx.lifecycle.lifecycleScope
@@ -27,6 +29,7 @@ import com.armstrang.baeum.ui.theme.ThemeMode
 import com.armstrang.baeum.viewmodel.BaeumViewModel
 import com.armstrang.baeum.viewmodel.FlashcardFsrsViewModel
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 class MainActivity : ComponentActivity() {
 
     private lateinit var viewModel: BaeumViewModel
@@ -101,10 +104,15 @@ class MainActivity : ComponentActivity() {
                 fontScale = themePrefs.fontScale,
                 reducedMotion = themePrefs.reducedMotion
             ) {
-                BaeumAppRoot(
-                    viewModel = viewModel,
-                    flashcardViewModel = flashcardViewModel
-                )
+                // Exposes Compose testTags as resource ids for UiAutomator (Baseline Profile + Macrobenchmark).
+                androidx.compose.foundation.layout.Box(
+                    androidx.compose.ui.Modifier.semantics { testTagsAsResourceId = true }
+                ) {
+                    BaeumAppRoot(
+                        viewModel = viewModel,
+                        flashcardViewModel = flashcardViewModel
+                    )
+                }
             }
         }
         ViewCompat.requestApplyInsets(window.decorView)

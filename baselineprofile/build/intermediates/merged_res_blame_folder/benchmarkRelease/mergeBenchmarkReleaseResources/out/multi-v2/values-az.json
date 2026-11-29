@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.armstrang.baeum.baselineprofile-mergeBenchmarkReleaseResources-1:/values-az/values-az.xml",
+            "map": [
+                {
+                    "source": "/root/.gradle/caches/9.3.1/transforms/93a58c4400cb42d177292b59d0ff58f7/transformed/core-1.9.0/res/values-az/values-az.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        }
+    ]
+}
