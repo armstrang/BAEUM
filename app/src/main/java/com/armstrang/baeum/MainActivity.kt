@@ -1,5 +1,8 @@
 package com.armstrang.baeum
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import androidx.lifecycle.lifecycleScope
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -71,6 +74,12 @@ class MainActivity : ComponentActivity() {
             this,
             FlashcardFsrsViewModel.Factory(repository, userPreferencesRepository)
         )[FlashcardFsrsViewModel::class.java]
+
+        // Tells Android (and Play vitals / Macrobenchmark TTFD) when the app is truly usable.
+        lifecycleScope.launch {
+            viewModel.isInitialized.first { it }
+            reportFullyDrawn()
+        }
 
         setContent {
             val themePrefs by viewModel.themePreferences.collectAsStateWithLifecycle()

@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.theme
 
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -374,16 +376,18 @@ fun Modifier.luxuryShimmer(
     val reducedMotion = LocalBaeumColors.current.reducedMotion
     if (!enabled || reducedMotion) return@composed this
 
-    val transition = rememberInfiniteTransition(label = "luxury_shimmer")
-    val progressState = transition.animateFloat(
-        initialValue = -0.6f,
-        targetValue = 1.6f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = durationMillis, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "shimmer_sweep"
-    )
+    // Two glints when the surface appears, then rest: endless sweeps redrew every CTA at 60 fps.
+    val progress = remember { Animatable(-0.6f) }
+    val powerSave = rememberPowerSaveMode()
+    LaunchedEffect(powerSave) {
+        if (powerSave) return@LaunchedEffect
+        repeat(2) {
+            progress.snapTo(-0.6f)
+            progress.animateTo(1.6f, tween(durationMillis = durationMillis / 2, easing = LinearEasing))
+            kotlinx.coroutines.delay(900)
+        }
+    }
+    val progressState = progress.asState()
 
     this.drawWithCache {
         val w = size.width.coerceAtLeast(1f)
@@ -528,19 +532,23 @@ fun SeoulAmbientBackdrop(
     val isDark = extended.isDark
     val reducedMotion = extended.reducedMotion
 
-    val driftPhaseState = if (reducedMotion) {
-        remember { mutableFloatStateOf(0f) }
-    } else {
-        val infinite = rememberInfiniteTransition(label = "seoul_aurora_drift")
-        infinite.animateFloat(
-            initialValue = 0f,
-            targetValue = (2.0 * PI).toFloat(),
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 18000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "aurora_angle"
-        )
+    // Ambient drift is ~18dp over 18s: imperceptible at 60 fps vs 8 fps, but 60 fps
+    // full-screen redraws on every screen cost real battery. Step at 8 fps, pause when
+    // the app is not resumed, and freeze entirely with Reduced motion or Battery Saver.
+    val driftPhaseState = remember { mutableFloatStateOf(0f) }
+    val powerSave = rememberPowerSaveMode()
+    if (!reducedMotion && !powerSave) {
+        val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+        LaunchedEffect(lifecycleOwner) {
+            lifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
+                val start = System.nanoTime() - (driftPhaseState.floatValue / (2.0 * PI) * 18_000_000_000L).toLong()
+                while (true) {
+                    val t = ((System.nanoTime() - start) % 18_000_000_000L) / 18_000_000_000.0
+                    driftPhaseState.floatValue = (t * 2.0 * PI).toFloat()
+                    kotlinx.coroutines.delay(125)
+                }
+            }
+        }
     }
 
     Box(
@@ -608,4 +616,27 @@ fun SeoulAmbientBackdrop(
             },
         content = content
     )
+}
+
+
+/** True while Android Battery Saver is on; non-essential motion should stop. */
+@Composable
+fun rememberPowerSaveMode(): Boolean {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val pm = remember(context) { context.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager }
+    var saving by remember { mutableStateOf(pm?.isPowerSaveMode == true) }
+    DisposableEffect(context, pm) {
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context?, i: android.content.Intent?) {
+                saving = pm?.isPowerSaveMode == true
+            }
+        }
+        androidx.core.content.ContextCompat.registerReceiver(
+            context, receiver,
+            android.content.IntentFilter(android.os.PowerManager.ACTION_POWER_SAVE_MODE_CHANGED),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        onDispose { runCatching { context.unregisterReceiver(receiver) } }
+    }
+    return saving
 }

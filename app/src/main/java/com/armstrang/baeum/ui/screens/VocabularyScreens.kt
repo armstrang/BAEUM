@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.runtime.produceState
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -94,27 +95,32 @@ fun VocabularyLibraryScreen(
     }
     val showRom = romanizationMode == RomanizationMode.ALWAYS
 
-    val filtered = remember(allVocab, searchQuery, selectedStatus, activeCurriculum, activeSubCat) {
-        val q = searchQuery.trim()
-        val hasQuery = q.isNotEmpty()
-        allVocab.filter { word ->
-            val matchCur = activeCurriculum == null || word.curriculum == activeCurriculum
-            val matchSub = activeSubCat == null || word.subCategory == activeSubCat
-            val matchStatus = when (selectedStatus) {
-                "New" -> word.stage == CardMemoryStage.NEW.name
-                "Learning" -> word.stage == CardMemoryStage.LEARNING.name || word.stage == CardMemoryStage.REVIEW.name
-                "Mastered" -> word.stage == CardMemoryStage.MASTERED.name
-                "Saved" -> word.isBookmarked
-                else -> true
+    // Filtering 6,600+ words on every keystroke ran on the main thread; debounce typing
+    // and filter on Dispatchers.Default so the list stays smooth on budget phones.
+    val filtered by produceState(initialValue = allVocab, allVocab, searchQuery, selectedStatus, activeCurriculum, activeSubCat) {
+        if (searchQuery.isNotEmpty()) kotlinx.coroutines.delay(180)
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val q = searchQuery.trim()
+            val hasQuery = q.isNotEmpty()
+            allVocab.filter { word ->
+                val matchCur = activeCurriculum == null || word.curriculum == activeCurriculum
+                val matchSub = activeSubCat == null || word.subCategory == activeSubCat
+                val matchStatus = when (selectedStatus) {
+                    "New" -> word.stage == CardMemoryStage.NEW.name
+                    "Learning" -> word.stage == CardMemoryStage.LEARNING.name || word.stage == CardMemoryStage.REVIEW.name
+                    "Mastered" -> word.stage == CardMemoryStage.MASTERED.name
+                    "Saved" -> word.isBookmarked
+                    else -> true
+                }
+                val matchQuery = !hasQuery ||
+                    word.hangul.contains(q, ignoreCase = true) ||
+                    word.romanization.contains(q, ignoreCase = true) ||
+                    word.meaningEn.contains(q, ignoreCase = true) ||
+                    word.meaningId.contains(q, ignoreCase = true) ||
+                    word.subCategory.contains(q, ignoreCase = true)
+                matchCur && matchSub && matchStatus && matchQuery
             }
-            val matchQuery = !hasQuery ||
-                word.hangul.contains(q, ignoreCase = true) ||
-                word.romanization.contains(q, ignoreCase = true) ||
-                word.meaningEn.contains(q, ignoreCase = true) ||
-                word.meaningId.contains(q, ignoreCase = true) ||
-                word.subCategory.contains(q, ignoreCase = true)
-            matchCur && matchSub && matchStatus && matchQuery
-        }
+    }
     }
 
     val subtitleText = buildString {

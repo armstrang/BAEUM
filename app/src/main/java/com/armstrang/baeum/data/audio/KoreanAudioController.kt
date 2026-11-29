@@ -113,8 +113,14 @@ class KoreanAudioController(context: Context) {
     val isPlayingRecording: StateFlow<Boolean> = _isPlayingRecording.asStateFlow()
 
     init {
-        initTts()
         observeSpeechRecognitionService()
+        // Binding the TTS service costs 150–400 ms of main-thread/IPC work on budget phones.
+        // Warm it up after the first frames instead of during cold start; a tap before that
+        // simply initializes immediately (speakKorean handles a null engine).
+        controllerScope.launch {
+            kotlinx.coroutines.delay(1_200)
+            if (tts == null && !isReleased) initTts()
+        }
     }
 
     private fun observeSpeechRecognitionService() {
