@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.localizedSubCategory
 import com.armstrang.baeum.ui.motion.EmptyStateMark
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
@@ -126,7 +127,7 @@ fun VocabularyLibraryScreen(
 
     val subtitleText = buildString {
         append(activeCurriculum ?: if (isId) "Semua jalur" else "All pathways")
-        if (!activeSubCat.isNullOrBlank()) append(" • $activeSubCat")
+        if (!activeSubCat.isNullOrBlank()) append(" • ${localizedSubCategory(activeSubCat!!)}")
         append(" (${filtered.size})")
     }
 
@@ -409,7 +410,7 @@ fun WordDetailScreen(
     ) {
         BaeumTopBar(
             title = bText("Word details", "Detail kata"),
-            subtitle = "${word.subCategory} • ${word.partOfSpeech}",
+            subtitle = "${localizedSubCategory(word.subCategory)} • ${word.partOfSpeech}",
             onBack = onBack,
             trailing = {
                 IconButton(onClick = { onToggleBookmark(word) }) {

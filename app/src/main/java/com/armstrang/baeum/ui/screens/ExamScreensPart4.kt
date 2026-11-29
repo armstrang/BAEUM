@@ -162,7 +162,7 @@ fun ExamReportScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = bText("SIMULATED SCORE REPORT • 모의 성적표", "LAPORAN SKOR SIMULASI • 모의 성적표"),
+                        text = bText("SIMULATED SCORE REPORT", "LAPORAN SKOR SIMULASI"),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = extended.gold
                     )

@@ -493,13 +493,13 @@ fun AnalyticsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = bText("ATELIER RANK & DOJANG VAULT · 도장 컬렉션", "PERINGKAT & KOLEKSI STEMPEL · 도장 컬렉션"),
+                                text = bText("RANK & STAMP COLLECTION", "PERINGKAT & KOLEKSI STEMPEL"),
                                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp, fontWeight = FontWeight.Bold),
                                 color = extended.gold
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = "Lv.${curRank.level} ${curRank.titleKo} · ${bText(curRank.titleEn, curRank.titleId)}",
+                                text = "Lv.${curRank.level} · ${bText(curRank.titleEn, curRank.titleId)}",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                                 color = MaterialTheme.colorScheme.onSurface
                             )

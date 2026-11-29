@@ -125,7 +125,7 @@ fun buildBaeumTypography(scale: Float = 1.0f): Typography = Typography(
     labelSmall = TextStyle(
         fontFamily = DisplayFontFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = (11.5 * scale).sp,
+        fontSize = (12 * scale).sp,
         lineHeight = (15 * scale).sp,
         letterSpacing = 0.6.sp
     )

@@ -464,7 +464,7 @@ fun ActiveQuizScreen(
                                         "Ketuk frasa Korea di bawah sesuai urutan kalimat alami (SOV)"
                                     ),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(vertical = 8.dp)
                                 )
                             } else {

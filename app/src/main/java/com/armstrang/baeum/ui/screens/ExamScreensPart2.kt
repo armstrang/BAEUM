@@ -718,7 +718,7 @@ fun ActiveExamScreen(
                         if (speechCaptureState is SpeechCaptureState.Listening && speechCaptureState.partialTranscript.isNotBlank()) {
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "🎙 ${speechCaptureState.partialTranscript}",
+                                text = speechCaptureState.partialTranscript,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = extended.mint
                             )

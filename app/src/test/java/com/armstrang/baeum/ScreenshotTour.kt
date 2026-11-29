@@ -135,10 +135,16 @@ class ScreenshotTour {
         assumeTrue(System.getProperty("baeum.screenshots") == "true")
         rule.mainClock.autoAdvance = false
         rule.mainClock.advanceTimeBy(4_000)
+        runCatching { rule.onNodeWithTag("onboarding_lang_ID").performClick() }
+        rule.mainClock.advanceTimeBy(1_000)
         skipOnboarding()
         shot("full_home")
         rule.onAllNodesWithTag("nav_tab_exam")[0].performClick()
         shot("full_exam", settleMs = 3_000)
+        rule.onAllNodesWithTag("nav_tab_home")[0].performClick()
+        rule.mainClock.advanceTimeBy(3_000)
+        runCatching { rule.onNodeWithTag("home_beginner_syllabus_card").performClick() }
+        shot("full_syllabus", settleMs = 3_000)
     }
 
     @Test

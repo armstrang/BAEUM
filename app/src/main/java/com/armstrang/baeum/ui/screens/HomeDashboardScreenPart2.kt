@@ -411,18 +411,15 @@ fun HomeDashboardScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
         Spacer(modifier = Modifier.height(16.dp))
         // Multi-Track Guided Learning Path Card (auto-progresses: Pemula Nol -> TOPIK I -> TOPIK II)
         StaggeredEntrance(index = 3) {
-            BeginnerSyllabusHomeCard(
+            SyllabusPathCard(
                 completedIds = habitSnapshot.completedBeginnerLessonIds,
-                perfectIds = habitSnapshot.perfectSyllabusLessonIds,
+                heroLessonId = nextStep.lessonId,
                 mistakeCount = habitSnapshot.mistakeVaultKeys.size,
                 onOpenTrack = onOpenSyllabusTrack,
-                onOpenMistakeRedemption = onOpenMistakeRedemption,
-                onStartNextLesson = onStartNextBeginnerLesson,
-                compact = true
+                onOpenMistakeRedemption = onOpenMistakeRedemption
             )
         }
 

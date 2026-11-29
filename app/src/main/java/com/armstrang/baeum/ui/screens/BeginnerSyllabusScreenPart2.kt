@@ -270,7 +270,7 @@ fun BeginnerSyllabusScreen(
                                         text = bText(track.shortLabelEn, track.shortLabelId),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
-                                            fontSize = 11.sp
+                                            fontSize = 12.sp
                                         ),
                                         color = titleColor,
                                         maxLines = 1,
@@ -281,7 +281,7 @@ fun BeginnerSyllabusScreen(
                                     Text(
                                         text = if (tGrad) "$tDone/$tTotal ✓" else "$tDone/$tTotal",
                                         style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 10.sp,
+                                            fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold
                                         ),
                                         color = if (tGrad) extended.mint else tAccent
@@ -400,7 +400,7 @@ fun BeginnerSyllabusScreen(
                                                     "$activePerfect/$activeTotal Sempurna ★★★"
                                                 ),
                                                 style = MaterialTheme.typography.labelSmall.copy(
-                                                    fontSize = 11.sp,
+                                                    fontSize = 12.sp,
                                                     fontWeight = FontWeight.Bold
                                                 ),
                                                 color = extended.gold
@@ -517,7 +517,7 @@ fun BeginnerSyllabusScreen(
                                     Text(
                                         text = bText(
                                             "MISTAKE REDEMPTION · ${mistakeVaultKeys.size} WAITING",
-                                            "BALAS DENDAM KESALAHAN · ${mistakeVaultKeys.size} SOAL"
+                                            "PERBAIKI KESALAHAN · ${mistakeVaultKeys.size} SOAL"
                                         ),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.ExtraBold,
@@ -566,7 +566,7 @@ fun BeginnerSyllabusScreen(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "STAGE ${stageIdx + 1}  ·  ${stage.titleKo}",
+                                            text = bText("STAGE", "TAHAP") + " ${stageIdx + 1}  ·  ${stage.titleKo}",
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 letterSpacing = 1.3.sp,
                                                 fontWeight = FontWeight.ExtraBold
@@ -673,7 +673,7 @@ fun BeginnerSyllabusScreen(
                                                         Text(
                                                             text = bText("BUILD", "SUSUN"),
                                                             style = MaterialTheme.typography.labelSmall.copy(
-                                                                fontSize = 9.sp,
+                                                                fontSize = 12.sp,
                                                                 fontWeight = FontWeight.ExtraBold
                                                             ),
                                                             color = primary
@@ -689,7 +689,7 @@ fun BeginnerSyllabusScreen(
                                                             Text(
                                                                 text = bText("NEXT", "MULAI SINI"),
                                                                 style = MaterialTheme.typography.labelSmall.copy(
-                                                                    fontSize = 10.sp,
+                                                                    fontSize = 12.sp,
                                                                     fontWeight = FontWeight.ExtraBold
                                                                 ),
                                                                 color = stageAccent
@@ -730,7 +730,7 @@ fun BeginnerSyllabusScreen(
                                                     Text(
                                                         text = bText("Perfect", "Sempurna"),
                                                         style = MaterialTheme.typography.labelSmall.copy(
-                                                            fontSize = 9.sp,
+                                                            fontSize = 12.sp,
                                                             fontWeight = FontWeight.Bold
                                                         ),
                                                         color = extended.gold
@@ -808,8 +808,8 @@ fun BeginnerSyllabusScreen(
                                                     bText("STAGE BOSS DEFEATED · SEAL UNLOCKED ✓", "BOS TAHAP TUMBANG · STEMPEL TERBUKA ✓")
                                                 } else {
                                                     bText(
-                                                        "⚔️ STAGE BOSS · ${stage.bossTimeSeconds}s GAUNTLET (+120 XP)",
-                                                        "⚔️ BOS TAHAP · TANTANGAN ${stage.bossTimeSeconds}d (+120 XP)"
+                                                        "STAGE BOSS · ${stage.bossTimeSeconds}s GAUNTLET (+120 XP)",
+                                                        "BOS TAHAP · TANTANGAN ${stage.bossTimeSeconds}d (+120 XP)"
                                                     )
                                                 },
                                                 style = MaterialTheme.typography.labelSmall.copy(

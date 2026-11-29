@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.localizedSubCategory
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
@@ -621,7 +622,7 @@ fun SmartFlashcardScreen(
                                             .padding(horizontal = 10.dp, vertical = 5.dp)
                                     ) {
                                         Text(
-                                            text = "${card.partOfSpeech.uppercase()} • ${card.subCategory}",
+                                            text = "${card.partOfSpeech.uppercase()} • ${localizedSubCategory(card.subCategory)}",
                                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
                                             color = MaterialTheme.colorScheme.primary
                                         )
@@ -770,7 +771,7 @@ fun SmartFlashcardScreen(
                                             Text(
                                                 text = bText("Swipe left for Again • right for Good", "Geser kiri untuk Lagi • kanan untuk Bagus"),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
                                     }

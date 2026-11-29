@@ -393,7 +393,7 @@ fun BeginnerLessonScreen(
                                         Text(
                                             text = policyBadge,
                                             style = MaterialTheme.typography.labelSmall.copy(
-                                                fontSize = 10.sp,
+                                                fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold
                                             ),
                                             color = trackAccent
@@ -444,7 +444,7 @@ fun BeginnerLessonScreen(
                                                             Text(
                                                                 text = bText("Peek reading", "Intip bacaan"),
                                                                 style = MaterialTheme.typography.labelSmall.copy(
-                                                                    fontSize = 10.sp,
+                                                                    fontSize = 12.sp,
                                                                     fontWeight = FontWeight.Bold
                                                                 ),
                                                                 color = trackAccent
@@ -555,8 +555,8 @@ fun BeginnerLessonScreen(
                                         Text(
                                             text = if (isAudioFirst) {
                                                 bText(
-                                                    "🎧 LISTEN & BUILD ${buildIndex + 1} / ${lesson.sentenceExercises.size}",
-                                                    "🎧 DENGAR & SUSUN ${buildIndex + 1} / ${lesson.sentenceExercises.size}"
+                                                    "LISTEN & BUILD ${buildIndex + 1} / ${lesson.sentenceExercises.size}",
+                                                    "DENGAR & SUSUN ${buildIndex + 1} / ${lesson.sentenceExercises.size}"
                                                 )
                                             } else {
                                                 bText(
@@ -1090,8 +1090,8 @@ fun BeginnerLessonScreen(
                                             Text(
                                                 text = if (isAudioCheck) {
                                                     bText(
-                                                        "🎧 EAR CHECK ${qIdx + 1} / ${lesson.miniChecks.size}",
-                                                        "🎧 LATIHAN TELINGA ${qIdx + 1} / ${lesson.miniChecks.size}"
+                                                        "EAR CHECK ${qIdx + 1} / ${lesson.miniChecks.size}",
+                                                        "LATIHAN TELINGA ${qIdx + 1} / ${lesson.miniChecks.size}"
                                                     )
                                                 } else {
                                                     bText(

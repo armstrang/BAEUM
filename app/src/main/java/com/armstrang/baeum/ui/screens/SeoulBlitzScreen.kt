@@ -178,7 +178,7 @@ fun SeoulBlitzScreen(
                                     ) {
                                         Icon(HanjiIcons.Stamp, contentDescription = null, tint = extended.gold, modifier = Modifier.size(16.dp))
                                         Text(
-                                            text = bText("NEW PERSONAL RECORD · 신기록!", "REKOR PRIBADI BARU · 신기록!"),
+                                            text = bText("NEW PERSONAL RECORD!", "REKOR PRIBADI BARU!"),
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
                                             color = extended.gold
                                         )

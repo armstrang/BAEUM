@@ -136,7 +136,7 @@ fun MistakeRedemptionScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             BaeumTopBar(
-                title = bText("Mistake Redemption Drill", "Balas Dendam Kesalahan"),
+                title = bText("Mistake Redemption Drill", "Perbaiki Kesalahan"),
                 subtitle = bText(
                     "${items.size} pending · +${BeginnerSyllabusCatalog.REDEMPTION_BONUS_XP} XP each",
                     "${items.size} tersisa · +${BeginnerSyllabusCatalog.REDEMPTION_BONUS_XP} XP per soal"
@@ -219,8 +219,8 @@ fun MistakeRedemptionScreen(
                             ) {
                                 Text(
                                     text = bText(
-                                        "🔥 REDEMPTION · ${currentItem.lesson.titleEn}",
-                                        "🔥 BALAS DENDAM · ${currentItem.lesson.titleId}"
+                                        "REDEMPTION · ${currentItem.lesson.titleEn}",
+                                        "PERBAIKI KESALAHAN · ${currentItem.lesson.titleId}"
                                     ),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
                                     color = extended.cherryPink
@@ -366,8 +366,8 @@ fun MistakeRedemptionScreen(
                             ) {
                                 Text(
                                     text = bText(
-                                        "🔥 REDEMPTION · ${currentItem.lesson.titleEn}",
-                                        "🔥 BALAS DENDAM · ${currentItem.lesson.titleId}"
+                                        "REDEMPTION · ${currentItem.lesson.titleEn}",
+                                        "PERBAIKI KESALAHAN · ${currentItem.lesson.titleId}"
                                     ),
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
                                     color = extended.cherryPink

@@ -27,6 +27,14 @@ Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
 - **Pusat Ujian**: kartu rekomendasi menampilkan batas lulus + skor terbaik/"Belum ada skor"; ujian lain tampil sebagai kartu ringkas (satu ketukan → panduan, dengan opsi *Latihan saja*); **Percobaan terakhir** (3 terbaru, atau empty state) menggantikan tombol riwayat.
 - `ClutterBudgetTest` kini memeriksa aturan: maks 1 tombol utama per layar, maks 4 tombol setara sejajar, plus batas jumlah yang lebih longgar.
 
+### UI/UX — memperkuat yang lemah
+- **Beranda tanpa info dobel**: kartu silabus kini "Jalur kamu" (progres jalur + 3 pelajaran *berikutnya*, tidak mengulang pelajaran di kartu utama); misi ketiga jadi "Latih suara" (1 sesi Bicara/Ujian), tidak mengulang target kata harian.
+- **Hierarki lebih tenang**: kartu "Hari ini" tanpa glow; misi harian berupa baris rata dengan pemisah tipis (bukan kartu di dalam kartu) dan satu progres bar total.
+- **Frasa hari ini** lebih ringkas: jawaban berupa chip berjajar, kartu menyusut setelah dijawab.
+- **Label satu bahasa**: Hangul dekoratif dihapus dari label antarmuka (rank, stempel, rekor, laporan skor, tombol ujian); sub-kategori kosakata diterjemahkan (mis. "Suku kata dasar"); catatan panduan ujian kini dwibahasa; "Balas Dendam" → "Perbaiki Kesalahan"; emoji sisa (🔥 🎧 🎙 ⚔️) dihapus.
+- **Keterbacaan**: `labelSmall` 11.5→12sp, ukuran font paksa 9–11sp dinaikkan ke 12sp, teks sekunder tidak lagi dipudarkan.
+- **Pusat Ujian**: subjudul satu baris; pernyataan tidak berafiliasi pindah ke bawah halaman dan ke dialog panduan; kartu ujian lain cukup "64 soal · 150 mnt".
+
 ### UI/UX (pass dengan screenshot tour)
 - **Ikon aplikasi baru yang menyatu**: vektor "배" + kilau (adaptive + *themed/monochrome* Android 13+), ikon notifikasi dengan bentuk yang sama. Sebelumnya foreground berupa JPEG berlatar sendiri dan tanpa lapisan monokrom.
 - Registri `BaeumIcons`: Kosakata/Kartu/Kuis/Tata Bahasa kini punya ikon berbeda (sebelumnya tiga ikon buku).

@@ -27,6 +27,28 @@ fun isIndonesian(): Boolean = LocalBaeumLang.current.equals("ID", ignoreCase = t
 @Composable
 fun bText(en: String, id: String): String = if (isIndonesian()) id else en
 
+/** Display label for a vocabulary sub-category key (keys stay English: they are used in logic). */
+private val subCategoryId = mapOf(
+    "Basic Syllables" to "Suku kata dasar",
+    "Batchim & Tense" to "Batchim & kala",
+    "Sound Changes" to "Perubahan bunyi",
+    "Daily communication" to "Komunikasi sehari-hari",
+    "Social & Honorifics" to "Sosial & honorifik",
+    "Workplace safety" to "Keselamatan kerja",
+    "Workplace culture" to "Budaya kerja",
+    "Manufacturing" to "Manufaktur",
+    "Agriculture" to "Pertanian",
+    "Fisheries" to "Perikanan",
+    "Shopping" to "Belanja",
+    "Cafe & Dining" to "Kafe & makan",
+    "Travel" to "Perjalanan",
+    "Transportation" to "Transportasi",
+    "Interviews" to "Wawancara",
+)
+
+@Composable
+fun localizedSubCategory(raw: String): String = if (isIndonesian()) subCategoryId[raw] ?: raw else raw
+
 fun bStr(lang: String, en: String, id: String): String =
     if (lang.equals("ID", ignoreCase = true)) id else en
 

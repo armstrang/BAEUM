@@ -110,6 +110,7 @@ import java.util.Locale
 internal val CIRCLED_NUMBERS = listOf("①", "②", "③", "④", "⑤")
 
 internal val EXAM_WHITESPACE_REGEX = Regex("\\s+")
+private val LEADING_NUMBER = Regex("""^\d+""")
 
 // ==================== SCREEN 20 — EXAMINATION CENTER ====================
 @Composable
@@ -159,8 +160,8 @@ fun ExamCenterScreen(
                 BaeumBrandHeader(
                     title = bText("Exam Center", "Pusat Ujian"),
                     subtitle = bText(
-                        "TOPIK-style simulations with OMR, period timers & audio limits. Not affiliated with NIIED or HRD Korea.",
-                        "Simulasi bergaya TOPIK dengan OMR, timer sesi & batas audio. Tidak berafiliasi dengan NIIED atau HRD Korea."
+                        "TOPIK-style exam practice",
+                        "Latihan ujian bergaya TOPIK"
                     ),
                     onSettingsClick = onOpenSettings
                 )
@@ -251,8 +252,43 @@ fun ExamCenterScreen(
                     }
                 }
             }
+            Text(
+                text = examDisclaimer(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+                    .testTag("exam_disclaimer")
+            )
             Spacer(modifier = Modifier.height(12.dp))
         }
+    }
+}
+
+@Composable
+private fun examDisclaimer(): String = bText(
+    "Independent practice. Not affiliated with NIIED or HRD Korea; scores are estimates, not certificates.",
+    "Latihan mandiri. Tidak berafiliasi dengan NIIED atau HRD Korea; skor hanya perkiraan, bukan sertifikat."
+)
+
+@Composable
+private fun ExamType.localizedReferenceNote(): String = if (!isIndonesian()) officialReferenceNote else when (this) {
+    ExamType.TOPIK_I -> "Simulasi latihan mandiri bergaya TOPIK I (70 soal, 100 menit, audio diputar 2×)."
+    ExamType.TOPIK_II -> "Simulasi latihan mandiri 2 sesi bergaya TOPIK II (Sesi 1 Menyimak + Menulis 51–54, Sesi 2 Membaca). Tulisan dinilai dengan rubrik lokal."
+    ExamType.EPS_TOPIK -> "Latihan UBT dunia kerja bergaya EPS-TOPIK (40 soal, 50 menit, Membaca lalu Menyimak)."
+    ExamType.TOPIK_SPEAKING -> "Latihan 6 tugas bergaya TOPIK Speaking IBT dengan rekaman suara & penilaian rubrik lokal."
+}
+
+/** Short format line for compact cards, e.g. "64 Qs · 150 min". Details live in the briefing. */
+@Composable
+private fun ExamType.shortFormat(): String {
+    val count = LEADING_NUMBER.find(fullQuestionSummaryEn)?.value ?: "?"
+    return if (this == ExamType.TOPIK_SPEAKING) {
+        bText("$count tasks · $fullDurationMinutes min", "$count tugas · $fullDurationMinutes mnt")
+    } else {
+        bText("$count questions · $fullDurationMinutes min", "$count soal · $fullDurationMinutes mnt")
     }
 }
 
@@ -438,7 +474,6 @@ internal fun ExamCompactCard(
     bestAttempt: ExamAttemptEntity?,
     onOpen: () -> Unit
 ) {
-    val isId = isIndonesian()
     SeoulCard(
         modifier = Modifier
             .fillMaxWidth()
@@ -469,11 +504,9 @@ internal fun ExamCompactCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (isId) examType.fullQuestionSummaryId else examType.fullQuestionSummaryEn,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    text = examType.shortFormat(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (bestAttempt != null) {
                     Text(
@@ -720,7 +753,7 @@ internal fun ExamBriefingDialog(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = bText("EXAM RULES (수험 유의사항)", "ATURAN SIMULASI TOPIK (수험 유의사항)"),
+                            text = bText("EXAM RULES", "ATURAN SIMULASI"),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -769,13 +802,13 @@ internal fun ExamBriefingDialog(
                 }
 
                 Text(
-                    text = examType.officialReferenceNote,
+                    text = examType.localizedReferenceNote() + " " + examDisclaimer(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 BaeumPrimaryButton(
-                    text = bText("Start Mock Exam (시험 시작)", "Mulai Simulasi TOPIK (시험 시작)"),
+                    text = bText("Start mock exam", "Mulai simulasi"),
                     onClick = { onStartMock(selectedLength) },
                     testTag = "exam_briefing_start"
                 )

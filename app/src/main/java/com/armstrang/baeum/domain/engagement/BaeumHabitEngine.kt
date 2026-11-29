@@ -530,14 +530,14 @@ object BaeumHabitEngine {
             actionRoute = "seoul_blitz"
         )
 
-        val masteryCurrent = if (activeSkillToday > 0 || wordsToday >= dailyGoalWords) 1 else 0
+        // The word goal already lives in the Home hero ring; this mission asks for active output instead.
         val quest3 = DailyAtelierQuest(
             id = "quest_atelier_$todayKey",
-            titleEn = "Atelier Commitment",
-            titleId = "Komitmen Atelier",
-            subtitleEn = "Hit daily word goal ($dailyGoalWords) or 1 Speak/Exam",
-            subtitleId = "Capai target harian ($dailyGoalWords) atau 1 Bicara/Ujian",
-            current = masteryCurrent,
+            titleEn = "Use your voice",
+            titleId = "Latih suara",
+            subtitleEn = "Finish 1 Speak or Exam session",
+            subtitleId = "Selesaikan 1 sesi Bicara atau Ujian",
+            current = if (activeSkillToday > 0) 1 else 0,
             target = 1,
             xpReward = 35,
             actionRoute = "speaking_hub"

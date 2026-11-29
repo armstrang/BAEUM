@@ -186,7 +186,7 @@ internal fun SeoulHeroRankAndRhythmStrip(
                 }
                 Column {
                     Text(
-                        text = "Lv.${rank.level} ${rank.titleKo} · ${bText(rank.titleEn, rank.titleId)}",
+                        text = "Lv.${rank.level} · ${bText(rank.titleEn, rank.titleId)}",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = textColor,
                         maxLines = 1,
@@ -281,7 +281,7 @@ internal fun SeoulHeroRankAndRhythmStrip(
                         Text(
                             text = bText(bead.shortLabelEn, bead.shortLabelId),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 10.sp,
+                                fontSize = 12.sp,
                                 fontWeight = if (bead.isToday) FontWeight.ExtraBold else FontWeight.Medium
                             ),
                             color = if (bead.isToday) textColor else subTextColor
@@ -300,187 +300,6 @@ internal fun SeoulHeroRankAndRhythmStrip(
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = streakTextColor
             )
-        }
-    }
-}
-
-@Composable
-internal fun DailySeoulSparkCard(
-    spark: DailySeoulSpark,
-    isCompleted: Boolean,
-    onSpeakKorean: (String) -> Unit,
-    onAnswerResult: (Boolean) -> Unit
-) {
-    val extended = LocalBaeumColors.current
-    val primary = MaterialTheme.colorScheme.primary
-    var wrongShakeSeq by remember(spark.dayKey) { mutableIntStateOf(0) }
-    var wrongOption by remember(spark.dayKey) { mutableStateOf<String?>(null) }
-
-    BaeumGlassCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .gentleShake(wrongShakeSeq)
-            .testTag("home_daily_spark_card"),
-        style = BaeumGlassStyle.STANDARD,
-        accentGlowColor = if (isCompleted) extended.mint else extended.gold
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(
-                    imageVector = HanjiIcons.Xp,
-                    contentDescription = null,
-                    tint = if (isCompleted) extended.mint else extended.gold,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = bText("DAILY SEOUL SPARK · 오늘의 한마디", "PERCIKAN SEOUL · 오늘의 한마디"),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        letterSpacing = 1.1.sp,
-                        fontWeight = FontWeight.Bold
-                    ),
-                    color = if (isCompleted) extended.mint else extended.gold
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .clip(HabitPillShape)
-                    .background((if (isCompleted) extended.mint else extended.gold).copy(alpha = 0.16f))
-                    .border(
-                        1.dp,
-                        (if (isCompleted) extended.mint else extended.gold).copy(alpha = 0.45f),
-                        HabitPillShape
-                    )
-                    .padding(horizontal = 9.dp, vertical = 4.dp)
-            ) {
-                Text(
-                    text = if (isCompleted) bText("LIT ✓", "MENYALA ✓") else "+${spark.xpReward} XP",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
-                    color = if (isCompleted) extended.mint else extended.gold
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = korean(spark.hangul),
-                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                if (spark.romanization.isNotBlank()) {
-                    Text(
-                        text = "${spark.romanization}  •  ${spark.curriculumBadge}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(primary.copy(alpha = 0.14f))
-                    .border(1.dp, primary.copy(alpha = 0.35f), CircleShape)
-                    .tactileClickable(pressedScale = 0.90f) { onSpeakKorean(spark.hangul) },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = HanjiIcons.Audio,
-                    contentDescription = bText("Listen to Daily Spark", "Dengar Percikan Harian"),
-                    tint = primary,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        if (isCompleted) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(SparkOptionShape)
-                    .background(extended.mint.copy(alpha = 0.10f))
-                    .border(1.dp, extended.mint.copy(alpha = 0.32f), SparkOptionShape)
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text(
-                    text = spark.correctMeaning,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = extended.mint
-                )
-                if (spark.exampleKo.isNotBlank()) {
-                    Text(
-                        text = korean(spark.exampleKo),
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-                if (spark.exampleTranslation.isNotBlank()) {
-                    Text(
-                        text = spark.exampleTranslation,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        } else {
-            Text(
-                text = bText("Tap the right meaning to ignite today's momentum:", "Ketuk arti yang benar untuk menyalakan momentum hari ini:"),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                spark.options.forEachIndexed { idx, option ->
-                    val isWrongPick = wrongOption == option
-                    val borderCol = if (isWrongPick) extended.cherryPink.copy(alpha = 0.7f) else extended.glassHighlightBorder
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .clip(SparkOptionShape)
-                            .background(
-                                if (isWrongPick) extended.cherryPink.copy(alpha = 0.12f)
-                                else extended.elevatedSurface.copy(alpha = 0.65f)
-                            )
-                            .border(1.dp, borderCol, SparkOptionShape)
-                            .tactileClickable(pressedScale = 0.96f) {
-                                if (option == spark.correctMeaning) {
-                                    wrongOption = null
-                                    onAnswerResult(true)
-                                } else {
-                                    wrongOption = option
-                                    wrongShakeSeq += 1
-                                    onAnswerResult(false)
-                                }
-                            }
-                            .padding(horizontal = 14.dp, vertical = 11.dp)
-                            .testTag("home_daily_spark_option_$idx"),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        Text(
-                            text = option,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = if (isWrongPick) extended.cherryPink else MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-            }
         }
     }
 }
