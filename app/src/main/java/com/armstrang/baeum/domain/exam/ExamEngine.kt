@@ -729,6 +729,14 @@ object ExamEngine {
         }
     }
 
+    /*
+     * Cut-off sources:
+     * - TOPIK I (80/140) and TOPIK II (120/150/190/230): NIIED published level cut-offs.
+     * - EPS-TOPIK and TOPIK Speaking bands below are practice ESTIMATES only. EPS-TOPIK pass
+     *   marks are set per sending country and round by HRD Korea, and TOPIK Speaking level
+     *   boundaries are not reproduced here from an official table, so the UI labels them
+     *   "perkiraan" / "est.".
+     */
     private fun buildCutoffLadder(examType: ExamType, totalScore: Int, isId: Boolean): List<ExamCutoffBand> = when (examType) {
         ExamType.TOPIK_I -> listOf(
             ExamCutoffBand(if (isId) "1급 (≥80)" else "Level 1 (≥80)", 80, totalScore >= 80),
@@ -741,17 +749,17 @@ object ExamEngine {
             ExamCutoffBand("6급 (≥230)", 230, totalScore >= 230)
         )
         ExamType.EPS_TOPIK -> listOf(
-            ExamCutoffBand(if (isId) "Minimum (≥80)" else "Min (≥80)", 80, totalScore >= 80),
-            ExamCutoffBand(if (isId) "Batas Lulus (≥110)" else "Cutoff (≥110)", 110, totalScore >= 110),
-            ExamCutoffBand(if (isId) "Kompetitif (≥140)" else "Competitive (≥140)", 140, totalScore >= 140)
+            ExamCutoffBand(if (isId) "Minimum (≥80) · perkiraan" else "Min (≥80) · est.", 80, totalScore >= 80),
+            ExamCutoffBand(if (isId) "Batas Lulus (≥110) · perkiraan" else "Cutoff (≥110) · est.", 110, totalScore >= 110),
+            ExamCutoffBand(if (isId) "Kompetitif (≥140) · perkiraan" else "Competitive (≥140) · est.", 140, totalScore >= 140)
         )
         ExamType.TOPIK_SPEAKING -> listOf(
-            ExamCutoffBand("1급 (30)", 30, totalScore >= 30),
-            ExamCutoffBand("2급 (60)", 60, totalScore >= 60),
-            ExamCutoffBand("3급 (90)", 90, totalScore >= 90),
-            ExamCutoffBand("4급 (120)", 120, totalScore >= 120),
-            ExamCutoffBand("5급 (150)", 150, totalScore >= 150),
-            ExamCutoffBand("6급 (170)", 170, totalScore >= 170)
+            ExamCutoffBand(if (isId) "1급 (30) · perkiraan" else "1급 (30) · est.", 30, totalScore >= 30),
+            ExamCutoffBand(if (isId) "2급 (60) · perkiraan" else "2급 (60) · est.", 60, totalScore >= 60),
+            ExamCutoffBand(if (isId) "3급 (90) · perkiraan" else "3급 (90) · est.", 90, totalScore >= 90),
+            ExamCutoffBand(if (isId) "4급 (120) · perkiraan" else "4급 (120) · est.", 120, totalScore >= 120),
+            ExamCutoffBand(if (isId) "5급 (150) · perkiraan" else "5급 (150) · est.", 150, totalScore >= 150),
+            ExamCutoffBand(if (isId) "6급 (170) · perkiraan" else "6급 (170) · est.", 170, totalScore >= 170)
         )
     }
 
