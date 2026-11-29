@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -120,7 +121,7 @@ fun HangulWritingScreen(
                 demoProgress.snapTo(1f)
             } else {
                 demoProgress.snapTo(0f)
-                demoProgress.animateTo(1f, animationSpec = tween(durationMillis = 1200))
+                demoProgress.animateTo(1f, animationSpec = Motion.spatialSlow())
             }
         }
     }

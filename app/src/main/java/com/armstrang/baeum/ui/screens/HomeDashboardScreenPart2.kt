@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Schedule
@@ -174,19 +175,19 @@ fun HomeDashboardScreen(
     }
 
     val colorMs = if (extended.reducedMotion) 0 else 400
-    val eyebrowColor by animateColorAsState(targetPalette.eyebrowColor, tween(colorMs), label = "hero_eyebrow")
-    val countColor by animateColorAsState(targetPalette.countColor, tween(colorMs), label = "hero_count")
-    val subCountColor by animateColorAsState(targetPalette.subCountColor, tween(colorMs), label = "hero_subcount")
-    val streakBg by animateColorAsState(targetPalette.streakBg, tween(colorMs), label = "hero_streak_bg")
-    val streakBorder by animateColorAsState(targetPalette.streakBorder, tween(colorMs), label = "hero_streak_border")
-    val streakText by animateColorAsState(targetPalette.streakText, tween(colorMs), label = "hero_streak_text")
-    val dueIconTint by animateColorAsState(targetPalette.dueIconTint, tween(colorMs), label = "hero_due_icon")
-    val dueText by animateColorAsState(targetPalette.dueText, tween(colorMs), label = "hero_due_text")
-    val ringAccent by animateColorAsState(targetPalette.ringAccent, tween(colorMs), label = "hero_ring_accent")
-    val ringTrack by animateColorAsState(targetPalette.ringTrack, tween(colorMs), label = "hero_ring_track")
-    val skyPillBg by animateColorAsState(targetPalette.skyPillBg, tween(colorMs), label = "hero_sky_pill_bg")
-    val skyPillBorder by animateColorAsState(targetPalette.skyPillBorder, tween(colorMs), label = "hero_sky_pill_border")
-    val skyPillContent by animateColorAsState(targetPalette.skyPillContent, tween(colorMs), label = "hero_sky_pill_content")
+    val eyebrowColor by animateColorAsState(targetPalette.eyebrowColor, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_eyebrow")
+    val countColor by animateColorAsState(targetPalette.countColor, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_count")
+    val subCountColor by animateColorAsState(targetPalette.subCountColor, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_subcount")
+    val streakBg by animateColorAsState(targetPalette.streakBg, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_streak_bg")
+    val streakBorder by animateColorAsState(targetPalette.streakBorder, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_streak_border")
+    val streakText by animateColorAsState(targetPalette.streakText, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_streak_text")
+    val dueIconTint by animateColorAsState(targetPalette.dueIconTint, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_due_icon")
+    val dueText by animateColorAsState(targetPalette.dueText, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_due_text")
+    val ringAccent by animateColorAsState(targetPalette.ringAccent, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_ring_accent")
+    val ringTrack by animateColorAsState(targetPalette.ringTrack, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_ring_track")
+    val skyPillBg by animateColorAsState(targetPalette.skyPillBg, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_sky_pill_bg")
+    val skyPillBorder by animateColorAsState(targetPalette.skyPillBorder, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_sky_pill_border")
+    val skyPillContent by animateColorAsState(targetPalette.skyPillContent, Motion.effectsDefault(reduced = (colorMs) == 0), label = "hero_sky_pill_content")
 
     val heroShape = remember { BaeumShapes.XL }
     val heroBorderBrush = remember(activeSky) { Brush.linearGradient(targetPalette.borderColors) }
@@ -234,7 +235,7 @@ fun HomeDashboardScreen(
             ) {
                 Crossfade(
                     targetState = activeSky,
-                    animationSpec = tween(if (extended.reducedMotion) 0 else 500, easing = BaeumMotion.SilkEasing),
+                    animationSpec = Motion.spatialSlow(reduced = extended.reducedMotion),
                     modifier = Modifier.matchParentSize(),
                     label = "seoul_sky_banner_crossfade"
                 ) { sky ->
@@ -687,12 +688,12 @@ fun HomeDashboardScreen(
                             targetState = pt,
                             transitionSpec = {
                                 if (extended.reducedMotion) {
-                                    fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                                    fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
                                 } else {
-                                    (fadeIn(tween(220, easing = BaeumMotion.SilkEasing)) +
-                                        slideInVertically(tween(220, easing = BaeumMotion.SilkEasing)) { it / 4 })
+                                    (fadeIn(Motion.effectsDefault()) +
+                                        slideInVertically(Motion.spatialDefault()) { it / 4 })
                                         .togetherWith(
-                                            fadeOut(tween(150)) + slideOutVertically(tween(150)) { -it / 4 }
+                                            fadeOut(Motion.effectsFast()) + slideOutVertically(Motion.spatialFast()) { -it / 4 }
                                         )
                                 }
                             },

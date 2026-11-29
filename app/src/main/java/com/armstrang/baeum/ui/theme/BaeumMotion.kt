@@ -109,84 +109,75 @@ object BaeumMotion {
     /**
      * Parallax depth push transition when drilling into a detail/study screen.
      */
+    // Drill-in / back = Material shared-axis Z: the new screen grows up from 92% while
+    // the old one recedes; back reverses it. With predictive back (Android 14+) the
+    // pop-exit tracks the finger, so the page visibly shrinks away like a card.
     fun routePushEnter(reducedMotion: Boolean): EnterTransition {
-        if (reducedMotion) return fadeIn(tween(0))
-        return slideInHorizontally(
-            initialOffsetX = { (it * 0.26f).toInt() },
-            animationSpec = tween(360, easing = SilkEasing)
-        ) + fadeIn(tween(300, easing = SilkEasing)) +
-            scaleIn(initialScale = 0.968f, animationSpec = tween(360, easing = SilkEasing))
+        if (reducedMotion) return fadeIn(Motion.effectsFast())
+        return scaleIn(initialScale = 0.92f, animationSpec = Motion.spatialDefault()) +
+            fadeIn(Motion.effectsDefault())
     }
 
     fun routePushExit(reducedMotion: Boolean): ExitTransition {
-        if (reducedMotion) return fadeOut(tween(0))
-        return slideOutHorizontally(
-            targetOffsetX = { -(it * 0.10f).toInt() },
-            animationSpec = tween(340, easing = SilkEasing)
-        ) + fadeOut(tween(260, easing = VelvetEasing)) +
-            scaleOut(targetScale = 0.955f, animationSpec = tween(340, easing = SilkEasing))
+        if (reducedMotion) return fadeOut(Motion.effectsFast())
+        return scaleOut(targetScale = 1.05f, animationSpec = Motion.spatialDefault()) +
+            fadeOut(Motion.effectsFast())
     }
 
     fun routePopEnter(reducedMotion: Boolean): EnterTransition {
-        if (reducedMotion) return fadeIn(tween(0))
-        return slideInHorizontally(
-            initialOffsetX = { -(it * 0.12f).toInt() },
-            animationSpec = tween(340, easing = SilkEasing)
-        ) + fadeIn(tween(280, easing = SilkEasing)) +
-            scaleIn(initialScale = 0.958f, animationSpec = tween(340, easing = SilkEasing))
+        if (reducedMotion) return fadeIn(Motion.effectsFast())
+        return scaleIn(initialScale = 1.05f, animationSpec = Motion.spatialDefault()) +
+            fadeIn(Motion.effectsDefault())
     }
 
     fun routePopExit(reducedMotion: Boolean): ExitTransition {
-        if (reducedMotion) return fadeOut(tween(0))
-        return slideOutHorizontally(
-            targetOffsetX = { (it * 0.24f).toInt() },
-            animationSpec = tween(340, easing = SilkEasing)
-        ) + fadeOut(tween(240, easing = VelvetEasing)) +
-            scaleOut(targetScale = 0.968f, animationSpec = tween(340, easing = SilkEasing))
+        if (reducedMotion) return fadeOut(Motion.effectsFast())
+        return scaleOut(targetScale = 0.90f, animationSpec = Motion.spatialDefault()) +
+            fadeOut(Motion.effectsFast())
     }
 
     /**
      * Directional shared-axis transition when switching top-level dock tabs.
      */
     fun tabEnter(forward: Boolean, reducedMotion: Boolean): EnterTransition {
-        if (reducedMotion) return fadeIn(tween(0))
+        if (reducedMotion) return fadeIn(Motion.effectsFast())
         val dir = if (forward) 1 else -1
         return slideInHorizontally(
             initialOffsetX = { (it * 0.11f * dir).toInt() },
-            animationSpec = tween(290, easing = SilkEasing)
-        ) + fadeIn(tween(250, easing = VelvetEasing)) +
-            scaleIn(initialScale = 0.982f, animationSpec = tween(290, easing = SilkEasing))
+            animationSpec = Motion.spatialDefault()
+        ) + fadeIn(Motion.effectsDefault()) +
+            scaleIn(initialScale = 0.982f, animationSpec = Motion.spatialDefault())
     }
 
     fun tabExit(forward: Boolean, reducedMotion: Boolean): ExitTransition {
-        if (reducedMotion) return fadeOut(tween(0))
+        if (reducedMotion) return fadeOut(Motion.effectsFast())
         val dir = if (forward) -1 else 1
         return slideOutHorizontally(
             targetOffsetX = { (it * 0.08f * dir).toInt() },
-            animationSpec = tween(240, easing = SilkEasing)
-        ) + fadeOut(tween(190, easing = VelvetEasing)) +
-            scaleOut(targetScale = 0.985f, animationSpec = tween(240, easing = SilkEasing))
+            animationSpec = Motion.spatialDefault()
+        ) + fadeOut(Motion.effectsFast()) +
+            scaleOut(targetScale = 0.985f, animationSpec = Motion.spatialFast())
     }
 
     /**
      * Silky vertical unfurl enter/exit for hints, explanations, solved bars, and callouts.
      */
     fun silkExpandEnter(reducedMotion: Boolean): EnterTransition {
-        if (reducedMotion) return fadeIn(tween(0))
+        if (reducedMotion) return fadeIn(Motion.effectsFast())
         return expandVertically(
             animationSpec = sizeSpring(),
             expandFrom = Alignment.Top
-        ) + fadeIn(tween(240, easing = VelvetEasing)) +
+        ) + fadeIn(Motion.effectsDefault()) +
             scaleIn(initialScale = 0.96f, animationSpec = silkSpring())
     }
 
     fun silkCollapseExit(reducedMotion: Boolean): ExitTransition {
-        if (reducedMotion) return fadeOut(tween(0))
+        if (reducedMotion) return fadeOut(Motion.effectsFast())
         return shrinkVertically(
-            animationSpec = tween(200, easing = SilkEasing),
+            animationSpec = Motion.spatialFast(),
             shrinkTowards = Alignment.Top
-        ) + fadeOut(tween(160)) +
-            scaleOut(targetScale = 0.97f, animationSpec = tween(180))
+        ) + fadeOut(Motion.effectsFast()) +
+            scaleOut(targetScale = 0.97f, animationSpec = Motion.spatialFast())
     }
 
     /**
@@ -199,18 +190,18 @@ object BaeumMotion {
         durationMs: Int = 300
     ): ContentTransform {
         if (reducedMotion) {
-            return fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+            return fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
         }
-        val slideSpec = tween<IntOffset>(durationMs, easing = SilkEasing)
+        val slideSpec = Motion.spatialDefault<IntOffset>(reduced = (durationMs) == 0)
         val exitMs = (durationMs * 0.68f).toInt()
         val direction = if (forward) 1 else -1
         return (slideInHorizontally(slideSpec) { direction * (it * 0.16f).toInt() } +
-            fadeIn(tween(durationMs, easing = SilkEasing)) +
-            scaleIn(initialScale = 0.968f, animationSpec = tween(durationMs, easing = SilkEasing)))
+            fadeIn(Motion.effectsDefault(reduced = (durationMs) == 0)) +
+            scaleIn(initialScale = 0.968f, animationSpec = Motion.spatialDefault(reduced = (durationMs) == 0)))
             .togetherWith(
-                slideOutHorizontally(tween(exitMs, easing = SilkEasing)) { -direction * (it * 0.11f).toInt() } +
-                    fadeOut(tween(exitMs)) +
-                    scaleOut(targetScale = 0.978f, animationSpec = tween(exitMs))
+                slideOutHorizontally(Motion.spatialFast(reduced = (exitMs) == 0)) { -direction * (it * 0.11f).toInt() } +
+                    fadeOut(Motion.effectsFast(reduced = (exitMs) == 0)) +
+                    scaleOut(targetScale = 0.978f, animationSpec = Motion.spatialFast(reduced = (exitMs) == 0))
             )
     }
 
@@ -222,13 +213,13 @@ object BaeumMotion {
         durationMs: Int = 260
     ): ContentTransform {
         if (reducedMotion) {
-            return fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+            return fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
         }
-        return (fadeIn(tween(durationMs, easing = VelvetEasing)) +
-            scaleIn(initialScale = 0.976f, animationSpec = tween(durationMs, easing = SilkEasing)))
+        return (fadeIn(Motion.effectsDefault(reduced = (durationMs) == 0)) +
+            scaleIn(initialScale = 0.976f, animationSpec = Motion.spatialDefault(reduced = (durationMs) == 0)))
             .togetherWith(
-                fadeOut(tween((durationMs * 0.68f).toInt())) +
-                    scaleOut(targetScale = 1.015f, animationSpec = tween((durationMs * 0.68f).toInt()))
+                fadeOut(Motion.effectsFast(reduced = ((durationMs * 0.68f).toInt()) == 0)) +
+                    scaleOut(targetScale = 1.015f, animationSpec = Motion.spatialFast(reduced = ((durationMs * 0.68f).toInt()) == 0))
             )
     }
 }
@@ -245,10 +236,7 @@ fun rememberAnimatedInt(
     val reducedMotion = LocalBaeumColors.current.reducedMotion
     return animateIntAsState(
         targetValue = targetValue,
-        animationSpec = if (reducedMotion) tween(0) else tween(
-            durationMillis = durationMs,
-            easing = BaeumMotion.VelvetEasing
-        ),
+        animationSpec = if (reducedMotion) Motion.spatialFast() else Motion.spatialDefault(reduced = (durationMs) == 0),
         label = label
     )
 }
@@ -268,9 +256,11 @@ fun Modifier.tactilePressScale(
     if (reducedMotion || !enabled) return@composed this
 
     val isPressed by interactionSource.collectIsPressedAsState()
+    // Asymmetric "soft press": sink quickly and critically damped, then release with a
+    // small springy rebound (~3% overshoot) so the surface feels like pressed silk.
     val pressProgressState = animateFloatAsState(
         targetValue = if (isPressed) 1f else 0f,
-        animationSpec = BaeumMotion.silkSpring(),
+        animationSpec = if (isPressed) Motion.spatialFast() else androidx.compose.animation.core.spring(dampingRatio = 0.58f, stiffness = 900f),
         label = "tactile_surface_press"
     )
 
@@ -350,7 +340,7 @@ fun Modifier.breathingPulse(
         initialValue = minScale,
         targetValue = maxScale,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = durationMillis, easing = FastOutSlowInEasing),
+            animation = Motion.loop(durationMillis = durationMillis, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "pulse_scale"
@@ -383,7 +373,7 @@ fun Modifier.luxuryShimmer(
         if (powerSave) return@LaunchedEffect
         repeat(2) {
             progress.snapTo(-0.6f)
-            progress.animateTo(1.6f, tween(durationMillis = durationMillis / 2, easing = LinearEasing))
+            progress.animateTo(1.6f, Motion.timed(durationMillis = durationMillis / 2, easing = LinearEasing))
             kotlinx.coroutines.delay(900)
         }
     }
@@ -436,7 +426,7 @@ fun Modifier.gentleShake(triggerKey: Int): Modifier = composed {
                     animationSpec = if (idx == hops.lastIndex) {
                         BaeumMotion.silkSpring()
                     } else {
-                        tween(durationMillis = 44, easing = FastOutSlowInEasing)
+                        Motion.spatialFast()
                     }
                 )
             }

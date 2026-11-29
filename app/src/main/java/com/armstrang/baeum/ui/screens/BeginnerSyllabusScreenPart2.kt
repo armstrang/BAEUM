@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.StarBorder
@@ -190,17 +191,17 @@ fun BeginnerSyllabusScreen(
                     val selectedIdx = tracks.indexOf(selectedTrack).coerceAtLeast(0)
                     val glidePosState = animateFloatAsState(
                         targetValue = selectedIdx.toFloat(),
-                        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.liquidSpring(),
+                        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.liquidSpring(),
                         label = "syllabus_track_glide"
                     )
                     val activePillColor by animateColorAsState(
                         targetValue = accent.copy(alpha = 0.22f),
-                        animationSpec = tween(if (extended.reducedMotion) 0 else 240),
+                        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                         label = "syllabus_track_pill_fill"
                     )
                     val activePillBorder by animateColorAsState(
                         targetValue = accent.copy(alpha = 0.85f),
-                        animationSpec = tween(if (extended.reducedMotion) 0 else 240),
+                        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                         label = "syllabus_track_pill_border"
                     )
 
@@ -233,12 +234,12 @@ fun BeginnerSyllabusScreen(
                             val interaction = remember { MutableInteractionSource() }
                             val badgeColor by animateColorAsState(
                                 targetValue = if (isSelected) tAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                                animationSpec = tween(if (extended.reducedMotion) 0 else 200),
+                                animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                                 label = "track_badge_tint_${track.name}"
                             )
                             val titleColor by animateColorAsState(
                                 targetValue = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                                animationSpec = tween(if (extended.reducedMotion) 0 else 200),
+                                animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                                 label = "track_title_tint_${track.name}"
                             )
 

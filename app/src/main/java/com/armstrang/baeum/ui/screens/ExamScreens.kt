@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -331,8 +332,8 @@ fun ExamCenterScreen(
 
             AnimatedVisibility(
                 visible = showHistory,
-                enter = fadeIn(tween(240, easing = BaeumMotion.SilkEasing)) + expandVertically(BaeumMotion.silkSpring()),
-                exit = fadeOut(tween(180)) + shrinkVertically(BaeumMotion.silkSpring())
+                enter = fadeIn(Motion.effectsDefault()) + expandVertically(BaeumMotion.silkSpring()),
+                exit = fadeOut(Motion.effectsFast()) + shrinkVertically(BaeumMotion.silkSpring())
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (attempts.isEmpty()) {

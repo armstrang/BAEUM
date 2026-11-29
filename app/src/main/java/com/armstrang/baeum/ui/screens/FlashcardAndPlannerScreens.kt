@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.TouchApp
@@ -527,13 +528,13 @@ fun SmartFlashcardScreen(
                         targetState = Pair(session.currentIndex, currentCard),
                         transitionSpec = {
                             val ms = if (extended.reducedMotion) 0 else 360
-                            (slideInHorizontally(tween(ms, easing = BaeumMotion.SilkEasing)) { (it * 0.22f).toInt() } +
-                                fadeIn(tween(ms, easing = BaeumMotion.SilkEasing)) +
-                                scaleIn(initialScale = 0.93f, animationSpec = tween(ms, easing = BaeumMotion.SilkEasing)))
+                            (slideInHorizontally(Motion.spatialDefault(reduced = (ms) == 0)) { (it * 0.22f).toInt() } +
+                                fadeIn(Motion.effectsDefault(reduced = (ms) == 0)) +
+                                scaleIn(initialScale = 0.93f, animationSpec = Motion.spatialDefault(reduced = (ms) == 0)))
                                 .togetherWith(
-                                    slideOutHorizontally(tween((ms * 0.8f).toInt(), easing = BaeumMotion.SilkEasing)) { -(it * 0.24f).toInt() } +
-                                        fadeOut(tween((ms * 0.65f).toInt())) +
-                                        scaleOut(targetScale = 0.93f, animationSpec = tween((ms * 0.8f).toInt()))
+                                    slideOutHorizontally(Motion.spatialFast(reduced = ((ms * 0.8f).toInt()) == 0)) { -(it * 0.24f).toInt() } +
+                                        fadeOut(Motion.effectsFast(reduced = ((ms * 0.65f).toInt()) == 0)) +
+                                        scaleOut(targetScale = 0.93f, animationSpec = Motion.spatialFast(reduced = ((ms * 0.8f).toInt()) == 0))
                                 )
                         },
                         label = "flashcard_slide"
@@ -598,7 +599,7 @@ fun SmartFlashcardScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .animateContentSize(
-                                        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.sizeSpring()
+                                        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.sizeSpring()
                                     )
                                     .testTag("flashcard_main_surface"),
                                 style = BaeumGlassStyle.FLASHCARD,
@@ -817,11 +818,11 @@ fun SmartFlashcardScreen(
                     targetState = session.isRevealed,
                     transitionSpec = {
                         val ms = if (extended.reducedMotion) 0 else 280
-                        (fadeIn(tween(ms, easing = BaeumMotion.SilkEasing)) +
-                            slideInVertically(tween(ms, easing = BaeumMotion.SilkEasing)) { it / 4 })
+                        (fadeIn(Motion.effectsDefault(reduced = (ms) == 0)) +
+                            slideInVertically(Motion.spatialDefault(reduced = (ms) == 0)) { it / 4 })
                             .togetherWith(
-                                fadeOut(tween((ms * 0.65f).toInt())) +
-                                    slideOutVertically(tween((ms * 0.65f).toInt())) { -it / 5 }
+                                fadeOut(Motion.effectsFast(reduced = ((ms * 0.65f).toInt()) == 0)) +
+                                    slideOutVertically(Motion.spatialFast(reduced = ((ms * 0.65f).toInt()) == 0)) { -it / 5 }
                             )
                     },
                     label = "flashcard_action_morph"

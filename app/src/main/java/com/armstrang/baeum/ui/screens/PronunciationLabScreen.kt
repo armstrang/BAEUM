@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Stop
@@ -249,9 +250,9 @@ fun PronunciationLabScreen(
                         targetState = activeDrill,
                         transitionSpec = {
                             if (extended.reducedMotion) {
-                                fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                                fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
                             } else {
-                                fadeIn(tween(220)) togetherWith fadeOut(tween(160))
+                                fadeIn(Motion.effectsDefault()) togetherWith fadeOut(Motion.effectsFast())
                             }
                         },
                         label = "active_pron_drill"
@@ -373,7 +374,7 @@ fun PronunciationLabScreen(
                                     initialValue = 0.98f,
                                     targetValue = 1.03f,
                                     animationSpec = infiniteRepeatable(
-                                        animation = tween(650, easing = FastOutSlowInEasing),
+                                        animation = Motion.loop(650, easing = FastOutSlowInEasing),
                                         repeatMode = RepeatMode.Reverse
                                     ),
                                     label = "pulse_scale"

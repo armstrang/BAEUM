@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.navigation
 
+import kotlin.math.roundToInt
+import androidx.compose.runtime.derivedStateOf
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
@@ -238,9 +241,21 @@ internal fun SeoulFloatingGlassDock(
                 val tabWidthPx = with(density) { tabWidth.toPx() }
                 val indicatorIndexState = animateFloatAsState(
                     targetValue = selectedIndex.toFloat(),
-                    animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.liquidSpring(),
+                    animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.liquidSpring(),
                     label = "dock_liquid_pill_offset"
                 )
+
+                // Shape morph: a soft squircle at rest becomes a full pill while it travels,
+                // then settles back — the indicator "flows" between tabs.
+                val travelPill by remember {
+                    derivedStateOf {
+                        val t = abs(indicatorIndexState.value - selectedIndex.toFloat()).coerceIn(0f, 1f)
+                        (t * 6f).roundToInt() / 6f // quantized to 7 shapes: no per-frame Path churn
+                    }
+                }
+                val indicatorShape = remember(travelPill) {
+                    com.armstrang.baeum.ui.theme.SoftShape((20f + (27f - 20f) * travelPill).dp)
+                }
 
                 // Gliding active indicator pill with travel-reactive liquid stretch (zero relayout)
                 Box(
@@ -256,9 +271,9 @@ internal fun SeoulFloatingGlassDock(
                         }
                         .width(tabWidth)
                         .height(54.dp)
-                        .clip(DockPillShape)
+                        .clip(indicatorShape)
                         .background(pillFillBrush)
-                        .border(width = 1.dp, brush = pillBorderBrush, shape = DockPillShape),
+                        .border(width = 1.dp, brush = pillBorderBrush, shape = indicatorShape),
                     contentAlignment = Alignment.TopCenter
                 ) {
                     Box(
@@ -282,12 +297,12 @@ internal fun SeoulFloatingGlassDock(
                         val tabLabel = bText(tab.labelEn, tab.labelId)
                         val focusProgressState = animateFloatAsState(
                             targetValue = if (selected) 1f else 0f,
-                            animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.playfulSpring(),
+                            animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.playfulSpring(),
                             label = "dock_icon_focus_${tab.tagKey}"
                         )
                         val contentTint by animateColorAsState(
                             targetValue = if (selected) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            animationSpec = tween(if (extended.reducedMotion) 0 else 200),
+                            animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                             label = "dock_tint_${tab.tagKey}"
                         )
 
@@ -305,10 +320,8 @@ internal fun SeoulFloatingGlassDock(
                                 verticalArrangement = Arrangement.Center,
                                 modifier = Modifier.padding(vertical = 6.dp)
                             ) {
-                                Icon(
-                                    imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                    contentDescription = tabLabel,
-                                    tint = contentTint,
+                                // Off → On: the duotone tone layer fades in as the tab is selected.
+                                Box(
                                     modifier = Modifier
                                         .size(22.dp)
                                         .graphicsLayer {
@@ -320,7 +333,22 @@ internal fun SeoulFloatingGlassDock(
                                                 translationY = (-1.5f * p).dp.toPx()
                                             }
                                         }
-                                )
+                                ) {
+                                    Icon(
+                                        imageVector = tab.unselectedIcon,
+                                        contentDescription = tabLabel,
+                                        tint = contentTint,
+                                        modifier = Modifier.matchParentSize()
+                                    )
+                                    Icon(
+                                        imageVector = tab.selectedIcon,
+                                        contentDescription = null,
+                                        tint = contentTint,
+                                        modifier = Modifier
+                                            .matchParentSize()
+                                            .graphicsLayer { alpha = focusProgressState.value.coerceIn(0f, 1f) }
+                                    )
+                                }
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = tabLabel,

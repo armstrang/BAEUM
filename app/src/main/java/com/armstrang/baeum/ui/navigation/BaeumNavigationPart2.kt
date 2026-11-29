@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.navigation
 
+import com.armstrang.baeum.ui.theme.Motion
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -928,12 +929,12 @@ internal fun BaeumMainShell(
                             visible = showPrimaryNav,
                             enter = slideInVertically(
                                 initialOffsetY = { it },
-                                animationSpec = tween(if (extended.reducedMotion) 0 else 280, easing = BaeumMotion.SilkEasing)
-                            ) + fadeIn(tween(if (extended.reducedMotion) 0 else 220)),
+                                animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion)
+                            ) + fadeIn(Motion.effectsDefault(reduced = extended.reducedMotion)),
                             exit = slideOutVertically(
                                 targetOffsetY = { it },
-                                animationSpec = tween(if (extended.reducedMotion) 0 else 240, easing = BaeumMotion.SilkEasing)
-                            ) + fadeOut(tween(if (extended.reducedMotion) 0 else 180))
+                                animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion)
+                            ) + fadeOut(Motion.effectsFast(reduced = extended.reducedMotion))
                         ) {
                             SeoulFloatingGlassDock(
                                 tabs = topLevelTabs,

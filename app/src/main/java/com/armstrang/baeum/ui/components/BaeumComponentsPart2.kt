@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.theme.Motion
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -97,12 +98,12 @@ fun SevenDayForecastChart(
             val targetFraction = if (pt.dueCount == 0) 0.14f else (pt.dueCount.toFloat() / maxDue).coerceIn(0.18f, 1f)
             val barFractionState = animateFloatAsState(
                 targetValue = targetFraction,
-                animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.luxurySpring(),
+                animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.luxurySpring(),
                 label = "forecast_bar_${pt.dayOffset}"
             )
             val labelColor by animateColorAsState(
                 targetValue = if (isHighlighted) primary else mutedText,
-                animationSpec = tween(colorAnimMs),
+                animationSpec = Motion.effectsDefault(reduced = (colorAnimMs) == 0),
                 label = "forecast_label_${pt.dayOffset}"
             )
 

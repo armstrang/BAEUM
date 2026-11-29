@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -138,7 +139,7 @@ fun AnalyticsScreen(
     LaunchedEffect(Unit) { chartRevealed = true }
     val chartRevealState = animateFloatAsState(
         targetValue = if (chartRevealed) 1f else 0f,
-        animationSpec = if (extended.reducedMotion) tween(0) else tween(680, easing = BaeumMotion.SilkEasing),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else Motion.spatialSlow(),
         label = "analytics_curve_reveal"
     )
 

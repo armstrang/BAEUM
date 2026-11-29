@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.navigation
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.ProvideInAppLanguageResources
 import com.armstrang.baeum.ui.theme.BaeumIcons
 import android.net.Uri
@@ -232,13 +233,13 @@ fun BaeumAppRoot(
             targetState = rootStage,
             transitionSpec = {
                 if (extended.reducedMotion) {
-                    fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                    fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
                 } else {
-                    (fadeIn(tween(420, easing = BaeumMotion.SilkEasing)) +
-                        scaleIn(initialScale = 0.96f, animationSpec = tween(440, easing = BaeumMotion.SilkEasing)))
+                    (fadeIn(Motion.effectsDefault()) +
+                        scaleIn(initialScale = 0.96f, animationSpec = Motion.spatialSlow()))
                         .togetherWith(
-                            fadeOut(tween(260, easing = BaeumMotion.VelvetEasing)) +
-                                scaleOut(targetScale = 1.03f, animationSpec = tween(280, easing = BaeumMotion.SilkEasing))
+                            fadeOut(Motion.effectsFast()) +
+                                scaleOut(targetScale = 1.03f, animationSpec = Motion.spatialFast())
                         )
                 }
             },

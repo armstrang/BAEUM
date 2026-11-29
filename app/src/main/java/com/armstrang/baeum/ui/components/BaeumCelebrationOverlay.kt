@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Close
@@ -201,7 +202,7 @@ fun FloatingXpBadge(
         progress.snapTo(0f)
         progress.animateTo(
             targetValue = 1f,
-            animationSpec = tween(if (extended.reducedMotion) 250 else 850, easing = BaeumMotion.SilkEasing)
+            animationSpec = Motion.spatialDefault(reduced = (if (extended.reducedMotion) 250 else 850) == 0)
         )
     }
 
@@ -334,12 +335,12 @@ fun GlobalCelebrationToast(
             visible = event != null,
             enter = slideInVertically(
                 initialOffsetY = { -it },
-                animationSpec = tween(if (extended.reducedMotion) 0 else 360, easing = BaeumMotion.SilkEasing)
-            ) + fadeIn(tween(if (extended.reducedMotion) 0 else 240)),
+                animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion)
+            ) + fadeIn(Motion.effectsDefault(reduced = extended.reducedMotion)),
             exit = slideOutVertically(
                 targetOffsetY = { -it },
-                animationSpec = tween(if (extended.reducedMotion) 0 else 240, easing = BaeumMotion.SilkEasing)
-            ) + fadeOut(tween(if (extended.reducedMotion) 0 else 180))
+                animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion)
+            ) + fadeOut(Motion.effectsFast(reduced = extended.reducedMotion))
         ) {
             val current = event ?: return@AnimatedVisibility
             val bgBrush = remember(extended.isDark, accent) {

@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.components.DojangSeal
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -198,7 +199,7 @@ private fun SpeakingWaveCrest(
             initialValue = 0f,
             targetValue = (2f * PI).toFloat(),
             animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 3600, easing = FastOutSlowInEasing),
+                animation = Motion.loop(durationMillis = 3600, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "crest_phase"

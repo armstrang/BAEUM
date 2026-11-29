@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -145,7 +146,7 @@ fun BaeumPrimaryButton(
     val interactionSource = remember { MutableInteractionSource() }
     val enabledAlphaState = animateFloatAsState(
         targetValue = if (enabled) 1f else 0.72f,
-        animationSpec = if (extended.reducedMotion) tween(0) else tween(220, easing = BaeumMotion.VelvetEasing),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else Motion.spatialDefault(),
         label = "primary_btn_enabled_alpha"
     )
 
@@ -469,7 +470,7 @@ fun CircularGoalRing(
     val extended = LocalBaeumColors.current
     val animatedProgressState = animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.luxurySpring(),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.luxurySpring(),
         label = "goal_ring"
     )
     val mintColor = extended.mint
@@ -572,7 +573,7 @@ fun ProgressBarSlim(
     val extended = LocalBaeumColors.current
     val animState = animateFloatAsState(
         targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.silkSpring(),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.silkSpring(),
         label = "slim_progress"
     )
     val endColor = if (color == MaterialTheme.colorScheme.primary) extended.mint else color.copy(alpha = 0.72f)

@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Bolt
@@ -300,7 +301,7 @@ fun SeoulBlitzScreen(
                             state.isFeverMode -> extended.gold
                             else -> extended.mint
                         },
-                        animationSpec = tween(if (extended.reducedMotion) 0 else 240),
+                        animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion),
                         label = "blitz_timer_color"
                     )
 

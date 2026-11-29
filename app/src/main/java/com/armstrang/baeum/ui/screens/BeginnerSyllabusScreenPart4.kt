@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.StarBorder
@@ -673,7 +674,7 @@ fun BeginnerLessonScreen(
                                     // Answer Assembly Tray (tap placed tile to remove it)
                                     val trayBgColor by animateColorAsState(
                                         targetValue = if (buildSolved) extended.mint.copy(alpha = 0.14f) else extended.elevatedSurface.copy(alpha = 0.72f),
-                                        animationSpec = tween(if (extended.reducedMotion) 0 else 240),
+                                        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                                         label = "sentence_tray_bg"
                                     )
                                     val trayBorderColor by animateColorAsState(
@@ -683,7 +684,7 @@ fun BeginnerLessonScreen(
                                             assembledTokens.isNotEmpty() -> trackAccent.copy(alpha = 0.55f)
                                             else -> extended.glassHighlightBorder
                                         },
-                                        animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+                                        animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion),
                                         label = "sentence_tray_border"
                                     )
                                     Box(
@@ -691,7 +692,7 @@ fun BeginnerLessonScreen(
                                             .fillMaxWidth()
                                             .defaultMinSize(minHeight = 76.dp)
                                             .animateContentSize(
-                                                animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.sizeSpring()
+                                                animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.sizeSpring()
                                             )
                                             .clip(LessonOptionShape)
                                             .background(trayBgColor)
@@ -731,12 +732,12 @@ fun BeginnerLessonScreen(
                                                     }
                                                     val chipBg by animateColorAsState(
                                                         targetValue = if (buildSolved) extended.mint.copy(alpha = 0.24f) else trackAccent.copy(alpha = 0.20f),
-                                                        animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+                                                        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                                                         label = "placed_chip_bg_$tileId"
                                                     )
                                                     val chipBorder by animateColorAsState(
                                                         targetValue = if (buildSolved) extended.mint else trackAccent,
-                                                        animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+                                                        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
                                                         label = "placed_chip_border_$tileId"
                                                     )
                                                     Box(
@@ -954,7 +955,7 @@ fun BeginnerLessonScreen(
                                                 val tileInteraction = remember(tileId) { MutableInteractionSource() }
                                                 val usedProgressState = animateFloatAsState(
                                                     targetValue = if (isUsed) 1f else 0f,
-                                                    animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.silkSpring(),
+                                                    animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.silkSpring(),
                                                     label = "bank_tile_used_$tileId"
                                                 )
                                                 Box(
@@ -1149,7 +1150,7 @@ fun BeginnerLessonScreen(
                                                 isAnswered && isPicked && !isTrueOpt -> extended.cherryPink.copy(alpha = 0.16f)
                                                 else -> extended.elevatedSurface.copy(alpha = 0.65f)
                                             },
-                                            animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+                                            animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion),
                                             label = "check_opt_bg_$optIdx"
                                         )
                                         val borderColor by animateColorAsState(
@@ -1158,7 +1159,7 @@ fun BeginnerLessonScreen(
                                                 isAnswered && isPicked && !isTrueOpt -> extended.cherryPink
                                                 else -> extended.glassHighlightBorder
                                             },
-                                            animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+                                            animationSpec = Motion.spatialDefault(reduced = extended.reducedMotion),
                                             label = "check_opt_border_$optIdx"
                                         )
 

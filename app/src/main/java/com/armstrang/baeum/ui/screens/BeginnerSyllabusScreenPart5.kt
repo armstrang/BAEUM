@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -108,12 +109,12 @@ internal fun PhaseStepLabel(
     val extended = LocalBaeumColors.current
     val labelColor by animateColorAsState(
         targetValue = if (active) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-        animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
         label = "phase_step_color"
     )
     val scaleState = animateFloatAsState(
         targetValue = if (active) 1.05f else 1f,
-        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.silkSpring(),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.silkSpring(),
         label = "phase_step_scale"
     )
     Text(

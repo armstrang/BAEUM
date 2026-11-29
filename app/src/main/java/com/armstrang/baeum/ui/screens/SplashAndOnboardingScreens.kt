@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.theme.SplashMottoAccent
 import com.armstrang.baeum.ui.theme.SplashMottoText
@@ -110,7 +111,7 @@ fun SplashScreen(
             initialValue = 0.94f,
             targetValue = 1.08f,
             animationSpec = infiniteRepeatable(
-                animation = tween(2400, easing = FastOutSlowInEasing),
+                animation = Motion.loop(2400, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "halo_pulse"
@@ -124,7 +125,7 @@ fun SplashScreen(
             initialValue = -5f,
             targetValue = 5f,
             animationSpec = infiniteRepeatable(
-                animation = tween(2800, easing = FastOutSlowInEasing),
+                animation = Motion.loop(2800, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "emblem_levitate"
@@ -138,7 +139,7 @@ fun SplashScreen(
             initialValue = 0.20f,
             targetValue = 0.88f,
             animationSpec = infiniteRepeatable(
-                animation = tween(1500, easing = BaeumMotion.SilkEasing),
+                animation = Motion.loop(1500, easing = BaeumMotion.SilkEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "splash_bar_sweep"
@@ -148,12 +149,12 @@ fun SplashScreen(
     androidx.compose.runtime.LaunchedEffect(Unit) { entered = true }
     val entranceScaleState = androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (entered) 1f else 0.86f,
-        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.luxurySpring(),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.luxurySpring(),
         label = "splash_emblem_scale"
     )
     val entranceAlphaState = androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (entered) 1f else 0f,
-        animationSpec = if (extended.reducedMotion) tween(0) else tween(480, easing = BaeumMotion.SilkEasing),
+        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else Motion.spatialSlow(),
         label = "splash_emblem_alpha"
     )
 
@@ -409,12 +410,12 @@ fun OnboardingScreen(
                     val active = idx == step
                     val width by animateDpAsState(
                         targetValue = if (active) 28.dp else 8.dp,
-                        animationSpec = if (extended.reducedMotion) tween(0) else BaeumMotion.silkSpring(),
+                        animationSpec = if (extended.reducedMotion) Motion.spatialFast() else BaeumMotion.silkSpring(),
                         label = "step_pill_$idx"
                     )
                     val color by animateColorAsState(
                         targetValue = if (idx <= step) MaterialTheme.colorScheme.primary else extended.cardBorder,
-                        animationSpec = tween(pillMs),
+                        animationSpec = Motion.effectsDefault(reduced = (pillMs) == 0),
                         label = "step_color_$idx"
                     )
                     Box(

@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -107,7 +108,7 @@ internal fun OnboardingOptionCard(
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val borderColor by animateColorAsState(
         targetValue = if (selected) primary else extended.cardBorder.copy(alpha = 0.6f),
-        animationSpec = tween(if (extended.reducedMotion) 0 else 220),
+        animationSpec = Motion.effectsDefault(reduced = extended.reducedMotion),
         label = "opt_border"
     )
     val bgBrush = androidx.compose.runtime.remember(selected, primaryContainer, extended.glassFillTop, extended.glassFillBottom) {

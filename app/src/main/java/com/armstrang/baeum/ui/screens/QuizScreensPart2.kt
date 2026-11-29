@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Refresh
@@ -310,12 +311,12 @@ fun ActiveQuizScreen(
                     targetState = state.currentIndex to q,
                     transitionSpec = {
                         val ms = if (extended.reducedMotion) 0 else 320
-                        (slideInHorizontally(tween(ms, easing = BaeumMotion.SilkEasing)) { (it * 0.16f).toInt() } +
-                            fadeIn(tween(ms, easing = BaeumMotion.SilkEasing)) +
-                            scaleIn(initialScale = 0.96f, animationSpec = tween(ms, easing = BaeumMotion.SilkEasing)))
+                        (slideInHorizontally(Motion.spatialDefault(reduced = (ms) == 0)) { (it * 0.16f).toInt() } +
+                            fadeIn(Motion.effectsDefault(reduced = (ms) == 0)) +
+                            scaleIn(initialScale = 0.96f, animationSpec = Motion.spatialDefault(reduced = (ms) == 0)))
                             .togetherWith(
-                                slideOutHorizontally(tween((ms * 0.7f).toInt(), easing = BaeumMotion.SilkEasing)) { -(it * 0.14f).toInt() } +
-                                    fadeOut(tween((ms * 0.65f).toInt()))
+                                slideOutHorizontally(Motion.spatialFast(reduced = ((ms * 0.7f).toInt()) == 0)) { -(it * 0.14f).toInt() } +
+                                    fadeOut(Motion.effectsFast(reduced = ((ms * 0.65f).toInt()) == 0))
                             )
                     },
                     label = "quiz_stimulus_transition"
@@ -560,12 +561,12 @@ fun ActiveQuizScreen(
                             val optAnimMs = if (extended.reducedMotion) 0 else 220
                             val borderColor by animateColorAsState(
                                 targetValue = targetBorder,
-                                animationSpec = tween(optAnimMs),
+                                animationSpec = Motion.effectsDefault(reduced = (optAnimMs) == 0),
                                 label = "quiz_opt_border_$idx"
                             )
                             val bgColor by animateColorAsState(
                                 targetValue = targetBg,
-                                animationSpec = tween(optAnimMs),
+                                animationSpec = Motion.effectsDefault(reduced = (optAnimMs) == 0),
                                 label = "quiz_opt_bg_$idx"
                             )
 
@@ -618,13 +619,13 @@ fun ActiveQuizScreen(
                 AnimatedVisibility(
                     visible = state.isChecked,
                     enter = if (extended.reducedMotion) {
-                        fadeIn(tween(0))
+                        fadeIn(Motion.effectsFast())
                     } else {
-                        fadeIn(tween(240, easing = BaeumMotion.SilkEasing)) +
+                        fadeIn(Motion.effectsDefault()) +
                             expandVertically(animationSpec = BaeumMotion.silkSpring()) +
                             scaleIn(initialScale = 0.96f, animationSpec = BaeumMotion.silkSpring())
                     },
-                    exit = fadeOut(tween(if (extended.reducedMotion) 0 else 150))
+                    exit = fadeOut(Motion.effectsFast(reduced = extended.reducedMotion))
                 ) {
                     val accent = if (state.isCorrect) extended.mint else extended.cherryPink
                     SeoulCard(
