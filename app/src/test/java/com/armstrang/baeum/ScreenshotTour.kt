@@ -54,6 +54,36 @@ class ScreenshotTour {
     }
 
     @Test
+    fun tourLightSettings() {
+        assumeTrue(System.getProperty("baeum.screenshots") == "true")
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(4_000)
+        runCatching { rule.onNodeWithTag("onboarding_skip_button").performClick() }
+        rule.mainClock.advanceTimeBy(4_000)
+        repeat(20) {
+            if (rule.onAllNodesWithTag("settings_icon_button").fetchSemanticsNodes().isNotEmpty()) return@repeat
+            rule.mainClock.advanceTimeBy(1_000)
+        }
+        shot("light_debug")
+        rule.onAllNodesWithTag("settings_icon_button")[0].performClick()
+        rule.mainClock.advanceTimeBy(2_000)
+        shot("light_settings_before")
+        // DARK -> LIGHT (or SYSTEM -> DARK -> LIGHT)
+        repeat(2) {
+            rule.onNodeWithTag("settings_theme_row").performClick()
+            rule.mainClock.advanceTimeBy(1_500)
+        }
+        shot("light_settings")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.mainClock.advanceTimeBy(3_000)
+        for (tab in listOf("home", "learn", "speak", "exam", "progress")) {
+            runCatching { rule.onAllNodesWithTag("nav_tab_$tab")[0].performClick() }
+            rule.mainClock.advanceTimeBy(3_000)
+            shot("light_tab_$tab")
+        }
+    }
+
+    @Test
     fun tourEnglish() = runTour("en", "EN")
 
     @Test

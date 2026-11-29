@@ -71,36 +71,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-data class DashboardSummary(
-    val todayWords: Int = 0,
-    val dailyGoal: Int = 20,
-    val streakDays: Int = 0,
-    val longestStreakDays: Int = 0,
-    val dueTodayCount: Int = 0,
-    val overdueCount: Int = 0,
-    val sevenDayForecast: List<DayForecastPoint> = emptyList(),
-    val masteredCount: Int = 0,
-    val totalVocabCount: Int = 0,
-    val totalStudySeconds: Int = 0,
-    val quizAccuracyPercent: Int? = null,
-    val activePathwayLabel: String = "TOPIK I",
-    val activePathwayLearned: Int = 0,
-    val activePathwayTotal: Int = 0,
-    val recommendedFocus: String = "Start Hangul or TOPIK I flashcards"
-)
-
-data class PronunciationPracticeState(
-    val drills: List<PronunciationDrillItem> = KoreanPronunciationEvaluator.defaultDrills,
-    val selectedCategory: PronunciationDrillCategory? = null,
-    val activeDrill: PronunciationDrillItem = KoreanPronunciationEvaluator.defaultDrills.first(),
-    val recognitionState: SpeechRecognitionState = SpeechRecognitionState.Idle,
-    val lastAttempt: PronunciationAttemptResult? = null,
-    val passedDrillIds: Set<String> = emptySet(),
-    val totalAttempts: Int = 0,
-    val isSpeechServiceAvailable: Boolean = true,
-    val isOnDeviceAvailable: Boolean = false
-)
-
 class BaeumViewModel(
     val repository: BaeumRepository,
     val audioController: KoreanAudioController,
@@ -318,11 +288,18 @@ class BaeumViewModel(
     )
     val pronunciationPractice: StateFlow<PronunciationPracticeState> = _pronunciationPractice.asStateFlow()
 
-    private val _activeExam = MutableStateFlow<ActiveExamSession?>(null)
-    val activeExam: StateFlow<ActiveExamSession?> = _activeExam.asStateFlow()
+    private val exam = ExamSessionController(
+        scope = viewModelScope,
+        repository = repository,
+        userPreferencesRepository = userPreferencesRepository,
+        audioController = audioController,
+        allVocab = { allVocab.value },
+        translationLang = { settings.value.translationLanguage },
+        onExamStarted = { _liveConversation.value = null }
+    )
+    val activeExam: StateFlow<ActiveExamSession?> = exam.activeExam
 
-    private val _lastExamReport = MutableStateFlow<ExamReport?>(null)
-    val lastExamReport: StateFlow<ExamReport?> = _lastExamReport.asStateFlow()
+    val lastExamReport: StateFlow<ExamReport?> = exam.lastExamReport
 
     private val _statusMessage = MutableStateFlow<String?>(null)
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
@@ -422,7 +399,7 @@ class BaeumViewModel(
         viewModelScope.launch {
             audioController.captureState.collect { cap ->
                 if (_liveConversation.value == null) {
-                    val activeExamSession = _activeExam.value
+                    val activeExamSession = exam.activeExam.value
                     val activeExamQ = activeExamSession?.currentQuestion
                     if (activeExamSession != null && !activeExamSession.isSubmitted &&
                         activeExamQ != null && activeExamQ.section == "Speaking" &&
@@ -1288,196 +1265,26 @@ class BaeumViewModel(
         )
     }
 
-    // ==================== EXAMINATION ENGINE ====================
+    // ==================== EXAMINATION ENGINE (see ExamSessionController) ====================
     fun startExam(
         examType: ExamType,
         mode: ExamSessionMode,
         paperLength: ExamPaperLength = ExamPaperLength.STANDARD
-    ) {
-        audioController.stopSpeaking()
-        audioController.resetCapture()
-        _liveConversation.value = null
-        _activeExam.value = ExamEngine.startExam(
-            examType = examType,
-            mode = mode,
-            allVocab = allVocab.value,
-            translationLang = settings.value.translationLanguage,
-            paperLength = paperLength
-        )
-        _lastExamReport.value = null
-    }
-
-    fun playExamAudio(questionId: String) {
-        val session = _activeExam.value ?: return
-        if (session.isSubmitted) return
-        val q = session.questions.firstOrNull { it.id == questionId } ?: return
-        val script = q.audioTranscriptKo ?: return
-        if (!session.canPlayAudio(q)) return
-
-        val key = session.audioQuotaKey(q)
-        val nextCount = (session.audioPlayCounts[key] ?: 0) + 1
-        _activeExam.update { cur ->
-            if (cur == null || cur.isSubmitted) cur
-            else cur.copy(audioPlayCounts = cur.audioPlayCounts + (key to nextCount))
-        }
-        audioController.speakKorean(script)
-    }
-
-    fun stopExamAudio() {
-        audioController.stopSpeaking()
-    }
-
-    fun startExamVoiceAnswer() {
-        val session = _activeExam.value ?: return
-        if (session.isSubmitted || session.currentQuestion?.section != "Speaking") return
-        audioController.stopSpeaking()
-        audioController.startKoreanListening()
-    }
-
-    fun stopExamVoiceAnswer() {
-        audioController.stopListening()
-    }
-
-    fun selectExamOption(questionId: String, optionIndex: Int) {
-        _activeExam.update { session ->
-            if (session == null || session.isSubmitted) session
-            else {
-                val updatedElims = session.eliminatedOptions[questionId]?.minus(optionIndex)
-                val nextElimMap = if (updatedElims.isNullOrEmpty()) {
-                    session.eliminatedOptions - questionId
-                } else {
-                    session.eliminatedOptions + (questionId to updatedElims)
-                }
-                session.copy(
-                    selectedOptions = session.selectedOptions + (questionId to optionIndex),
-                    eliminatedOptions = nextElimMap
-                )
-            }
-        }
-    }
-
-    fun toggleEliminateExamOption(questionId: String, optionIndex: Int) {
-        _activeExam.update { session ->
-            if (session == null || session.isSubmitted) session
-            else {
-                val curSet = session.eliminatedOptions[questionId].orEmpty().toMutableSet()
-                val added = curSet.add(optionIndex)
-                if (!added) curSet.remove(optionIndex)
-                val nextElimMap = if (curSet.isEmpty()) {
-                    session.eliminatedOptions - questionId
-                } else {
-                    session.eliminatedOptions + (questionId to curSet)
-                }
-                val nextSelected = if (added && session.selectedOptions[questionId] == optionIndex) {
-                    session.selectedOptions - questionId
-                } else {
-                    session.selectedOptions
-                }
-                session.copy(
-                    selectedOptions = nextSelected,
-                    eliminatedOptions = nextElimMap
-                )
-            }
-        }
-    }
-
-    fun updateExamOpenResponse(questionId: String, text: String) {
-        _activeExam.update { session ->
-            if (session == null || session.isSubmitted) session
-            else session.copy(openResponses = session.openResponses + (questionId to text))
-        }
-    }
-
-    fun updateExamDualBlankResponse(questionId: String, blankG: String, blankN: String) {
-        val formatted = ExamEngine.formatDualBlankResponse(blankG, blankN)
-        updateExamOpenResponse(questionId, formatted)
-    }
-
-    fun toggleExamFlag(questionId: String) {
-        _activeExam.update { session ->
-            if (session == null || session.isSubmitted) session
-            else {
-                val flags = session.flaggedQuestionIds.toMutableSet()
-                if (!flags.add(questionId)) flags.remove(questionId)
-                session.copy(flaggedQuestionIds = flags)
-            }
-        }
-    }
-
-    fun jumpToExamQuestion(index: Int) {
-        audioController.stopSpeaking()
-        audioController.resetCapture()
-        _activeExam.update { session ->
-            if (session == null) null
-            else if (!session.isQuestionAccessible(index)) session
-            else session.copy(currentIndex = index.coerceIn(0, session.questions.lastIndex.coerceAtLeast(0)))
-        }
-    }
-
-    fun enterExamPeriodTransition() {
-        audioController.stopSpeaking()
-        audioController.resetCapture()
-        _activeExam.update { session ->
-            if (session == null) null else ExamEngine.enterPeriodTransition(session)
-        }
-    }
-
-    fun startNextExamPeriod() {
-        audioController.stopSpeaking()
-        audioController.resetCapture()
-        _activeExam.update { session ->
-            if (session == null) null else ExamEngine.startNextPeriod(session)
-        }
-    }
-
-    fun abandonActiveExam() {
-        audioController.stopSpeaking()
-        audioController.resetCapture()
-        _activeExam.value = null
-    }
-
-    fun submitActiveExam(): ExamReport? {
-        val session = _activeExam.value ?: return null
-        if (session.isSubmitted) return _lastExamReport.value
-
-        audioController.stopSpeaking()
-        audioController.resetCapture()
-
-        val report = ExamEngine.gradeSession(
-            session = session,
-            translationLang = settings.value.translationLanguage
-        )
-        _activeExam.value = session.copy(isSubmitted = true, awaitingPeriodTransition = false)
-        _lastExamReport.value = report
-
-        viewModelScope.launch {
-            val now = System.currentTimeMillis()
-            val serializedSections = report.sectionScores.joinToString("||") { "${it.sectionName}::${it.earned}::${it.max}" }
-            repository.saveExamAttempt(
-                ExamAttemptEntity(
-                    examType = report.examType.name,
-                    mode = report.mode.name,
-                    totalScore = report.totalScore,
-                    maxScore = report.maxScore,
-                    sectionScoresSerialized = serializedSections,
-                    estimatedLevel = report.estimatedLevel,
-                    analysisSummary = report.analysisSummary,
-                    wrongCount = report.questionReviews.count { !it.isCorrect },
-                    totalQuestions = report.questionReviews.size,
-                    durationSec = report.durationSec,
-                    timestampEpochMs = now,
-                    dayKey = BaeumRepository.localDayKey(now)
-                )
-            )
-            val examXp = if (report.mode == ExamSessionMode.MOCK) {
-                BaeumHabitEngine.EXAM_MOCK_XP
-            } else {
-                BaeumHabitEngine.EXAM_PRACTICE_XP
-            }
-            userPreferencesRepository.awardXp(examXp)
-        }
-        return report
-    }
+    ) = exam.startExam(examType, mode, paperLength)
+    fun playExamAudio(questionId: String) = exam.playExamAudio(questionId)
+    fun stopExamAudio() = exam.stopExamAudio()
+    fun startExamVoiceAnswer() = exam.startExamVoiceAnswer()
+    fun stopExamVoiceAnswer() = exam.stopExamVoiceAnswer()
+    fun selectExamOption(questionId: String, optionIndex: Int) = exam.selectExamOption(questionId, optionIndex)
+    fun toggleEliminateExamOption(questionId: String, optionIndex: Int) = exam.toggleEliminateExamOption(questionId, optionIndex)
+    fun updateExamOpenResponse(questionId: String, text: String) = exam.updateExamOpenResponse(questionId, text)
+    fun updateExamDualBlankResponse(questionId: String, blankG: String, blankN: String) = exam.updateExamDualBlankResponse(questionId, blankG, blankN)
+    fun toggleExamFlag(questionId: String) = exam.toggleExamFlag(questionId)
+    fun jumpToExamQuestion(index: Int) = exam.jumpToExamQuestion(index)
+    fun enterExamPeriodTransition() = exam.enterExamPeriodTransition()
+    fun startNextExamPeriod() = exam.startNextExamPeriod()
+    fun abandonActiveExam() = exam.abandonActiveExam()
+    fun submitActiveExam(): ExamReport? = exam.submitActiveExam()
 
     // ==================== BACKUP & RESTORE ====================
     suspend fun generateBackupJson(): String = repository.exportBackupJson()
