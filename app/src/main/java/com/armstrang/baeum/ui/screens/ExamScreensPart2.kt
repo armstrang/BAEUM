@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.GridView
@@ -345,10 +346,10 @@ fun ActiveExamScreen(
                     Surface(
                         modifier = Modifier
                             .defaultMinSize(minHeight = 44.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(BaeumShapes.M)
                             .clickable { showOmrSheet = true }
                             .testTag("exam_omr_button"),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = BaeumShapes.M,
                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
                     ) {
@@ -404,7 +405,7 @@ fun ActiveExamScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = BaeumShapes.S,
                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.42f))
                     ) {
@@ -420,7 +421,7 @@ fun ActiveExamScreen(
                         )
                     }
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = BaeumShapes.S,
                         color = extended.gold.copy(alpha = 0.16f),
                         border = BorderStroke(1.dp, extended.gold.copy(alpha = 0.36f))
                     ) {
@@ -442,7 +443,7 @@ fun ActiveExamScreen(
                     }
                 }
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = BaeumShapes.S,
                     color = if (remainingSec < 300) extended.cherryPink.copy(alpha = 0.18f) else extended.elevatedSurface,
                     border = BorderStroke(1.dp, if (remainingSec < 300) extended.cherryPink else extended.cardBorder)
                 ) {
@@ -464,7 +465,7 @@ fun ActiveExamScreen(
             if (!q.sharedGroupLabelKo.isNullOrBlank()) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = BaeumShapes.M,
                     color = extended.mint.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, extended.mint.copy(alpha = 0.35f))
                 ) {
@@ -523,7 +524,7 @@ fun ActiveExamScreen(
                             else -> extended.cherryPink
                         }
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = BaeumShapes.S,
                             color = quotaColor.copy(alpha = 0.16f),
                             border = BorderStroke(1.dp, quotaColor.copy(alpha = 0.4f))
                         ) {
@@ -585,7 +586,7 @@ fun ActiveExamScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
+                            shape = BaeumShapes.M,
                             color = if (extended.isDark) {
                                 extended.elevatedSurface.copy(alpha = 0.85f)
                             } else {
@@ -655,7 +656,7 @@ fun ActiveExamScreen(
                             Surface(
                                 modifier = Modifier
                                     .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(BaeumShapes.M)
                                     .tactileClickable(pressedScale = 0.94f) {
                                         if (speakingPhase == "IDLE") {
                                             speakingPhase = "PREP"
@@ -664,7 +665,7 @@ fun ActiveExamScreen(
                                             speakingPhase = "IDLE"
                                         }
                                     },
-                                shape = RoundedCornerShape(14.dp),
+                                shape = BaeumShapes.M,
                                 color = extended.gold.copy(alpha = 0.18f),
                                 border = BorderStroke(1.dp, extended.gold.copy(alpha = 0.45f))
                             ) {
@@ -683,11 +684,11 @@ fun ActiveExamScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .defaultMinSize(minHeight = 50.dp)
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(BaeumShapes.M)
                                 .tactileClickable(pressedScale = 0.97f) {
                                     if (isListeningVoice) onStopVoiceAnswer() else onStartVoiceAnswer()
                                 },
-                            shape = RoundedCornerShape(16.dp),
+                            shape = BaeumShapes.M,
                             color = if (isListeningVoice) extended.cherryPink.copy(alpha = 0.2f) else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
                             border = BorderStroke(1.dp, if (isListeningVoice) extended.cherryPink else MaterialTheme.colorScheme.primary)
                         ) {
@@ -741,7 +742,7 @@ fun ActiveExamScreen(
                             label = { Text("( ㄱ )") },
                             placeholder = { Text(bText("Korean phrase for (ㄱ)...", "Frasa Korea untuk (ㄱ)...")) },
                             minLines = 2,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = BaeumShapes.M,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                                 unfocusedContainerColor = MaterialTheme.colorScheme.surface
@@ -757,7 +758,7 @@ fun ActiveExamScreen(
                             label = { Text("( ㄴ )") },
                             placeholder = { Text(bText("Korean phrase for (ㄴ)...", "Frasa Korea untuk (ㄴ)...")) },
                             minLines = 2,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = BaeumShapes.M,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                                 unfocusedContainerColor = MaterialTheme.colorScheme.surface
@@ -835,7 +836,7 @@ fun ActiveExamScreen(
                             )
                         },
                         minLines = if (q.writingTaskNumber == 54) 9 else 5,
-                        shape = RoundedCornerShape(16.dp),
+                        shape = BaeumShapes.M,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = MaterialTheme.colorScheme.surface,
                             unfocusedContainerColor = MaterialTheme.colorScheme.surface
@@ -872,14 +873,14 @@ fun ActiveExamScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .defaultMinSize(minHeight = 56.dp)
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(BaeumShapes.M)
                             .selectable(
                                 selected = isSelected,
                                 role = Role.RadioButton,
                                 onClick = { onSelectOption(q.id, idx) }
                             )
                             .testTag("exam_opt_$idx"),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = BaeumShapes.M,
                         color = containerBg,
                         border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, borderColor)
                     ) {

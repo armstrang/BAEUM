@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.activity.compose.BackHandler
@@ -68,8 +69,8 @@ import com.armstrang.baeum.ui.theme.gentleShake
 import com.armstrang.baeum.ui.theme.rememberAnimatedInt
 import com.armstrang.baeum.ui.theme.tactileClickable
 
-private val BlitzOptionShape = RoundedCornerShape(18.dp)
-private val BlitzBadgeShape = RoundedCornerShape(14.dp)
+private val BlitzOptionShape = BaeumShapes.M
+private val BlitzBadgeShape = BaeumShapes.M
 
 /**
  * 60-Second Seoul Blitz (`60초 서울 블리츠`) — high-flow rapid Korean recall arcade loop

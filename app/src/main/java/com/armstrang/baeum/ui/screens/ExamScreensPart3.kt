@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.ui.semantics.Role
@@ -156,7 +157,7 @@ internal fun PeriodTransitionScreen(
             Spacer(modifier = Modifier.height(14.dp))
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = BaeumShapes.M,
                 color = extended.elevatedSurface,
                 border = BorderStroke(1.dp, extended.cardBorder)
             ) {
@@ -213,7 +214,7 @@ internal fun OmrAnswerSheetDialog(
                 .widthIn(max = 560.dp)
                 .fillMaxWidth()
                 .heightIn(max = 680.dp),
-            shape = RoundedCornerShape(26.dp),
+            shape = BaeumShapes.XL,
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, extended.glassHighlightBorder)
         ) {
@@ -257,9 +258,9 @@ internal fun OmrAnswerSheetDialog(
                         Surface(
                             modifier = Modifier
                                 .defaultMinSize(minHeight = 40.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(BaeumShapes.S)
                                 .clickable { filter = key },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = BaeumShapes.S,
                             color = if (active) MaterialTheme.colorScheme.primaryContainer else extended.elevatedSurface,
                             border = BorderStroke(1.dp, if (active) MaterialTheme.colorScheme.primary else extended.cardBorder)
                         ) {
@@ -314,9 +315,9 @@ internal fun OmrAnswerSheetDialog(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .defaultMinSize(minHeight = 48.dp)
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(BaeumShapes.S)
                                         .clickable(enabled = isAccessible) { onJump(idx) },
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = BaeumShapes.S,
                                     color = when {
                                         isCur -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
                                         isLocked -> extended.elevatedSurface.copy(alpha = 0.45f)

@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Swipe
@@ -270,9 +271,9 @@ fun SmartFlashcardScreen(
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(14.dp))
+                                            .clip(BaeumShapes.M)
                                             .background(extended.gold.copy(alpha = 0.18f))
-                                            .border(1.dp, extended.gold.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                                            .border(1.dp, extended.gold.copy(alpha = 0.5f), BaeumShapes.M)
                                             .padding(horizontal = 10.dp, vertical = 4.dp)
                                     ) {
                                         Text(
@@ -309,9 +310,9 @@ fun SmartFlashcardScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(18.dp))
+                                        .clip(BaeumShapes.M)
                                         .background(extended.elevatedSurface.copy(alpha = 0.65f))
-                                        .border(1.dp, extended.glassHighlightBorder, RoundedCornerShape(18.dp))
+                                        .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
                                         .padding(vertical = 10.dp, horizontal = 8.dp),
                                     horizontalArrangement = Arrangement.SpaceEvenly
                                 ) {
@@ -426,9 +427,9 @@ fun SmartFlashcardScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(BaeumShapes.S)
                                     .background(stageColor.copy(alpha = 0.16f))
-                                    .border(1.dp, stageColor.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                                    .border(1.dp, stageColor.copy(alpha = 0.4f), BaeumShapes.S)
                                     .padding(horizontal = 8.dp, vertical = 3.dp)
                             ) {
                                 Text(
@@ -440,9 +441,9 @@ fun SmartFlashcardScreen(
                             if (telemetry.isLeech) {
                                 Box(
                                     modifier = Modifier
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(BaeumShapes.S)
                                         .background(extended.cherryPink.copy(alpha = 0.16f))
-                                        .border(1.dp, extended.cherryPink.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
+                                        .border(1.dp, extended.cherryPink.copy(alpha = 0.45f), BaeumShapes.S)
                                         .padding(horizontal = 8.dp, vertical = 3.dp)
                                 ) {
                                     Text(
@@ -499,9 +500,9 @@ fun SmartFlashcardScreen(
                                     translationY = (20.dp.toPx() * (1f - 0.35f * absDrag))
                                     alpha = 0.28f + 0.14f * absDrag
                                 }
-                                .clip(RoundedCornerShape(30.dp))
+                                .clip(BaeumShapes.XL)
                                 .background(extended.glassFillBottom)
-                                .border(1.dp, extended.cardBorder.copy(alpha = 0.45f), RoundedCornerShape(30.dp))
+                                .border(1.dp, extended.cardBorder.copy(alpha = 0.45f), BaeumShapes.XL)
                         )
                     }
 
@@ -516,9 +517,9 @@ fun SmartFlashcardScreen(
                                     translationY = (11.dp.toPx() * (1f - 0.55f * absDrag))
                                     alpha = 0.52f + 0.25f * absDrag
                                 }
-                                .clip(RoundedCornerShape(32.dp))
+                                .clip(BaeumShapes.XL)
                                 .background(extended.glassFillTop)
-                                .border(1.dp, extended.glassHighlightBorder.copy(alpha = 0.55f), RoundedCornerShape(32.dp))
+                                .border(1.dp, extended.glassHighlightBorder.copy(alpha = 0.55f), BaeumShapes.XL)
                         )
                     }
 
@@ -613,9 +614,9 @@ fun SmartFlashcardScreen(
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(14.dp))
+                                            .clip(BaeumShapes.M)
                                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.26f), RoundedCornerShape(14.dp))
+                                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.26f), BaeumShapes.M)
                                             .padding(horizontal = 10.dp, vertical = 5.dp)
                                     ) {
                                         Text(
@@ -627,9 +628,9 @@ fun SmartFlashcardScreen(
                                     Box(
                                         modifier = Modifier
                                             .size(48.dp)
-                                            .clip(RoundedCornerShape(16.dp))
+                                            .clip(BaeumShapes.M)
                                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-                                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.34f), RoundedCornerShape(16.dp))
+                                            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.34f), BaeumShapes.M)
                                             .tactileClickable(pressedScale = 0.88f) { onSpeakKorean(card.hangul) }
                                             .testTag("flashcard_audio_button"),
                                         contentAlignment = Alignment.Center
@@ -728,9 +729,9 @@ fun SmartFlashcardScreen(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(20.dp))
+                                                .clip(BaeumShapes.L)
                                                 .background(extended.elevatedSurface.copy(alpha = 0.78f))
-                                                .border(1.dp, extended.glassHighlightBorder, RoundedCornerShape(20.dp))
+                                                .border(1.dp, extended.glassHighlightBorder, BaeumShapes.L)
                                                 .tactileClickable(pressedScale = 0.98f) { onSpeakKorean(card.exampleKo) }
                                                 .padding(16.dp)
                                         ) {
@@ -790,9 +791,9 @@ fun SmartFlashcardScreen(
                                             scaleY = s
                                             rotationZ = if (isRight) -8f else 8f
                                         }
-                                        .clip(RoundedCornerShape(14.dp))
+                                        .clip(BaeumShapes.M)
                                         .background(stampColor.copy(alpha = 0.20f))
-                                        .border(1.5.dp, stampColor, RoundedCornerShape(14.dp))
+                                        .border(1.5.dp, stampColor, BaeumShapes.M)
                                         .padding(horizontal = 14.dp, vertical = 6.dp)
                                 ) {
                                     Text(

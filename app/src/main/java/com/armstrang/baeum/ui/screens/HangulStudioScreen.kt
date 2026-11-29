@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import com.armstrang.baeum.ui.components.TtsUnavailableNotice
 import androidx.compose.animation.AnimatedContent
@@ -64,7 +65,7 @@ import com.armstrang.baeum.ui.theme.tactileClickable
 private val BuilderInitials = listOf('ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅎ')
 private val BuilderVowels = listOf('ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ', 'ㅐ', 'ㅔ')
 private val BuilderBatchims: List<Char?> = listOf(null, 'ㄱ', 'ㄴ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅇ')
-private val JamoTileShape = RoundedCornerShape(16.dp)
+private val JamoTileShape = BaeumShapes.M
 
 // SCREEN 05 / 24 — Hangul Studio (Alphabet, Syllable Builder, Sound Changes, Numbers)
 @Composable

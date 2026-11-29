@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -223,7 +224,7 @@ fun PronunciationLabScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(50),
+                            shape = BaeumShapes.Pill,
                             color = primary.copy(alpha = 0.14f),
                             border = BorderStroke(1.dp, primary.copy(alpha = 0.35f))
                         ) {
@@ -291,7 +292,7 @@ fun PronunciationLabScreen(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
+                                shape = BaeumShapes.M,
                                 color = extended.elevatedSurface.copy(alpha = 0.72f),
                                 border = BorderStroke(1.dp, extended.cardBorder),
                                 modifier = Modifier.fillMaxWidth()
@@ -389,7 +390,7 @@ fun PronunciationLabScreen(
                                         scaleY = s
                                     }
                                     .testTag("pron_stop_button"),
-                                shape = RoundedCornerShape(18.dp),
+                                shape = BaeumShapes.M,
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = extended.cherryPink,
                                     contentColor = MaterialTheme.colorScheme.onError
@@ -407,7 +408,7 @@ fun PronunciationLabScreen(
                                     .weight(1.25f)
                                     .height(54.dp)
                                     .testTag("pron_speak_button"),
-                                shape = RoundedCornerShape(18.dp),
+                                shape = BaeumShapes.M,
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = primary,
                                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -538,7 +539,7 @@ fun PronunciationLabScreen(
                                 val isPassed = item.id in state.passedDrillIds
                                 Surface(
                                     onClick = { onSelectDrill(item) },
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = BaeumShapes.M,
                                     color = when {
                                         isSelected -> primary.copy(alpha = 0.22f)
                                         isPassed -> extended.mint.copy(alpha = 0.14f)

@@ -109,11 +109,13 @@ private val SeoulMorningColorScheme = lightColorScheme(
     onErrorContainer = Color(0xFF881336)
 )
 
-private val BaeumShapes = Shapes(
-    small = RoundedCornerShape(14.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(30.dp)
+// Material components (cards, dialogs, menus, text fields) pick up the Soft Atelier scale.
+private val MaterialSoftShapes = Shapes(
+    extraSmall = BaeumShapes.S,
+    small = BaeumShapes.M,
+    medium = BaeumShapes.L,
+    large = BaeumShapes.L,
+    extraLarge = BaeumShapes.XL
 )
 
 enum class ThemeMode { SYSTEM, DARK, LIGHT }
@@ -179,7 +181,7 @@ fun BaeumTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = typography,
-            shapes = BaeumShapes,
+            shapes = MaterialSoftShapes,
             content = content
         )
     }

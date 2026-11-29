@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -179,7 +180,7 @@ fun HangulWritingScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             // Interactive Drawing Grid Canvas (scroll-locked while actively drawing)
-            val canvasShape = remember { RoundedCornerShape(24.dp) }
+            val canvasShape = remember { BaeumShapes.L }
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()

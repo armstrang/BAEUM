@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Bolt
@@ -77,10 +78,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-private val ToastShape = RoundedCornerShape(22.dp)
-private val SealOuterShape = RoundedCornerShape(18.dp)
-private val SealInnerShape = RoundedCornerShape(13.dp)
-private val ComboPillShape = RoundedCornerShape(16.dp)
+private val ToastShape = BaeumShapes.L
+private val SealOuterShape = BaeumShapes.M
+private val SealInnerShape = BaeumShapes.M
+private val ComboPillShape = BaeumShapes.M
 
 private const val CONFETTI_COUNT = 38
 
@@ -376,9 +377,9 @@ fun GlobalCelebrationToast(
                     Box(
                         modifier = Modifier
                             .size(44.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(BaeumShapes.M)
                             .background(accent.copy(alpha = 0.18f))
-                            .border(1.2.dp, accent.copy(alpha = 0.65f), RoundedCornerShape(14.dp)),
+                            .border(1.2.dp, accent.copy(alpha = 0.65f), BaeumShapes.M),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(

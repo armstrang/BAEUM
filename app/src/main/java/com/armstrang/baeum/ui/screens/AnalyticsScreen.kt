@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -486,9 +487,9 @@ fun AnalyticsScreen(
                     }
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(BaeumShapes.M)
                             .background(extended.gold.copy(alpha = 0.16f))
-                            .border(1.dp, extended.gold.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+                            .border(1.dp, extended.gold.copy(alpha = 0.45f), BaeumShapes.M)
                             .padding(horizontal = 10.dp, vertical = 5.dp)
                     ) {
                         Text(
@@ -532,12 +533,12 @@ fun AnalyticsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(BaeumShapes.M)
                             .background(extended.elevatedSurface.copy(alpha = 0.72f))
                             .border(
                                 1.dp,
                                 if (isUnlocked) extended.gold.copy(alpha = 0.42f) else extended.glassHighlightBorder,
-                                RoundedCornerShape(14.dp)
+                                BaeumShapes.M
                             )
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -604,9 +605,9 @@ private fun ReadinessPill(
     val extended = LocalBaeumColors.current
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(BaeumShapes.M)
             .background(extended.elevatedSurface.copy(alpha = 0.72f))
-            .border(1.dp, accent.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+            .border(1.dp, accent.copy(alpha = 0.3f), BaeumShapes.M)
             .padding(vertical = 8.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

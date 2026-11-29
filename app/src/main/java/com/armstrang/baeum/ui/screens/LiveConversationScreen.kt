@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -354,7 +355,7 @@ fun LiveConversationScreen(
                 if (state.recognitionErrorMessage != null) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = BaeumShapes.S,
                         color = extended.gold.copy(alpha = 0.14f),
                         border = BorderStroke(1.dp, extended.gold.copy(alpha = 0.5f)),
                         modifier = Modifier.fillMaxWidth()
@@ -382,7 +383,7 @@ fun LiveConversationScreen(
                                     .weight(1.3f)
                                     .height(54.dp)
                                     .testTag("conv_record_button"),
-                                shape = RoundedCornerShape(16.dp),
+                                shape = BaeumShapes.M,
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.primary,
                                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -404,7 +405,7 @@ fun LiveConversationScreen(
                     ConversationPhase.RECORDING -> {
                         if (state.livePartialTranscript.isNotBlank()) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = BaeumShapes.S,
                                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
                                 modifier = Modifier
@@ -426,7 +427,7 @@ fun LiveConversationScreen(
                                 .fillMaxWidth()
                                 .height(54.dp)
                                 .testTag("conv_stop_button"),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = BaeumShapes.M,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = extended.cherryPink,
                                 contentColor = MaterialTheme.colorScheme.onError
@@ -457,7 +458,7 @@ fun LiveConversationScreen(
                                 )
                             },
                             trailingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = BaeumShapes.M,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = extended.elevatedSurface,
                                 unfocusedContainerColor = extended.elevatedSurface

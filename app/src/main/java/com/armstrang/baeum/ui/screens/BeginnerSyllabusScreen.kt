@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -97,13 +98,13 @@ import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.random.Random
 
-internal val LessonEmblemShape = RoundedCornerShape(16.dp)
+internal val LessonEmblemShape = BaeumShapes.M
 
-internal val LessonPillShape = RoundedCornerShape(12.dp)
+internal val LessonPillShape = BaeumShapes.S
 
-internal val LessonOptionShape = RoundedCornerShape(16.dp)
+internal val LessonOptionShape = BaeumShapes.M
 
-internal val TileChipShape = RoundedCornerShape(14.dp)
+internal val TileChipShape = BaeumShapes.M
 
 @Composable
 internal fun trackAccentColor(track: SyllabusTrack): Color {

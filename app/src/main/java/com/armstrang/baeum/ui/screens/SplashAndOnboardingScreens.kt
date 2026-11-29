@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.theme.SplashMottoAccent
 import com.armstrang.baeum.ui.theme.SplashMottoText
 import com.armstrang.baeum.ui.theme.SplashMottoShadow
@@ -370,9 +371,9 @@ fun OnboardingScreen(
                 // Instant ID | EN language switcher pill right in Onboarding
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(24.dp))
+                        .clip(BaeumShapes.L)
                         .background(extended.glassFillTop)
-                        .border(1.dp, extended.cardBorder, RoundedCornerShape(24.dp))
+                        .border(1.dp, extended.cardBorder, BaeumShapes.L)
                         .padding(3.dp),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -382,7 +383,7 @@ fun OnboardingScreen(
                         Box(
                             modifier = Modifier
                                 .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                .clip(RoundedCornerShape(20.dp))
+                                .clip(BaeumShapes.L)
                                 .background(if (active) MaterialTheme.colorScheme.primary else Color.Transparent)
                                 .tactileClickable(pressedScale = 0.92f) { onSelectLang(code) }
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
@@ -445,7 +446,7 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(18.dp))
 
             // Bespoke Moon Jar Editorial Motto Hero Card
-            val mottoShape = androidx.compose.runtime.remember { RoundedCornerShape(30.dp) }
+            val mottoShape = androidx.compose.runtime.remember { BaeumShapes.XL }
             val primaryColor = MaterialTheme.colorScheme.primary
             val mottoBorderBrush = androidx.compose.runtime.remember(extended.glassHighlightBorder, primaryColor) {
                 Brush.linearGradient(
@@ -620,4 +621,4 @@ fun OnboardingScreen(
     }
 }
 
-internal val OnboardingCardShape = RoundedCornerShape(24.dp)
+internal val OnboardingCardShape = BaeumShapes.L

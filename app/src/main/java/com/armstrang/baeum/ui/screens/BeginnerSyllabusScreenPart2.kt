@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material.icons.rounded.Star
@@ -664,7 +665,7 @@ fun BeginnerSyllabusScreen(
                                                     )
                                                     Box(
                                                         modifier = Modifier
-                                                            .clip(RoundedCornerShape(6.dp))
+                                                            .clip(BaeumShapes.S)
                                                             .background(primary.copy(alpha = 0.12f))
                                                             .padding(horizontal = 5.dp, vertical = 1.dp)
                                                     ) {
@@ -680,7 +681,7 @@ fun BeginnerSyllabusScreen(
                                                     if (isRecommendedNext) {
                                                         Box(
                                                             modifier = Modifier
-                                                                .clip(RoundedCornerShape(8.dp))
+                                                                .clip(BaeumShapes.S)
                                                                 .background(stageAccent.copy(alpha = 0.18f))
                                                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                                                         ) {

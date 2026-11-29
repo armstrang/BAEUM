@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.animation.animateColorAsState
@@ -69,11 +70,11 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
-internal val ButtonPillShape = RoundedCornerShape(18.dp)
+internal val ButtonPillShape = BaeumShapes.M
 
-internal val BrandMonogramShape = RoundedCornerShape(7.dp)
+internal val BrandMonogramShape = BaeumShapes.S
 
-internal val ForecastColumnShape = RoundedCornerShape(14.dp)
+internal val ForecastColumnShape = BaeumShapes.M
 
 /**
  * Sculpted Seoul Atelier surface card with cached silk gradient, crisp hairline rim,

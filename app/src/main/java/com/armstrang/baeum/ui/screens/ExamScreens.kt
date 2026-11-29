@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -198,9 +199,9 @@ fun ExamCenterScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(BaeumShapes.M)
                                     .background(accent.copy(alpha = 0.16f))
-                                    .border(1.dp, accent.copy(alpha = 0.36f), RoundedCornerShape(14.dp))
+                                    .border(1.dp, accent.copy(alpha = 0.36f), BaeumShapes.M)
                                     .padding(horizontal = 10.dp, vertical = 5.dp)
                             ) {
                                 Text(
@@ -216,7 +217,7 @@ fun ExamCenterScreen(
                         // Official format spec strip
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
+                            shape = BaeumShapes.M,
                             color = extended.elevatedSurface.copy(alpha = 0.6f),
                             border = BorderStroke(1.dp, extended.cardBorder)
                         ) {
@@ -264,9 +265,9 @@ fun ExamCenterScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .defaultMinSize(minHeight = 48.dp)
-                                    .clip(RoundedCornerShape(18.dp))
+                                    .clip(BaeumShapes.M)
                                     .background(extended.elevatedSurface.copy(alpha = 0.78f))
-                                    .border(1.dp, extended.glassHighlightBorder, RoundedCornerShape(18.dp))
+                                    .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
                                     .tactileClickable(pressedScale = 0.95f) {
                                         onStartExam(examType, ExamSessionMode.PRACTICE, ExamPaperLength.STANDARD)
                                     }
@@ -283,13 +284,13 @@ fun ExamCenterScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .defaultMinSize(minHeight = 48.dp)
-                                    .clip(RoundedCornerShape(18.dp))
+                                    .clip(BaeumShapes.M)
                                     .background(
                                         Brush.horizontalGradient(
                                             listOf(accent.copy(alpha = 0.24f), accent.copy(alpha = 0.12f))
                                         )
                                     )
-                                    .border(1.dp, accent.copy(alpha = 0.52f), RoundedCornerShape(18.dp))
+                                    .border(1.dp, accent.copy(alpha = 0.52f), BaeumShapes.M)
                                     .tactileClickable(pressedScale = 0.95f) {
                                         briefingExamType = examType
                                     }
@@ -454,7 +455,7 @@ internal fun ExamBriefingDialog(
                 .padding(horizontal = 18.dp)
                 .widthIn(max = 520.dp)
                 .fillMaxWidth(),
-            shape = RoundedCornerShape(26.dp),
+            shape = BaeumShapes.XL,
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, extended.glassHighlightBorder)
         ) {
@@ -510,10 +511,10 @@ internal fun ExamBriefingDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .defaultMinSize(minHeight = 60.dp)
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(BaeumShapes.M)
                             .clickable { selectedLength = length }
                             .testTag("exam_length_${length.name}"),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = BaeumShapes.M,
                         color = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f) else extended.elevatedSurface,
                         border = BorderStroke(
                             if (isSelected) 1.5.dp else 1.dp,
@@ -561,7 +562,7 @@ internal fun ExamBriefingDialog(
                 // Official Rules Card
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = BaeumShapes.M,
                     color = extended.elevatedSurface.copy(alpha = 0.7f),
                     border = BorderStroke(1.dp, extended.cardBorder)
                 ) {

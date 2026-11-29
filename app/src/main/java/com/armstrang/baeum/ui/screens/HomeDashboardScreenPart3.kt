@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.components.DojangSeal
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Bolt
@@ -127,9 +128,9 @@ internal fun QuickStudioPebble(
     }
 }
 
-internal val HabitPillShape = RoundedCornerShape(14.dp)
+internal val HabitPillShape = BaeumShapes.M
 
-internal val SparkOptionShape = RoundedCornerShape(16.dp)
+internal val SparkOptionShape = BaeumShapes.M
 
 @Composable
 internal fun SeoulHeroRankAndRhythmStrip(
@@ -148,9 +149,9 @@ internal fun SeoulHeroRankAndRhythmStrip(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(BaeumShapes.M)
             .background(pillBg.copy(alpha = 0.65f))
-            .border(1.dp, pillBorder.copy(alpha = 0.72f), RoundedCornerShape(18.dp))
+            .border(1.dp, pillBorder.copy(alpha = 0.72f), BaeumShapes.M)
             .padding(horizontal = 13.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -168,9 +169,9 @@ internal fun SeoulHeroRankAndRhythmStrip(
                 Box(
                     modifier = Modifier
                         .size(26.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(BaeumShapes.S)
                         .background(accentColor.copy(alpha = 0.20f))
-                        .border(1.dp, accentColor.copy(alpha = 0.50f), RoundedCornerShape(8.dp)),
+                        .border(1.dp, accentColor.copy(alpha = 0.50f), BaeumShapes.S),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -508,9 +509,9 @@ internal fun SeoulBlitzLaunchCard(
             Box(
                 modifier = Modifier
                     .size(50.dp)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(BaeumShapes.M)
                     .background(iconBrush)
-                    .border(1.dp, gold.copy(alpha = 0.55f), RoundedCornerShape(16.dp)),
+                    .border(1.dp, gold.copy(alpha = 0.55f), BaeumShapes.M),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(

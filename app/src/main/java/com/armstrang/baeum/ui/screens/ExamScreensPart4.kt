@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
@@ -198,7 +199,7 @@ fun ExamReportScreen(
                         ) {
                             report.cutoffLadder.forEach { band ->
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = BaeumShapes.S,
                                     color = if (band.achieved) extended.mint.copy(alpha = 0.2f) else extended.elevatedSurface,
                                     border = BorderStroke(
                                         1.dp,
@@ -347,9 +348,9 @@ fun ExamReportScreen(
                         Surface(
                             modifier = Modifier
                                 .defaultMinSize(minHeight = 40.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(BaeumShapes.S)
                                 .clickable { filterMode = key },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = BaeumShapes.S,
                             color = if (active) MaterialTheme.colorScheme.primaryContainer else extended.elevatedSurface,
                             border = BorderStroke(1.dp, if (active) MaterialTheme.colorScheme.primary else extended.cardBorder)
                         ) {
@@ -408,9 +409,9 @@ fun ExamReportScreen(
                                     Surface(
                                         modifier = Modifier
                                             .defaultMinSize(minHeight = 40.dp)
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(BaeumShapes.S)
                                             .clickable { onSpeakKorean(q.audioTranscriptKo) },
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = BaeumShapes.S,
                                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
                                     ) {
                                         Row(
@@ -438,7 +439,7 @@ fun ExamReportScreen(
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = BaeumShapes.S,
                                     color = extended.elevatedSurface
                                 ) {
                                     Column(modifier = Modifier.padding(10.dp)) {
@@ -499,7 +500,7 @@ fun ExamReportScreen(
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Surface(
                                         modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = BaeumShapes.S,
                                         color = extended.mint.copy(alpha = 0.10f),
                                         border = BorderStroke(1.dp, extended.mint.copy(alpha = 0.35f))
                                     ) {

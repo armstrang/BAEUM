@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.components
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,7 +57,7 @@ enum class BaeumGlassStyle(
         orbIntensity = 0.12f
     ),
     HERO(
-        defaultCornerRadius = 26.dp,
+        defaultCornerRadius = 32.dp,
         defaultBlurRadius = 0.dp,
         defaultShadowElevation = 14.dp,
         specularAlpha = 0.12f,
@@ -95,7 +96,7 @@ fun BaeumGlassCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val extended = LocalBaeumColors.current
-    val shape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
+    val shape = remember(cornerRadius) { BaeumShapes.nearest(cornerRadius) }
     val useCustomFill = containerColor != Color.Unspecified
     val useCustomBorder = borderColor != Color.Unspecified
 

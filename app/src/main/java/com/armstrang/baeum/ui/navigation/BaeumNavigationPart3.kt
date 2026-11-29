@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.navigation
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -145,9 +146,9 @@ import com.armstrang.baeum.viewmodel.FlashcardFsrsViewModel
  * with hairline beveled border, spring-gliding active capsule using draw-phase `graphicsLayer`,
  * and guaranteed >= 54dp touch targets.
  */
-internal val DockOuterShape = RoundedCornerShape(28.dp)
+internal val DockOuterShape = BaeumShapes.XL
 
-internal val DockPillShape = RoundedCornerShape(22.dp)
+internal val DockPillShape = BaeumShapes.L
 
 @Composable
 internal fun SeoulFloatingGlassDock(

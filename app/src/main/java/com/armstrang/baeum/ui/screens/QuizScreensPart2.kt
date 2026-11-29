@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
@@ -384,7 +385,7 @@ fun ActiveQuizScreen(
                             enabled = !state.isChecked,
                             placeholder = { Text(bText("Type Korean Hangul (e.g., 학교)...", "Ketik Hangul Korea (mis. 학교)...")) },
                             singleLine = true,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = BaeumShapes.M,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                                 unfocusedContainerColor = MaterialTheme.colorScheme.surface
@@ -428,7 +429,7 @@ fun ActiveQuizScreen(
                                     Row(
                                         modifier = Modifier
                                             .defaultMinSize(minHeight = 48.dp)
-                                            .clip(RoundedCornerShape(12.dp))
+                                            .clip(BaeumShapes.S)
                                             .clickable { onClearTokens() }
                                             .padding(horizontal = 12.dp, vertical = 8.dp)
                                             .testTag("quiz_arrangement_clear"),
@@ -471,10 +472,10 @@ fun ActiveQuizScreen(
                                         Surface(
                                             modifier = Modifier
                                                 .defaultMinSize(minHeight = 48.dp)
-                                                .clip(RoundedCornerShape(18.dp))
+                                                .clip(BaeumShapes.M)
                                                 .tactileClickable(enabled = !state.isChecked, pressedScale = 0.93f) { onRemoveToken(placedPos) }
                                                 .testTag("quiz_placed_token_$placedPos"),
-                                            shape = RoundedCornerShape(18.dp),
+                                            shape = BaeumShapes.M,
                                             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.78f),
                                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                                         ) {
@@ -517,10 +518,10 @@ fun ActiveQuizScreen(
                                     modifier = Modifier
                                         .defaultMinSize(minHeight = 48.dp)
                                         .alpha(if (alreadyUsed) 0.32f else 1f)
-                                        .clip(RoundedCornerShape(18.dp))
+                                        .clip(BaeumShapes.M)
                                         .tactileClickable(enabled = !state.isChecked && !alreadyUsed, pressedScale = 0.93f) { onAppendToken(idx) }
                                         .testTag("quiz_arrange_token_$idx"),
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = BaeumShapes.M,
                                     color = MaterialTheme.colorScheme.surface,
                                     border = BorderStroke(1.dp, extended.glassHighlightBorder)
                                 ) {
@@ -571,10 +572,10 @@ fun ActiveQuizScreen(
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(22.dp))
+                                    .clip(BaeumShapes.L)
                                     .tactileClickable(enabled = !state.isChecked, pressedScale = 0.975f) { onSelectOption(opt) }
                                     .testTag("quiz_option_$idx"),
-                                shape = RoundedCornerShape(22.dp),
+                                shape = BaeumShapes.L,
                                 color = bgColor,
                                 border = BorderStroke(if (isSelected || (state.isChecked && isCorrectOpt)) 1.5.dp else 1.dp, borderColor)
                             ) {

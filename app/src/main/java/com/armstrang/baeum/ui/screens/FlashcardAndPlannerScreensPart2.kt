@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.components.korean
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -105,7 +106,7 @@ import kotlin.math.abs
 
 // Part 2 of FlashcardAndPlannerScreens.kt, split to keep files reviewable.
 
-internal val FsrsRatingShape = RoundedCornerShape(22.dp)
+internal val FsrsRatingShape = BaeumShapes.L
 
 @Composable
 internal fun FsrsRatingButton(

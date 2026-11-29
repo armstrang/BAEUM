@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -60,7 +61,7 @@ import com.armstrang.baeum.ui.theme.tactileClickable
 
 internal val PathwayEmblemShape: androidx.compose.ui.graphics.Shape = com.armstrang.baeum.ui.components.SquircleShape
 
-internal val TrackChipShape = RoundedCornerShape(12.dp)
+internal val TrackChipShape = BaeumShapes.S
 
 internal val TopikLevelOrder = listOf("1급", "2급", "3급", "4급", "5급", "6급")
 

@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import com.armstrang.baeum.ui.components.korean
@@ -171,7 +172,7 @@ internal fun PronunciationResultCard(
                         SyllableMatchLevel.MISMATCH -> extended.cherryPink
                     }
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = BaeumShapes.S,
                         color = chipColor.copy(alpha = 0.14f),
                         border = BorderStroke(1.dp, chipColor.copy(alpha = 0.55f))
                     ) {
@@ -225,7 +226,7 @@ internal fun PronunciationResultCard(
                     .weight(1f)
                     .height(54.dp)
                     .testTag("pron_next_button"),
-                shape = RoundedCornerShape(18.dp),
+                shape = BaeumShapes.M,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (attempt.passed) extended.mint else primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -245,7 +246,7 @@ internal fun PronunciationNoticeBanner(
     accent: Color
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = BaeumShapes.S,
         color = accent.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.5f)),
         modifier = Modifier.fillMaxWidth()

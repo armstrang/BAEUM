@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -75,8 +76,8 @@ import com.armstrang.baeum.ui.theme.tactileClickable
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
-internal val BossPillShape = RoundedCornerShape(12.dp)
+internal val BossPillShape = BaeumShapes.S
 
-internal val BossOptionShape = RoundedCornerShape(16.dp)
+internal val BossOptionShape = BaeumShapes.M
 
-internal val BossTileShape = RoundedCornerShape(14.dp)
+internal val BossTileShape = BaeumShapes.M

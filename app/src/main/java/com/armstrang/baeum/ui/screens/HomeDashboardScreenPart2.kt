@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -187,7 +188,7 @@ fun HomeDashboardScreen(
     val skyPillBorder by animateColorAsState(targetPalette.skyPillBorder, tween(colorMs), label = "hero_sky_pill_border")
     val skyPillContent by animateColorAsState(targetPalette.skyPillContent, tween(colorMs), label = "hero_sky_pill_content")
 
-    val heroShape = remember { RoundedCornerShape(26.dp) }
+    val heroShape = remember { BaeumShapes.XL }
     val heroBorderBrush = remember(activeSky) { Brush.linearGradient(targetPalette.borderColors) }
     val heroScrimBrush = remember(activeSky) { Brush.horizontalGradient(colors = targetPalette.scrimColors) }
 
@@ -283,9 +284,9 @@ fun HomeDashboardScreen(
                         val activeSkyLabel = bText(timeOfDay.labelEn, timeOfDay.labelId)
                         Row(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(BaeumShapes.M)
                                 .background(skyPillBg)
-                                .border(1.dp, skyPillBorder, RoundedCornerShape(16.dp))
+                                .border(1.dp, skyPillBorder, BaeumShapes.M)
                                 .padding(horizontal = 11.dp, vertical = 6.dp)
                                 .testTag("home_sky_atmosphere_badge"),
                             verticalAlignment = Alignment.CenterVertically,
@@ -331,9 +332,9 @@ fun HomeDashboardScreen(
                             // Streak Pill Badge
                             Row(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(20.dp))
+                                    .clip(BaeumShapes.L)
                                     .background(streakBg)
-                                    .border(1.dp, streakBorder, RoundedCornerShape(20.dp))
+                                    .border(1.dp, streakBorder, BaeumShapes.L)
                                     .padding(horizontal = 10.dp, vertical = 5.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -568,12 +569,12 @@ fun HomeDashboardScreen(
                         }
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(BaeumShapes.M)
                                 .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
                                 .border(
                                     1.dp,
                                     MaterialTheme.colorScheme.primary.copy(alpha = 0.32f),
-                                    RoundedCornerShape(14.dp)
+                                    BaeumShapes.M
                                 )
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         ) {
@@ -644,18 +645,18 @@ fun HomeDashboardScreen(
                         Box(
                             modifier = Modifier
                                 .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(BaeumShapes.M)
                                 .tactileClickable(pressedScale = 0.94f, onClick = onOpenReviewPlanner),
                             contentAlignment = Alignment.CenterEnd
                         ) {
                             Row(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(BaeumShapes.M)
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                                     .border(
                                         1.dp,
                                         MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
-                                        RoundedCornerShape(14.dp)
+                                        BaeumShapes.M
                                     )
                                     .padding(horizontal = 12.dp, vertical = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically
@@ -700,9 +701,9 @@ fun HomeDashboardScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(BaeumShapes.M)
                                     .background(extended.elevatedSurface.copy(alpha = 0.72f))
-                                    .border(1.dp, extended.glassHighlightBorder, RoundedCornerShape(14.dp))
+                                    .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
                                     .padding(horizontal = 12.dp, vertical = 9.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
