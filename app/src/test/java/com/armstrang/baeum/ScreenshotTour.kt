@@ -128,6 +128,19 @@ class ScreenshotTour {
         shot("a11y_home_font200")
     }
 
+    /** Whole Home and Exam pages on a very tall canvas (review layout below the fold). */
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h2000dp-xxhdpi")
+    fun tourFullPages() {
+        assumeTrue(System.getProperty("baeum.screenshots") == "true")
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(4_000)
+        skipOnboarding()
+        shot("full_home")
+        rule.onAllNodesWithTag("nav_tab_exam")[0].performClick()
+        shot("full_exam", settleMs = 3_000)
+    }
+
     @Test
     fun tourEnglish() = runTour("en", "EN")
 

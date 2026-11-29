@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.components
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.SemanticsPropertyKey
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
@@ -103,6 +105,9 @@ fun SeoulCard(
     )
 }
 
+/** Marks the one filled (primary) action on a screen; read by ClutterBudgetTest. */
+val PrimaryActionKey = SemanticsPropertyKey<Boolean>("BaeumPrimaryAction")
+
 /**
  * Refined Seoul Atelier primary CTA button with smooth amethyst gradient, hairline specular top edge,
  * calm colored elevation, and tactile spring compression.
@@ -155,6 +160,7 @@ fun BaeumPrimaryButton(
             .fillMaxWidth()
             .height(54.dp)
             .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
+            .semantics { this[PrimaryActionKey] = true }
             .tactilePressScale(interactionSource = interactionSource, enabled = enabled, pressedScale = 0.964f)
             .graphicsLayer { alpha = enabledAlphaState.value }
             .shadow(

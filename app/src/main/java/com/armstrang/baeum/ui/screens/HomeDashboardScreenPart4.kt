@@ -236,7 +236,7 @@ internal fun DailyAtelierQuestsCard(
 
         if (canClaimSeal) {
             Spacer(modifier = Modifier.height(14.dp))
-            BaeumPrimaryButton(
+            BaeumSecondaryButton(
                 text = bText("Stamp Daily Seal · +100 XP & +1 Shield", "Stempel Harian · +100 XP & +1 Perisai"),
                 onClick = onClaimSeal,
                 testTag = "home_claim_daily_seal_button"
@@ -252,7 +252,9 @@ internal fun BeginnerSyllabusHomeCard(
     mistakeCount: Int = 0,
     onOpenTrack: (SyllabusTrack?) -> Unit,
     onOpenMistakeRedemption: () -> Unit = {},
-    onStartNextLesson: (String) -> Unit
+    onStartNextLesson: (String) -> Unit,
+    /** Compact = progress overview only (Home's hero already owns "start lesson"); tap opens the syllabus. */
+    compact: Boolean = false
 ) {
     val extended = LocalBaeumColors.current
     val primary = MaterialTheme.colorScheme.primary
@@ -286,8 +288,9 @@ internal fun BeginnerSyllabusHomeCard(
             .fillMaxWidth()
             .testTag("home_beginner_syllabus_card"),
         style = BaeumGlassStyle.STANDARD,
-        accentGlowColor = accent,
-        borderColor = accent.copy(alpha = 0.45f)
+        accentGlowColor = if (compact) Color.Transparent else accent,
+        borderColor = accent.copy(alpha = if (compact) 0.28f else 0.45f),
+        onClick = if (compact) ({ onOpenTrack(activeTrack) }) else null
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -388,55 +391,57 @@ internal fun BeginnerSyllabusHomeCard(
         ProgressBarSlim(progress = progress, color = accent, height = 5.dp)
         Spacer(modifier = Modifier.height(10.dp))
 
-        // 3 Clear Guided Track Direction Pills: Pemula Nol -> TOPIK I -> TOPIK II
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            SyllabusTrack.entries.forEach { track ->
-                val isCurrent = track == activeTrack
-                val tAccent = when (track) {
-                    SyllabusTrack.BEGINNER -> extended.mint
-                    SyllabusTrack.TOPIK_I -> primary
-                    SyllabusTrack.TOPIK_II -> extended.gold
-                }
-                val tDone = BeginnerSyllabusCatalog.completionCount(completedIds, track)
-                val tTotal = BeginnerSyllabusCatalog.lessonsForTrack(track).size
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(HabitPillShape)
-                        .background(
-                            if (isCurrent) tAccent.copy(alpha = 0.16f)
-                            else extended.elevatedSurface.copy(alpha = 0.48f)
-                        )
-                        .border(
-                            1.dp,
-                            if (isCurrent) tAccent.copy(alpha = 0.55f) else extended.glassHighlightBorder,
-                            HabitPillShape
-                        )
-                        .tactileClickable(pressedScale = 0.95f) { onOpenTrack(track) }
-                        .defaultMinSize(minHeight = 48.dp)
-                        .padding(horizontal = 6.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    // Label and count on separate lines so nothing gets ellipsized on narrow phones.
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = bText(track.shortLabelEn, track.shortLabelId),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 11.sp,
-                                fontWeight = if (isCurrent) FontWeight.ExtraBold else FontWeight.SemiBold
-                            ),
-                            color = if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2
-                        )
-                        Text(
-                            text = "$tDone/$tTotal",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                            color = (if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = 0.8f)
-                        )
+        if (!compact) {
+            // 3 Clear Guided Track Direction Pills: Pemula Nol -> TOPIK I -> TOPIK II
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                SyllabusTrack.entries.forEach { track ->
+                    val isCurrent = track == activeTrack
+                    val tAccent = when (track) {
+                        SyllabusTrack.BEGINNER -> extended.mint
+                        SyllabusTrack.TOPIK_I -> primary
+                        SyllabusTrack.TOPIK_II -> extended.gold
+                    }
+                    val tDone = BeginnerSyllabusCatalog.completionCount(completedIds, track)
+                    val tTotal = BeginnerSyllabusCatalog.lessonsForTrack(track).size
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(HabitPillShape)
+                            .background(
+                                if (isCurrent) tAccent.copy(alpha = 0.16f)
+                                else extended.elevatedSurface.copy(alpha = 0.48f)
+                            )
+                            .border(
+                                1.dp,
+                                if (isCurrent) tAccent.copy(alpha = 0.55f) else extended.glassHighlightBorder,
+                                HabitPillShape
+                            )
+                            .tactileClickable(pressedScale = 0.95f) { onOpenTrack(track) }
+                            .defaultMinSize(minHeight = 48.dp)
+                            .padding(horizontal = 6.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        // Label and count on separate lines so nothing gets ellipsized on narrow phones.
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = bText(track.shortLabelEn, track.shortLabelId),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 11.sp,
+                                    fontWeight = if (isCurrent) FontWeight.ExtraBold else FontWeight.SemiBold
+                                ),
+                                color = if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2
+                            )
+                            Text(
+                                text = "$tDone/$tTotal",
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                color = (if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = 0.8f)
+                            )
+                        }
                     }
                 }
             }
@@ -457,8 +462,8 @@ internal fun BeginnerSyllabusHomeCard(
             ) {
                 Text(
                     text = bText(
-                        "🔥 Redeem $mistakeCount past mistake(s) (+20 XP each)",
-                        "🔥 Balas Dendam $mistakeCount soal salah (+20 XP/soal)"
+                        "Redeem $mistakeCount past mistake(s) (+20 XP each)",
+                        "Balas Dendam $mistakeCount soal salah (+20 XP/soal)"
                     ),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
                     color = extended.cherryPink
@@ -472,28 +477,30 @@ internal fun BeginnerSyllabusHomeCard(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        if (!compact) {
+            Spacer(modifier = Modifier.height(12.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            BaeumPrimaryButton(
-                text = if (doneCount == 0) {
-                    bText("Start Lesson 1", "Mulai Pelajaran 1")
-                } else {
-                    bText("Continue L${nextLesson.number}", "Lanjut P${nextLesson.number}")
-                },
-                onClick = { onStartNextLesson(nextLesson.id) },
-                modifier = Modifier.weight(1.25f),
-                testTag = "home_beginner_start_next_btn"
-            )
-            BaeumSecondaryButton(
-                text = bText("3 Syllabi", "3 Jalur Silabus"),
-                onClick = { onOpenTrack(activeTrack) },
-                modifier = Modifier.weight(1f),
-                testTag = "home_beginner_view_all_btn"
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                BaeumPrimaryButton(
+                    text = if (doneCount == 0) {
+                        bText("Start Lesson 1", "Mulai Pelajaran 1")
+                    } else {
+                        bText("Continue L${nextLesson.number}", "Lanjut P${nextLesson.number}")
+                    },
+                    onClick = { onStartNextLesson(nextLesson.id) },
+                    modifier = Modifier.weight(1.25f),
+                    testTag = "home_beginner_start_next_btn"
+                )
+                BaeumSecondaryButton(
+                    text = bText("3 Syllabi", "3 Jalur Silabus"),
+                    onClick = { onOpenTrack(activeTrack) },
+                    modifier = Modifier.weight(1f),
+                    testTag = "home_beginner_view_all_btn"
+                )
+            }
         }
     }
 }

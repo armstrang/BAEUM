@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.armstrang.baeum.ui.components.focus.DisclosureSection
 import com.armstrang.baeum.ui.components.focus.NextStepHeroContent
 import com.armstrang.baeum.domain.focus.NextStepKind
@@ -311,7 +313,18 @@ fun HomeDashboardScreen(
                     titleColor = countColor,
                     subColor = subCountColor,
                     ringColor = ringAccent,
-                    onStart = startNextStep
+                    onStart = startNextStep,
+                    footer = {
+                        SeoulHeroRankAndRhythmStrip(
+                            habitSnapshot = habitSnapshot,
+                            accentColor = ringAccent,
+                            textColor = countColor,
+                            subTextColor = subCountColor,
+                            pillBg = skyPillBg,
+                            pillBorder = skyPillBorder,
+                            streakTextColor = streakText
+                        )
+                    }
                 )
             }
         }
@@ -363,51 +376,66 @@ fun HomeDashboardScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
-        // Everything else lives one tap away so the next step stays obvious.
-        DisclosureSection(
-            title = bText("More for today", "Lainnya hari ini"),
-            summary = bText(
-                "Syllabus · daily phrase · quests · 60s Blitz · forecast",
-                "Silabus · frasa harian · misi · Blitz 60 dtk · prakiraan"
-            ),
-            testTag = "home_more_for_today"
-        ) {
-            SeoulHeroRankAndRhythmStrip(
-                habitSnapshot = habitSnapshot,
-                accentColor = MaterialTheme.colorScheme.primary,
-                textColor = MaterialTheme.colorScheme.onBackground,
-                subTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                pillBg = extended.glassFillTop,
-                pillBorder = extended.glassHighlightBorder,
-                streakTextColor = extended.gold
-            )
-            // Multi-Track Guided Learning Path Card (auto-progresses: Pemula Nol -> TOPIK I -> TOPIK II)
+        Spacer(modifier = Modifier.height(24.dp))
+        // "Today": visible, but calmer than the hero — cards with secondary weight only.
+        Text(
+            text = bText("Today", "Hari ini"),
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.semantics { heading() }
+        )
+        // Instant 1-Tap Playable "Daily Seoul Spark" (오늘의 한마디) Hook
+        habitSnapshot.dailySpark?.let { spark ->
             Spacer(modifier = Modifier.height(18.dp))
             StaggeredEntrance(index = 3) {
-                BeginnerSyllabusHomeCard(
-                    completedIds = habitSnapshot.completedBeginnerLessonIds,
-                    perfectIds = habitSnapshot.perfectSyllabusLessonIds,
-                    mistakeCount = habitSnapshot.mistakeVaultKeys.size,
-                    onOpenTrack = onOpenSyllabusTrack,
-                    onOpenMistakeRedemption = onOpenMistakeRedemption,
-                    onStartNextLesson = onStartNextBeginnerLesson
+                DailySeoulSparkCard(
+                    spark = spark,
+                    isCompleted = habitSnapshot.isDailySparkCompleted,
+                    onSpeakKorean = onSpeakKorean,
+                    onAnswerResult = onCompleteDailySpark
                 )
             }
-
-            // Instant 1-Tap Playable "Daily Seoul Spark" (오늘의 한마디) Hook
-            habitSnapshot.dailySpark?.let { spark ->
-                Spacer(modifier = Modifier.height(18.dp))
-                StaggeredEntrance(index = 3) {
-                    DailySeoulSparkCard(
-                        spark = spark,
-                        isCompleted = habitSnapshot.isDailySparkCompleted,
-                        onSpeakKorean = onSpeakKorean,
-                        onAnswerResult = onCompleteDailySpark
-                    )
-                }
+        }
+        // Daily Atelier Quests (3 Bite-Sized Missions + Daily Seal Stamp & Streak Shield)
+        if (habitSnapshot.dailyQuests.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(16.dp))
+            StaggeredEntrance(index = 5) {
+                DailyAtelierQuestsCard(
+                    quests = habitSnapshot.dailyQuests,
+                    completedCount = habitSnapshot.completedQuestsCount,
+                    isSealClaimed = habitSnapshot.isDailySealClaimed,
+                    canClaimSeal = habitSnapshot.canClaimDailySeal,
+                    onQuestClick = onQuestAction,
+                    onClaimSeal = onClaimDailySeal
+                )
             }
+        }
 
+        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+        // Multi-Track Guided Learning Path Card (auto-progresses: Pemula Nol -> TOPIK I -> TOPIK II)
+        StaggeredEntrance(index = 3) {
+            BeginnerSyllabusHomeCard(
+                completedIds = habitSnapshot.completedBeginnerLessonIds,
+                perfectIds = habitSnapshot.perfectSyllabusLessonIds,
+                mistakeCount = habitSnapshot.mistakeVaultKeys.size,
+                onOpenTrack = onOpenSyllabusTrack,
+                onOpenMistakeRedemption = onOpenMistakeRedemption,
+                onStartNextLesson = onStartNextBeginnerLesson,
+                compact = true
+            )
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+        // Less frequent tools stay one tap away.
+        DisclosureSection(
+            title = bText("More practice", "Latihan lainnya"),
+            summary = bText(
+                "60-second Blitz · daily vocabulary · 7-day review forecast",
+                "Blitz 60 detik · kosakata harian · prakiraan ulasan 7 hari"
+            ),
+            testTag = "home_more_practice"
+        ) {
             // High-Flow 60-Second Seoul Blitz Launch Card (Beat Your Personal Record!)
             Spacer(modifier = Modifier.height(16.dp))
             StaggeredEntrance(index = 4) {
@@ -417,24 +445,6 @@ fun HomeDashboardScreen(
                     onStartBlitz = onStartSeoulBlitz
                 )
             }
-
-            // Daily Atelier Quests (3 Bite-Sized Missions + Daily Seal Stamp & Streak Shield)
-            if (habitSnapshot.dailyQuests.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(16.dp))
-                StaggeredEntrance(index = 5) {
-                    DailyAtelierQuestsCard(
-                        quests = habitSnapshot.dailyQuests,
-                        completedCount = habitSnapshot.completedQuestsCount,
-                        isSealClaimed = habitSnapshot.isDailySealClaimed,
-                        canClaimSeal = habitSnapshot.canClaimDailySeal,
-                        onQuestClick = onQuestAction,
-                        onClaimSeal = onClaimDailySeal
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(22.dp))
-
             // Active Curriculum Journey Card + Primary CTA
             StaggeredEntrance(index = 6) {
                 Column {
@@ -528,7 +538,6 @@ fun HomeDashboardScreen(
             }
 
             Spacer(modifier = Modifier.height(22.dp))
-
             // Interactive 7-Day FSRS Review Forecast Card
             StaggeredEntrance(index = 4) {
                 Column {

@@ -69,6 +69,7 @@ fun NextStepHeroContent(
     subColor: Color,
     ringColor: Color,
     onStart: () -> Unit,
+    footer: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier
@@ -125,6 +126,10 @@ fun NextStepHeroContent(
                 .semantics { contentDescription = spoken },
             testTag = "home_next_step_cta"
         )
+        if (footer != null) {
+            Spacer(Modifier.height(16.dp))
+            footer()
+        }
     }
 }
 

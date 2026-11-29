@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import com.armstrang.baeum.ui.components.PrimaryActionKey
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -19,9 +20,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Focus budget: on a 411×891dp phone, the first screen of each tab may show at most
- * N tappables (bottom nav excluded) and M text blocks, so the next action stays obvious.
- * See docs/FOCUS.md. Raise a budget only with a design reason.
+ * Focus rules (docs/FOCUS.md), checked on every tab of a 411×891dp phone:
+ *  1. At most ONE filled primary button on the whole screen, so the next action is obvious.
+ *  2. No row of more than [MAX_EQUAL_IN_ROW] equal-sized tappables side by side.
+ *  3. A loose first-screen budget of tappables / text blocks (bottom nav excluded) that
+ *     catches regressions without forcing screens to look empty. Raise only with a reason.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -34,13 +37,11 @@ class ClutterBudgetTest {
     private data class Budget(val tappables: Int, val texts: Int)
 
     private val budgets = linkedMapOf(
-        "home" to Budget(tappables = 7, texts = 18),
-        "learn" to Budget(tappables = 6, texts = 20),
-        "speak" to Budget(tappables = 6, texts = 20),
-        // Exam: recommended exam (2 buttons) + "Other exams" + history toggle.
-        "exam" to Budget(tappables = 5, texts = 14),
-        // Progress: 4 collapsed detail sections, no buttons competing with the summary.
-        "progress" to Budget(tappables = 5, texts = 16),
+        "home" to Budget(tappables = BUDGET_HOME_TAPS, texts = BUDGET_HOME_TEXTS),
+        "learn" to Budget(tappables = BUDGET_LEARN_TAPS, texts = BUDGET_LEARN_TEXTS),
+        "speak" to Budget(tappables = BUDGET_SPEAK_TAPS, texts = BUDGET_SPEAK_TEXTS),
+        "exam" to Budget(tappables = BUDGET_EXAM_TAPS, texts = BUDGET_EXAM_TEXTS),
+        "progress" to Budget(tappables = BUDGET_PROGRESS_TAPS, texts = BUDGET_PROGRESS_TEXTS),
     )
 
     private fun waitFor(tag: String, seconds: Int = 40): Boolean {
@@ -77,8 +78,15 @@ class ClutterBudgetTest {
             fun isNav(n: SemanticsNode) = n.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("nav_tab_") == true
             val taps = nodes.count { it.config.getOrNull(SemanticsActions.OnClick) != null && visible(it) && !isNav(it) }
             val texts = nodes.count { it.config.getOrNull(SemanticsProperties.Text) != null && visible(it) && !it.isInNav() }
-            report.appendLine("$tab: tappables $taps/${budget.tappables}, texts $texts/${budget.texts}")
-            if (taps > budget.tappables || texts > budget.texts) ok = false
+            // Rule 1: whole screen (not only the first viewport).
+            val primaries = nodes.count { it.config.getOrNull(PrimaryActionKey) == true }
+            // Rule 2: group visible tappables by row (same top & height, ±2px).
+            val tapNodes = nodes.filter { it.config.getOrNull(SemanticsActions.OnClick) != null && visible(it) && !isNav(it) }
+            val widestRow = tapNodes
+                .groupBy { Triple((it.boundsInRoot.top / 4).toInt(), (it.boundsInRoot.height / 4).toInt(), (it.boundsInRoot.width / 4).toInt()) }
+                .values.maxOfOrNull { it.size } ?: 0
+            report.appendLine("$tab: primary $primaries/1, equal-in-row $widestRow/$MAX_EQUAL_IN_ROW, tappables $taps/${budget.tappables}, texts $texts/${budget.texts}")
+            if (primaries > 1 || widestRow > MAX_EQUAL_IN_ROW || taps > budget.tappables || texts > budget.texts) ok = false
         }
         println(report)
         assertTrue("Focus budget exceeded:\n$report", ok)
@@ -91,5 +99,16 @@ class ClutterBudgetTest {
             p = p.parent
         }
         return false
+    }
+
+    private companion object {
+        // Four shortcut tiles on Home is the widest intended row.
+        const val MAX_EQUAL_IN_ROW = 4
+        // Measured Nov 2026 (home 9/32, learn 6/12, speak 6/11, exam 6/19, progress 5/16) + headroom.
+        const val BUDGET_HOME_TAPS = 11; const val BUDGET_HOME_TEXTS = 36
+        const val BUDGET_LEARN_TAPS = 8; const val BUDGET_LEARN_TEXTS = 16
+        const val BUDGET_SPEAK_TAPS = 8; const val BUDGET_SPEAK_TEXTS = 15
+        const val BUDGET_EXAM_TAPS = 8; const val BUDGET_EXAM_TEXTS = 24
+        const val BUDGET_PROGRESS_TAPS = 7; const val BUDGET_PROGRESS_TEXTS = 20
     }
 }

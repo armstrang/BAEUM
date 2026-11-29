@@ -22,6 +22,11 @@ Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
 - File UI/domain besar dipecah menjadi beberapa file (`*PartN.kt`).
 - Font tak terpakai (Outfit, Plus Jakarta Sans) dihapus.
 
+### UI/UX — keseimbangan fokus (setelah masukan "terlalu kosong")
+- **Beranda**: ritme mingguan & level kembali di dalam kartu Langkah Berikutnya; bagian **Hari ini** terlihat langsung (Frasa harian, Misi harian, kartu silabus ringkas). Hanya Blitz, kosakata harian, dan prakiraan 7 hari yang dilipat di "Latihan lainnya". Tombol klaim misi jadi tombol sekunder.
+- **Pusat Ujian**: kartu rekomendasi menampilkan batas lulus + skor terbaik/"Belum ada skor"; ujian lain tampil sebagai kartu ringkas (satu ketukan → panduan, dengan opsi *Latihan saja*); **Percobaan terakhir** (3 terbaru, atau empty state) menggantikan tombol riwayat.
+- `ClutterBudgetTest` kini memeriksa aturan: maks 1 tombol utama per layar, maks 4 tombol setara sejajar, plus batas jumlah yang lebih longgar.
+
 ### UI/UX (pass dengan screenshot tour)
 - **Ikon aplikasi baru yang menyatu**: vektor "배" + kilau (adaptive + *themed/monochrome* Android 13+), ikon notifikasi dengan bentuk yang sama. Sebelumnya foreground berupa JPEG berlatar sendiri dan tanpa lapisan monokrom.
 - Registri `BaeumIcons`: Kosakata/Kartu/Kuis/Tata Bahasa kini punya ikon berbeda (sebelumnya tiga ikon buku).

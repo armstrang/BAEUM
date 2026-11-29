@@ -1,26 +1,21 @@
 package com.armstrang.baeum.ui.screens
 
-import com.armstrang.baeum.ui.components.focus.DisclosureSection
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import com.armstrang.baeum.ui.motion.EmptyStateMark
-import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.selection.selectable
 import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HanjiPaperTint
 import com.armstrang.baeum.ui.components.TtsUnavailableNotice
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -93,6 +88,7 @@ import com.armstrang.baeum.domain.exam.ExamEngine
 import com.armstrang.baeum.domain.exam.ExamReport
 import com.armstrang.baeum.domain.exam.ExamSessionMode
 import com.armstrang.baeum.ui.components.BaeumBrandHeader
+import com.armstrang.baeum.ui.components.FitText
 import com.armstrang.baeum.ui.components.BaeumGlassCard
 import com.armstrang.baeum.ui.components.BaeumGlassStyle
 import com.armstrang.baeum.ui.components.BaeumPrimaryButton
@@ -100,7 +96,6 @@ import com.armstrang.baeum.ui.components.BaeumSecondaryButton
 import com.armstrang.baeum.ui.components.BaeumTopBar
 import com.armstrang.baeum.ui.components.ProgressBarSlim
 import com.armstrang.baeum.ui.components.SeoulCard
-import com.armstrang.baeum.ui.theme.BaeumMotion
 import com.armstrang.baeum.ui.theme.LocalBaeumColors
 import com.armstrang.baeum.ui.theme.LocalBaeumLang
 import com.armstrang.baeum.ui.theme.StaggeredEntrance
@@ -138,6 +133,12 @@ fun ExamCenterScreen(
             onStartMock = { chosenLength ->
                 briefingExamType = null
                 onStartExam(targetType, ExamSessionMode.MOCK, chosenLength)
+            },
+            onStartPractice = if (targetType == recommendedExam) null else {
+                {
+                    briefingExamType = null
+                    onStartExam(targetType, ExamSessionMode.PRACTICE, ExamPaperLength.STANDARD)
+                }
             }
         )
     }
@@ -174,11 +175,7 @@ fun ExamCenterScreen(
             fun bestFor(t: ExamType) = attempts.filter { it.examType == t.name }.maxByOrNull { it.totalScore }
             StaggeredEntrance(index = 1) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = bText("RECOMMENDED FOR YOU", "DIREKOMENDASIKAN UNTUKMU"),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    ExamSectionLabel(bText("RECOMMENDED FOR YOU", "DIREKOMENDASIKAN UNTUKMU"), MaterialTheme.colorScheme.primary)
                     ExamTypeCard(
                         examType = recommendedExam,
                         accent = accentFor(recommendedExam),
@@ -190,135 +187,66 @@ fun ExamCenterScreen(
                 }
             }
             StaggeredEntrance(index = 2) {
-                DisclosureSection(
-                    title = bText("Other exams", "Ujian lainnya"),
-                    summary = ordered.drop(1).joinToString(" · ") { it.title },
-                    testTag = "exam_other_exams"
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ExamSectionLabel(bText("OTHER EXAMS", "UJIAN LAINNYA"), MaterialTheme.colorScheme.onSurfaceVariant)
                     ordered.drop(1).forEach { t ->
-                        ExamTypeCard(
+                        ExamCompactCard(
                             examType = t,
                             accent = accentFor(t),
                             bestAttempt = bestFor(t),
-                            recommended = false,
-                            onStartExam = onStartExam,
-                            onOpenBriefing = { briefingExamType = it }
+                            onOpen = { briefingExamType = t }
                         )
                     }
                 }
             }
 
-            StaggeredEntrance(index = ExamType.entries.size + 1) {
-                BaeumSecondaryButton(
-                    text = if (showHistory) {
-                        bText("Hide examination history (${attempts.size})", "Sembunyikan riwayat ujian (${attempts.size})")
-                    } else {
-                        bText("Examination history (${attempts.size})", "Riwayat ujian (${attempts.size})")
-                    },
-                    onClick = { showHistory = !showHistory },
-                    testTag = "exam_history_toggle"
-                )
-            }
-
-            AnimatedVisibility(
-                visible = showHistory,
-                enter = fadeIn(Motion.effectsDefault()) + expandVertically(BaeumMotion.silkSpring()),
-                exit = fadeOut(Motion.effectsFast()) + shrinkVertically(BaeumMotion.silkSpring())
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            StaggeredEntrance(index = 3) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ExamSectionLabel(bText("RECENT ATTEMPTS", "PERCOBAAN TERAKHIR"), MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (attempts.size > 3) {
+                            TextButton(
+                                onClick = { showHistory = !showHistory },
+                                modifier = Modifier
+                                    .defaultMinSize(minHeight = 48.dp)
+                                    .testTag("exam_history_toggle")
+                            ) {
+                                Text(
+                                    text = if (showHistory) bText("Show less", "Ringkas") else bText("See all (${attempts.size})", "Lihat semua (${attempts.size})"),
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
                     if (attempts.isEmpty()) {
-                        SeoulCard(modifier = Modifier.fillMaxWidth()) {
-                            EmptyStateMark(icon = HanjiIcons.Exam, accent = MaterialTheme.colorScheme.primary)
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                bText(
-                                    "No completed examinations yet. Start a Practice or TOPIK Mock session above to track your score history.",
-                                    "Belum ada ujian yang diselesaikan. Mulai sesi Latihan atau Simulasi TOPIK di atas untuk melacak riwayat skor."
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        SeoulCard(modifier = Modifier.fillMaxWidth().testTag("exam_history_empty")) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                EmptyStateMark(icon = HanjiIcons.Exam, accent = MaterialTheme.colorScheme.primary)
+                                Spacer(modifier = Modifier.width(14.dp))
+                                Text(
+                                    bText(
+                                        "No attempts yet. Your scores and section breakdowns will appear here after your first Practice or Mock exam.",
+                                        "Belum ada percobaan. Skor dan rincian per bagian akan muncul di sini setelah Latihan atau Simulasi pertamamu."
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
                     } else {
-                        attempts.forEach { a ->
-                            val isExpanded = expandedAttemptId == a.id
-                            val parsedSections = remember(a.sectionScoresSerialized) {
-                                a.sectionScoresSerialized.split("||").mapNotNull { row ->
-                                    val p = row.split("::")
-                                    if (p.size == 3) Triple(p[0], p[1].toIntOrNull() ?: 0, p[2].toIntOrNull() ?: 100) else null
-                                }
-                            }
-                            SeoulCard(
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = { expandedAttemptId = if (isExpanded) null else a.id }
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            "${a.examType.replace('_', ' ')} • ${a.mode}",
-                                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                        Text(
-                                            "${a.estimatedLevel} • ${a.dayKey}",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    Text(
-                                        text = "${a.totalScore}/${a.maxScore}",
-                                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = extended.mint
-                                    )
-                                }
-                                if (isExpanded) {
-                                    Spacer(modifier = Modifier.height(10.dp))
-                                    val correctCount = (a.totalQuestions - a.wrongCount).coerceAtLeast(0)
-                                    val mins = (a.durationSec / 60).coerceAtLeast(1)
-                                    Text(
-                                        text = bText(
-                                            "Correct: $correctCount/${a.totalQuestions} • Duration: ${mins} min",
-                                            "Benar: $correctCount/${a.totalQuestions} • Durasi: ${mins} menit"
-                                        ),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                    if (parsedSections.isNotEmpty()) {
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        parsedSections.forEach { (secName, earned, max) ->
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween
-                                            ) {
-                                                Text(
-                                                    localizeExamSection(secName, isId),
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                )
-                                                Text(
-                                                    "$earned/$max",
-                                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                    color = MaterialTheme.colorScheme.onSurface
-                                                )
-                                            }
-                                            Spacer(modifier = Modifier.height(3.dp))
-                                            ProgressBarSlim(progress = earned.toFloat() / max.coerceAtLeast(1))
-                                            Spacer(modifier = Modifier.height(6.dp))
-                                        }
-                                    }
-                                    if (a.analysisSummary.isNotBlank()) {
-                                        Text(
-                                            text = a.analysisSummary,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
-                            }
+                        val visible = if (showHistory) attempts else attempts.take(3)
+                        visible.forEach { a ->
+                            ExamAttemptCard(
+                                a = a,
+                                isExpanded = expandedAttemptId == a.id,
+                                onToggle = { expandedAttemptId = if (expandedAttemptId == a.id) null else a.id }
+                            )
                         }
                     }
                 }
@@ -404,17 +332,20 @@ internal fun ExamTypeCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Spacer(modifier = Modifier.weight(1f))
-                    if (bestAttempt != null) {
-                        Text(
-                            text = bText(
-                                "Best ${bestAttempt.totalScore}/${bestAttempt.maxScore}",
-                                "Terbaik ${bestAttempt.totalScore}/${bestAttempt.maxScore}"
-                            ),
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = extended.mint
-                        )
-                    }
+                    Text(
+                        text = bText("Pass ", "Lulus ") + if (isId) examType.passingBandsId else examType.passingBandsEn,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        text = if (bestAttempt != null) bText(
+                            "Best ${bestAttempt.totalScore}/${bestAttempt.maxScore}",
+                            "Terbaik ${bestAttempt.totalScore}/${bestAttempt.maxScore}"
+                        ) else bText("No score yet", "Belum ada skor"),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = if (bestAttempt != null) extended.mint else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }
@@ -489,13 +420,176 @@ internal fun ExamTypeCard(
     }
 }
 
+@Composable
+private fun ExamSectionLabel(text: String, color: Color) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        color = color,
+        modifier = Modifier.semantics { heading() }
+    )
+}
+
+/** Compact, always-visible card for a non-recommended exam: one tap opens the briefing. */
+@Composable
+internal fun ExamCompactCard(
+    examType: ExamType,
+    accent: Color,
+    bestAttempt: ExamAttemptEntity?,
+    onOpen: () -> Unit
+) {
+    val isId = isIndonesian()
+    SeoulCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("exam_card_${examType.name}"),
+        onClick = onOpen
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .width(78.dp)
+                    .clip(BaeumShapes.M)
+                    .background(accent.copy(alpha = 0.16f))
+                    .border(1.dp, accent.copy(alpha = 0.36f), BaeumShapes.M)
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                FitText(
+                    text = examType.badgeKo,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = accent
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = examType.title,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = if (isId) examType.fullQuestionSummaryId else examType.fullQuestionSummaryEn,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (bestAttempt != null) {
+                    Text(
+                        text = bText(
+                            "Best ${bestAttempt.totalScore}/${bestAttempt.maxScore}",
+                            "Terbaik ${bestAttempt.totalScore}/${bestAttempt.maxScore}"
+                        ),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = LocalBaeumColors.current.mint
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExamAttemptCard(
+    a: ExamAttemptEntity,
+    isExpanded: Boolean,
+    onToggle: () -> Unit
+) {
+    val extended = LocalBaeumColors.current
+    val isId = isIndonesian()
+    val parsedSections = remember(a.sectionScoresSerialized) {
+        a.sectionScoresSerialized.split("||").mapNotNull { row ->
+            val p = row.split("::")
+            if (p.size == 3) Triple(p[0], p[1].toIntOrNull() ?: 0, p[2].toIntOrNull() ?: 100) else null
+        }
+    }
+    SeoulCard(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = onToggle
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    "${a.examType.replace('_', ' ')} • ${a.mode}",
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    "${a.estimatedLevel} • ${a.dayKey}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text(
+                text = "${a.totalScore}/${a.maxScore}",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = extended.mint
+            )
+        }
+        if (isExpanded) {
+            Spacer(modifier = Modifier.height(10.dp))
+            val correctCount = (a.totalQuestions - a.wrongCount).coerceAtLeast(0)
+            val mins = (a.durationSec / 60).coerceAtLeast(1)
+            Text(
+                text = bText(
+                    "Correct: $correctCount/${a.totalQuestions} • Duration: ${mins} min",
+                    "Benar: $correctCount/${a.totalQuestions} • Durasi: ${mins} menit"
+                ),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            if (parsedSections.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                parsedSections.forEach { (secName, earned, max) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            localizeExamSection(secName, isId),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            "$earned/$max",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(3.dp))
+                    ProgressBarSlim(progress = earned.toFloat() / max.coerceAtLeast(1))
+                    Spacer(modifier = Modifier.height(6.dp))
+                }
+            }
+            if (a.analysisSummary.isNotBlank()) {
+                Text(
+                    text = a.analysisSummary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+
+}
 
 // ==================== PRE-EXAM OFFICIAL TOPIK BRIEFING DIALOG ====================
 @Composable
 internal fun ExamBriefingDialog(
     examType: ExamType,
     onDismiss: () -> Unit,
-    onStartMock: (ExamPaperLength) -> Unit
+    onStartMock: (ExamPaperLength) -> Unit,
+    onStartPractice: (() -> Unit)? = null
 ) {
     var selectedLength by remember { mutableStateOf(ExamPaperLength.STANDARD) }
     val extended = LocalBaeumColors.current
@@ -685,6 +779,13 @@ internal fun ExamBriefingDialog(
                     onClick = { onStartMock(selectedLength) },
                     testTag = "exam_briefing_start"
                 )
+                if (onStartPractice != null) {
+                    BaeumSecondaryButton(
+                        text = bText("Practice instead (no timer)", "Latihan saja (tanpa timer)"),
+                        onClick = onStartPractice,
+                        testTag = "exam_briefing_practice"
+                    )
+                }
             }
         }
     }
