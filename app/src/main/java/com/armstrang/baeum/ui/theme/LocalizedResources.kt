@@ -18,9 +18,10 @@ import java.util.Locale
 @Composable
 fun ProvideInAppLanguageResources(lang: String, content: @Composable () -> Unit) {
     val base = LocalContext.current
-    val localized = remember(base, lang) {
+    val currentConfig = androidx.compose.ui.platform.LocalConfiguration.current
+    val localized = remember(base, currentConfig, lang) {
         val locale = if (lang.equals("ID", ignoreCase = true)) Locale.forLanguageTag("id") else Locale.ENGLISH
-        val config = Configuration(base.resources.configuration).apply { setLocale(locale) }
+        val config = Configuration(currentConfig).apply { setLocale(locale) }
         val res = base.createConfigurationContext(config).resources
         object : ContextWrapper(base) {
             override fun getResources(): Resources = res

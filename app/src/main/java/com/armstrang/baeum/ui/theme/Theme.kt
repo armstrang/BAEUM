@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.theme
 
+import androidx.compose.material3.MotionScheme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -120,6 +121,7 @@ private val MaterialSoftShapes = Shapes(
 
 enum class ThemeMode { SYSTEM, DARK, LIGHT }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BaeumTheme(
     themeMode: ThemeMode = ThemeMode.DARK,
@@ -178,10 +180,13 @@ fun BaeumTheme(
     val typography = remember(fontScale) { buildBaeumTypography(fontScale) }
 
     CompositionLocalProvider(LocalBaeumColors provides extendedColors) {
+        // Material components (switches, sliders, sheets, FAB menus…) use the M3
+        // Expressive spring scheme; reduced motion falls back to the calmer standard one.
         MaterialTheme(
             colorScheme = colorScheme,
             typography = typography,
             shapes = MaterialSoftShapes,
+            motionScheme = if (reducedMotion) MotionScheme.standard() else MotionScheme.expressive(),
             content = content
         )
     }

@@ -289,7 +289,7 @@ fun Modifier.tactileBindClick(
         enabled = enabled,
         onClick = {
             if (hapticEnabled) {
-                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
             }
             onClick()
         }
