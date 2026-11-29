@@ -194,8 +194,15 @@ object StudyReminderScheduler {
             .setContentIntent(contentPendingIntent)
             .build()
 
+        val manager = NotificationManagerCompat.from(appContext)
+        if (!manager.areNotificationsEnabled()) return false
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+            androidx.core.content.ContextCompat.checkSelfPermission(
+                appContext, android.Manifest.permission.POST_NOTIFICATIONS
+            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) return false
         return runCatching {
-            NotificationManagerCompat.from(appContext).notify(NOTIFICATION_ID, notification)
+            manager.notify(NOTIFICATION_ID, notification)
             true
         }.getOrDefault(false)
     }
