@@ -1,5 +1,10 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.focus.DisclosureSection
+import com.armstrang.baeum.ui.components.focus.NextStepHeroContent
+import com.armstrang.baeum.domain.focus.NextStepKind
+import com.armstrang.baeum.domain.focus.NextStepInput
+import com.armstrang.baeum.domain.focus.NextStepEngine
 import com.armstrang.baeum.ui.navigation.BaeumRoutes
 import com.armstrang.baeum.ui.motion.containerKey
 import com.armstrang.baeum.ui.theme.Motion
@@ -128,6 +133,36 @@ fun HomeDashboardScreen(
     val goalPercent = (goalProgress * 100).toInt()
     val animatedTodayWords by rememberAnimatedInt(summary.todayWords, label = "hero_today_words")
     val animatedGoalPercent by rememberAnimatedInt(goalPercent, label = "hero_goal_pct")
+    // ONE next step for the hero (see NextStepEngine): the screen's only primary action.
+    val nextStep = remember(summary, habitSnapshot) {
+        val completed = habitSnapshot.completedBeginnerLessonIds
+        val track = BeginnerSyllabusCatalog.activeTrackFor(completed)
+        val lesson = BeginnerSyllabusCatalog.nextRecommendedLesson(completed, track)
+        NextStepEngine.pick(
+            NextStepInput(
+                dueCount = summary.dueTodayCount + summary.overdueCount,
+                todayWords = summary.todayWords,
+                dailyGoal = summary.dailyGoal,
+                nextLessonId = lesson.id,
+                nextLessonTitleEn = lesson.titleEn,
+                nextLessonTitleId = lesson.titleId,
+                nextLessonMinutes = lesson.estimatedMinutes,
+                lessonStartedToday = habitSnapshot.lessonCompletedToday,
+                allLessonsDone = BeginnerSyllabusCatalog.isAllTracksGraduated(completed),
+                mistakeCount = habitSnapshot.mistakeVaultKeys.size,
+                nextLessonNumber = lesson.number
+            )
+        )
+    }
+    val startNextStep: () -> Unit = {
+        when (nextStep.kind) {
+            NextStepKind.REVIEW_DUE -> onReviewDue()
+            NextStepKind.CONTINUE_LESSON -> nextStep.lessonId?.let(onStartNextBeginnerLesson) ?: onOpenBeginnerSyllabus()
+            NextStepKind.REDEEM_MISTAKES -> onOpenMistakeRedemption()
+            NextStepKind.LEARN_NEW -> onResumeLearning()
+            NextStepKind.DONE_FOR_TODAY -> onStartSeoulBlitz()
+        }
+    }
     val pathwayProgress = if (summary.activePathwayTotal > 0) {
         summary.activePathwayLearned.toFloat() / summary.activePathwayTotal
     } else 0f
@@ -209,7 +244,10 @@ fun HomeDashboardScreen(
         StaggeredEntrance(index = 0) {
             BaeumBrandHeader(
                 title = greetingKo,
-                subtitle = greetingSub,
+                subtitle = bText(
+                    "${summary.streakDays}-day streak · Lv.${habitSnapshot.rankProgress.currentRank.level} ${habitSnapshot.rankProgress.currentRank.titleEn}",
+                    "Runtutan ${summary.streakDays} hari · Lv.${habitSnapshot.rankProgress.currentRank.level} ${habitSnapshot.rankProgress.currentRank.titleId}"
+                ),
                 onSettingsClick = onOpenSettings
             )
         }
@@ -228,7 +266,6 @@ fun HomeDashboardScreen(
                     .fillMaxWidth()
                     .shadow(elevation = 14.dp, shape = heroShape, ambientColor = heroShadow, spotColor = heroShadow)
                     .clip(heroShape)
-                    .tactileClickable(pressedScale = 0.985f, onClick = onReviewDue)
                     .border(
                         width = 1.dp,
                         brush = heroBorderBrush,
@@ -265,168 +302,17 @@ fun HomeDashboardScreen(
                         .background(heroScrimBrush)
                 )
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 22.dp, vertical = 18.dp)
-                ) {
-                    // Top header row: DAILY GOAL eyebrow + Interactive Sky Mood Pill (>= 48dp touch target)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = bText("DAILY GOAL", "TARGET HARIAN"),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                letterSpacing = 1.8.sp,
-                                fontWeight = FontWeight.Bold
-                            ),
-                            color = eyebrowColor
-                        )
-                        val activeSkyLabel = bText(timeOfDay.labelEn, timeOfDay.labelId)
-                        Row(
-                            modifier = Modifier
-                                .clip(BaeumShapes.M)
-                                .background(skyPillBg)
-                                .border(1.dp, skyPillBorder, BaeumShapes.M)
-                                .padding(horizontal = 11.dp, vertical = 6.dp)
-                                .testTag("home_sky_atmosphere_badge"),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            Icon(
-                                imageVector = timeOfDay.icon,
-                                contentDescription = null,
-                                tint = skyPillContent,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "${timeOfDay.labelKo} · $activeSkyLabel",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = skyPillContent
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(verticalAlignment = Alignment.Bottom) {
-                                Text(
-                                    text = "$animatedTodayWords",
-                                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-                                    color = countColor
-                                )
-                                Text(
-                                    text = bText(" / ${summary.dailyGoal} words", " / ${summary.dailyGoal} kata"),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = subCountColor,
-                                    modifier = Modifier.padding(bottom = 5.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(10.dp))
-
-                            // Streak Pill Badge
-                            Row(
-                                modifier = Modifier
-                                    .clip(BaeumShapes.L)
-                                    .background(streakBg)
-                                    .border(1.dp, streakBorder, BaeumShapes.L)
-                                    .padding(horizontal = 10.dp, vertical = 5.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = HanjiIcons.Streak,
-                                    contentDescription = bText("Study streak", "Runtutan belajar"),
-                                    tint = streakText,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(modifier = Modifier.width(5.dp))
-                                Text(
-                                    text = when {
-                                        summary.streakDays > 0 && summary.longestStreakDays > summary.streakDays ->
-                                            bText(
-                                                "${summary.streakDays}-day streak · Best ${summary.longestStreakDays}d",
-                                                "Runtutan ${summary.streakDays} hari · Rekor ${summary.longestStreakDays}h"
-                                            )
-                                        summary.streakDays > 0 ->
-                                            bText("${summary.streakDays}-day streak", "Runtutan ${summary.streakDays} hari")
-                                        summary.longestStreakDays > 0 ->
-                                            bText(
-                                                "Best ${summary.longestStreakDays}d · Start today",
-                                                "Rekor ${summary.longestStreakDays}h · Mulai hari ini"
-                                            )
-                                        else -> bText("Start your streak today", "Mulai runtutan hari ini")
-                                    },
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                    color = streakText
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            // Effortless 1-Tap Live Due Status Whisper
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Schedule,
-                                    contentDescription = null,
-                                    tint = dueIconTint,
-                                    modifier = Modifier.size(13.dp)
-                                )
-                                Text(
-                                    text = if (summary.dueTodayCount > 0) {
-                                        bText(
-                                            "${summary.dueTodayCount} review${if (summary.dueTodayCount == 1) "" else "s"} ready · Tap to begin",
-                                            "${summary.dueTodayCount} ulasan siap · Ketuk untuk mulai"
-                                        )
-                                    } else {
-                                        bText(
-                                            "All due reviews complete · Tap to study",
-                                            "Semua ulasan selesai · Ketuk untuk belajar"
-                                        )
-                                    },
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                                    color = dueText
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        CircularGoalRing(
-                            progress = goalProgress,
-                            centerLabel = "$animatedGoalPercent%",
-                            centerSubLabel = bText("today", "hari ini"),
-                            size = 94.dp,
-                            strokeWidth = 8.5.dp,
-                            accentColor = ringAccent,
-                            centerTextColor = countColor,
-                            centerSubTextColor = subCountColor,
-                            trackColor = ringTrack
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    SeoulHeroRankAndRhythmStrip(
-                        habitSnapshot = habitSnapshot,
-                        accentColor = ringAccent,
-                        textColor = countColor,
-                        subTextColor = subCountColor,
-                        pillBg = skyPillBg,
-                        pillBorder = skyPillBorder,
-                        streakTextColor = streakText
-                    )
-                }
+                NextStepHeroContent(
+                    step = nextStep,
+                    goalProgress = goalProgress,
+                    todayWords = summary.todayWords,
+                    dailyGoal = summary.dailyGoal,
+                    eyebrowColor = eyebrowColor,
+                    titleColor = countColor,
+                    subColor = subCountColor,
+                    ringColor = ringAccent,
+                    onStart = startNextStep
+                )
             }
         }
 
@@ -477,277 +363,297 @@ fun HomeDashboardScreen(
             }
         }
 
-        // Multi-Track Guided Learning Path Card (auto-progresses: Pemula Nol -> TOPIK I -> TOPIK II)
-        Spacer(modifier = Modifier.height(18.dp))
-        StaggeredEntrance(index = 3) {
-            BeginnerSyllabusHomeCard(
-                completedIds = habitSnapshot.completedBeginnerLessonIds,
-                perfectIds = habitSnapshot.perfectSyllabusLessonIds,
-                mistakeCount = habitSnapshot.mistakeVaultKeys.size,
-                onOpenTrack = onOpenSyllabusTrack,
-                onOpenMistakeRedemption = onOpenMistakeRedemption,
-                onStartNextLesson = onStartNextBeginnerLesson
+        Spacer(modifier = Modifier.height(20.dp))
+        // Everything else lives one tap away so the next step stays obvious.
+        DisclosureSection(
+            title = bText("More for today", "Lainnya hari ini"),
+            summary = bText(
+                "Syllabus · daily phrase · quests · 60s Blitz · forecast",
+                "Silabus · frasa harian · misi · Blitz 60 dtk · prakiraan"
+            ),
+            testTag = "home_more_for_today"
+        ) {
+            SeoulHeroRankAndRhythmStrip(
+                habitSnapshot = habitSnapshot,
+                accentColor = MaterialTheme.colorScheme.primary,
+                textColor = MaterialTheme.colorScheme.onBackground,
+                subTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                pillBg = extended.glassFillTop,
+                pillBorder = extended.glassHighlightBorder,
+                streakTextColor = extended.gold
             )
-        }
-
-        // Instant 1-Tap Playable "Daily Seoul Spark" (오늘의 한마디) Hook
-        habitSnapshot.dailySpark?.let { spark ->
+            // Multi-Track Guided Learning Path Card (auto-progresses: Pemula Nol -> TOPIK I -> TOPIK II)
             Spacer(modifier = Modifier.height(18.dp))
             StaggeredEntrance(index = 3) {
-                DailySeoulSparkCard(
-                    spark = spark,
-                    isCompleted = habitSnapshot.isDailySparkCompleted,
-                    onSpeakKorean = onSpeakKorean,
-                    onAnswerResult = onCompleteDailySpark
+                BeginnerSyllabusHomeCard(
+                    completedIds = habitSnapshot.completedBeginnerLessonIds,
+                    perfectIds = habitSnapshot.perfectSyllabusLessonIds,
+                    mistakeCount = habitSnapshot.mistakeVaultKeys.size,
+                    onOpenTrack = onOpenSyllabusTrack,
+                    onOpenMistakeRedemption = onOpenMistakeRedemption,
+                    onStartNextLesson = onStartNextBeginnerLesson
                 )
             }
-        }
 
-        // High-Flow 60-Second Seoul Blitz Launch Card (Beat Your Personal Record!)
-        Spacer(modifier = Modifier.height(16.dp))
-        StaggeredEntrance(index = 4) {
-            SeoulBlitzLaunchCard(
-                bestScore = habitSnapshot.blitzBestScore,
-                bestCombo = habitSnapshot.bestComboEver,
-                onStartBlitz = onStartSeoulBlitz
-            )
-        }
+            // Instant 1-Tap Playable "Daily Seoul Spark" (오늘의 한마디) Hook
+            habitSnapshot.dailySpark?.let { spark ->
+                Spacer(modifier = Modifier.height(18.dp))
+                StaggeredEntrance(index = 3) {
+                    DailySeoulSparkCard(
+                        spark = spark,
+                        isCompleted = habitSnapshot.isDailySparkCompleted,
+                        onSpeakKorean = onSpeakKorean,
+                        onAnswerResult = onCompleteDailySpark
+                    )
+                }
+            }
 
-        // Daily Atelier Quests (3 Bite-Sized Missions + Daily Seal Stamp & Streak Shield)
-        if (habitSnapshot.dailyQuests.isNotEmpty()) {
+            // High-Flow 60-Second Seoul Blitz Launch Card (Beat Your Personal Record!)
             Spacer(modifier = Modifier.height(16.dp))
-            StaggeredEntrance(index = 5) {
-                DailyAtelierQuestsCard(
-                    quests = habitSnapshot.dailyQuests,
-                    completedCount = habitSnapshot.completedQuestsCount,
-                    isSealClaimed = habitSnapshot.isDailySealClaimed,
-                    canClaimSeal = habitSnapshot.canClaimDailySeal,
-                    onQuestClick = onQuestAction,
-                    onClaimSeal = onClaimDailySeal
+            StaggeredEntrance(index = 4) {
+                SeoulBlitzLaunchCard(
+                    bestScore = habitSnapshot.blitzBestScore,
+                    bestCombo = habitSnapshot.bestComboEver,
+                    onStartBlitz = onStartSeoulBlitz
                 )
             }
-        }
 
-        Spacer(modifier = Modifier.height(22.dp))
-
-        // Active Curriculum Journey Card + Primary CTA
-        StaggeredEntrance(index = 6) {
-            Column {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = bText("Continue learning", "Lanjutkan belajar"),
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = "오늘도 한 걸음",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.primary
+            // Daily Atelier Quests (3 Bite-Sized Missions + Daily Seal Stamp & Streak Shield)
+            if (habitSnapshot.dailyQuests.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(16.dp))
+                StaggeredEntrance(index = 5) {
+                    DailyAtelierQuestsCard(
+                        quests = habitSnapshot.dailyQuests,
+                        completedCount = habitSnapshot.completedQuestsCount,
+                        isSealClaimed = habitSnapshot.isDailySealClaimed,
+                        canClaimSeal = habitSnapshot.canClaimDailySeal,
+                        onQuestClick = onQuestAction,
+                        onClaimSeal = onClaimDailySeal
                     )
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+            }
 
-                BaeumGlassCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    style = BaeumGlassStyle.STANDARD,
-                    onClick = onResumeLearning
-                ) {
+            Spacer(modifier = Modifier.height(22.dp))
+
+            // Active Curriculum Journey Card + Primary CTA
+            StaggeredEntrance(index = 6) {
+                Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = bText("ACTIVE CURRICULUM", "KURIKULUM AKTIF"),
-                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.3.sp),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text(
-                                text = bText("Daily vocabulary", "Kosakata harian"),
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .clip(BaeumShapes.M)
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                                .border(
-                                    1.dp,
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.32f),
-                                    BaeumShapes.M
-                                )
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = summary.activePathwayLabel,
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
+                        Text(
+                            text = bText("Continue learning", "Lanjutkan belajar"),
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        Text(
+                            text = "오늘도 한 걸음",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                            color = MaterialTheme.colorScheme.primary
+                        )
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = if (summary.activePathwayLearned == 0) {
-                            bText(
-                                "0 / ${summary.activePathwayTotal} words studied — begin your first set",
-                                "0 / ${summary.activePathwayTotal} kata dipelajari — mulai set pertamamu"
-                            )
-                        } else {
-                            bText(
-                                "${summary.activePathwayLearned} / ${summary.activePathwayTotal} words studied",
-                                "${summary.activePathwayLearned} / ${summary.activePathwayTotal} kata dipelajari"
-                            )
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(14.dp))
-                    ProgressBarSlim(progress = pathwayProgress)
-                }
+                    Spacer(modifier = Modifier.height(10.dp))
 
-                Spacer(modifier = Modifier.height(14.dp))
-
-                BaeumPrimaryButton(
-                    text = if (summary.activePathwayLearned == 0) bText("Start learning", "Mulai belajar") else bText("Resume learning", "Lanjutkan belajar"),
-                    onClick = onResumeLearning,
-                    testTag = "home_resume_learning_button"
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(22.dp))
-
-        // Interactive 7-Day FSRS Review Forecast Card
-        StaggeredEntrance(index = 4) {
-            Column {
-                BaeumGlassCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    style = BaeumGlassStyle.STANDARD,
-                    accentGlowColor = extended.mint
-                ) {
-                    Row(
+                    BaeumGlassCard(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        style = BaeumGlassStyle.STANDARD,
+                        onClick = onResumeLearning
                     ) {
-                        Column {
-                            Text(
-                                text = bText("FSRS FORECAST", "PREDIKSI FSRS"),
-                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.4.sp),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Text(
-                                text = bText("Next 7 days", "7 hari ke depan"),
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                .clip(BaeumShapes.M)
-                                .tactileClickable(pressedScale = 0.94f, onClick = onOpenReviewPlanner),
-                            contentAlignment = Alignment.CenterEnd
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = bText("ACTIVE CURRICULUM", "KURIKULUM AKTIF"),
+                                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.3.sp),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(3.dp))
+                                Text(
+                                    text = bText("Daily vocabulary", "Kosakata harian"),
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            Box(
                                 modifier = Modifier
                                     .clip(BaeumShapes.M)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
                                     .border(
                                         1.dp,
-                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.32f),
                                         BaeumShapes.M
                                     )
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                    .padding(horizontal = 12.dp, vertical = 6.dp)
                             ) {
                                 Text(
-                                    text = bText("Planner", "Jadwal"),
+                                    text = summary.activePathwayLabel,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                                     color = MaterialTheme.colorScheme.primary
                                 )
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                    contentDescription = bText("Open review planner", "Buka perencana ulasan"),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(16.dp)
-                                )
                             }
                         }
-                    }
-                    Spacer(modifier = Modifier.height(14.dp))
-                    SevenDayForecastChart(
-                        points = summary.sevenDayForecast,
-                        selectedOffset = selectedForecastDay?.dayOffset,
-                        onBarClick = { selectedForecastDay = it }
-                    )
-                    selectedForecastDay?.let { pt ->
-                        Spacer(modifier = Modifier.height(12.dp))
-                        AnimatedContent(
-                            targetState = pt,
-                            transitionSpec = {
-                                if (extended.reducedMotion) {
-                                    fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
-                                } else {
-                                    (fadeIn(Motion.effectsDefault()) +
-                                        slideInVertically(Motion.spatialDefault()) { it / 4 })
-                                        .togetherWith(
-                                            fadeOut(Motion.effectsFast()) + slideOutVertically(Motion.spatialFast()) { -it / 4 }
-                                        )
-                                }
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = if (summary.activePathwayLearned == 0) {
+                                bText(
+                                    "0 / ${summary.activePathwayTotal} words studied — begin your first set",
+                                    "0 / ${summary.activePathwayTotal} kata dipelajari — mulai set pertamamu"
+                                )
+                            } else {
+                                bText(
+                                    "${summary.activePathwayLearned} / ${summary.activePathwayTotal} words studied",
+                                    "${summary.activePathwayLearned} / ${summary.activePathwayTotal} kata dipelajari"
+                                )
                             },
-                            label = "home_forecast_day_detail"
-                        ) { activeDay ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(BaeumShapes.M)
-                                    .background(extended.elevatedSurface.copy(alpha = 0.72f))
-                                    .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
-                                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(modifier = Modifier.height(14.dp))
+                        ProgressBarSlim(progress = pathwayProgress)
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    BaeumSecondaryButton(
+                        text = if (summary.activePathwayLearned == 0) bText("Start learning", "Mulai belajar") else bText("Resume learning", "Lanjutkan belajar"),
+                        onClick = onResumeLearning,
+                        testTag = "home_resume_learning_button"
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(22.dp))
+
+            // Interactive 7-Day FSRS Review Forecast Card
+            StaggeredEntrance(index = 4) {
+                Column {
+                    BaeumGlassCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        style = BaeumGlassStyle.STANDARD,
+                        accentGlowColor = extended.mint
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
                                 Text(
-                                    text = "${activeDay.shortLabel} • ${activeDay.dateKey}",
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    text = bText("FSRS FORECAST", "PREDIKSI FSRS"),
+                                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.4.sp),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = bText("Next 7 days", "7 hari ke depan"),
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
-                                Text(
-                                    text = bText("${activeDay.dueCount} scheduled", "${activeDay.dueCount} terjadwal"),
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = if (activeDay.dueCount > 0) extended.mint else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                                    .clip(BaeumShapes.M)
+                                    .tactileClickable(pressedScale = 0.94f, onClick = onOpenReviewPlanner),
+                                contentAlignment = Alignment.CenterEnd
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .clip(BaeumShapes.M)
+                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                        .border(
+                                            1.dp,
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
+                                            BaeumShapes.M
+                                        )
+                                        .padding(horizontal = 12.dp, vertical = 7.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = bText("Planner", "Jadwal"),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                        contentDescription = bText("Open review planner", "Buka perencana ulasan"),
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(14.dp))
+                        SevenDayForecastChart(
+                            points = summary.sevenDayForecast,
+                            selectedOffset = selectedForecastDay?.dayOffset,
+                            onBarClick = { selectedForecastDay = it }
+                        )
+                        selectedForecastDay?.let { pt ->
+                            Spacer(modifier = Modifier.height(12.dp))
+                            AnimatedContent(
+                                targetState = pt,
+                                transitionSpec = {
+                                    if (extended.reducedMotion) {
+                                        fadeIn(Motion.effectsFast()) togetherWith fadeOut(Motion.effectsFast())
+                                    } else {
+                                        (fadeIn(Motion.effectsDefault()) +
+                                            slideInVertically(Motion.spatialDefault()) { it / 4 })
+                                            .togetherWith(
+                                                fadeOut(Motion.effectsFast()) + slideOutVertically(Motion.spatialFast()) { -it / 4 }
+                                            )
+                                    }
+                                },
+                                label = "home_forecast_day_detail"
+                            ) { activeDay ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(BaeumShapes.M)
+                                        .background(extended.elevatedSurface.copy(alpha = 0.72f))
+                                        .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
+                                        .padding(horizontal = 12.dp, vertical = 9.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = "${activeDay.shortLabel} • ${activeDay.dateKey}",
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = bText("${activeDay.dueCount} scheduled", "${activeDay.dueCount} terjadwal"),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        color = if (activeDay.dueCount > 0) extended.mint else MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    BaeumSecondaryButton(
+                        text = if (summary.dueTodayCount > 0) {
+                            bText(
+                                "Review ${summary.dueTodayCount} scheduled word${if (summary.dueTodayCount == 1) "" else "s"}",
+                                "Ulas ${summary.dueTodayCount} kata terjadwal"
+                            )
+                        } else {
+                            bText("All caught up • Study new cards", "Semua selesai • Pelajari kartu baru")
+                        },
+                        onClick = onReviewDue,
+                        testTag = "home_review_due_button"
+                    )
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                BaeumSecondaryButton(
-                    text = if (summary.dueTodayCount > 0) {
-                        bText(
-                            "Review ${summary.dueTodayCount} scheduled word${if (summary.dueTodayCount == 1) "" else "s"}",
-                            "Ulas ${summary.dueTodayCount} kata terjadwal"
-                        )
-                    } else {
-                        bText("All caught up • Study new cards", "Semua selesai • Pelajari kartu baru")
-                    },
-                    onClick = onReviewDue,
-                    testTag = "home_review_due_button"
-                )
             }
-        }
 
-        Spacer(modifier = Modifier.height(20.dp))
-    }
+            Spacer(modifier = Modifier.height(20.dp))
+        }
+}
     }
 }

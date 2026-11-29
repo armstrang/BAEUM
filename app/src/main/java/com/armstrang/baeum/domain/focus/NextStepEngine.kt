@@ -14,6 +14,7 @@ data class NextStepInput(
     val lessonStartedToday: Boolean,
     val allLessonsDone: Boolean,
     val mistakeCount: Int,
+    val nextLessonNumber: Int = 0,
 )
 
 data class NextStep(
@@ -52,8 +53,8 @@ object NextStepEngine {
                 kind = NextStepKind.CONTINUE_LESSON,
                 titleEn = i.nextLessonTitleEn ?: "Next lesson",
                 titleId = i.nextLessonTitleId ?: "Pelajaran berikutnya",
-                reasonEn = "Your next lesson · ~${i.nextLessonMinutes} min",
-                reasonId = "Pelajaran berikutnya · ~${i.nextLessonMinutes} menit",
+                reasonEn = (if (i.nextLessonNumber > 0) "Lesson ${i.nextLessonNumber}" else "Next lesson") + " · ~${i.nextLessonMinutes} min",
+                reasonId = (if (i.nextLessonNumber > 0) "Pelajaran ${i.nextLessonNumber}" else "Pelajaran berikutnya") + " · ~${i.nextLessonMinutes} menit",
                 ctaEn = "Start lesson",
                 ctaId = "Mulai pelajaran",
                 etaMinutes = i.nextLessonMinutes,
