@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.motion.EmptyStateMark
+import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Search
@@ -256,6 +258,8 @@ fun VocabularyLibraryScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 SeoulCard(modifier = Modifier.fillMaxWidth()) {
+                    EmptyStateMark(icon = HanjiIcons.Words, accent = MaterialTheme.colorScheme.primary)
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = bText("No matching words found", "Tidak ada kata yang cocok"),
                         style = MaterialTheme.typography.titleMedium,
@@ -303,8 +307,14 @@ fun VocabularyLibraryScreen(
                     key = { it.id },
                     contentType = { "vocab_card" }
                 ) { word ->
+                    val reducedMotion = LocalBaeumColors.current.reducedMotion
                     SeoulCard(
                         modifier = Modifier
+                            .animateItem(
+                                fadeInSpec = Motion.effectsDefault(reducedMotion),
+                                placementSpec = Motion.spatialDefault(reducedMotion),
+                                fadeOutSpec = Motion.effectsFast(reducedMotion)
+                            )
                             .fillMaxWidth()
                             .testTag("vocab_card_${word.id}"),
                         onClick = { onOpenWordDetail(word.id) }

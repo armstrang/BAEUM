@@ -40,4 +40,16 @@ class BaeumBenchmarks {
         iterations = 5,
         setupBlock = { pressHome(); startActivityAndWait(); skipOnboardingIfShown() }
     ) { coreJourney() }
+
+    @Test
+    fun containerTransform() = rule.measureRepeated(
+        packageName = PACKAGE,
+        metrics = listOf(FrameTimingMetric()),
+        compilationMode = CompilationMode.Partial(BaselineProfileMode.Require),
+        startupMode = StartupMode.WARM,
+        iterations = 5,
+        setupBlock = { pressHome(); startActivityAndWait(); skipOnboardingIfShown() }
+    ) {
+        for (tool in listOf("shortcut_words", "shortcut_cards", "shortcut_quiz", "shortcut_grammar")) openToolAndBack(tool)
+    }
 }

@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.icons.HanjiIcons
+import com.armstrang.baeum.ui.motion.EmptyStateMark
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.material.icons.rounded.Close
@@ -338,6 +340,8 @@ fun ExamCenterScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (attempts.isEmpty()) {
                         SeoulCard(modifier = Modifier.fillMaxWidth()) {
+                            EmptyStateMark(icon = HanjiIcons.Exam, accent = MaterialTheme.colorScheme.primary)
+                            Spacer(modifier = Modifier.height(12.dp))
                             Text(
                                 bText(
                                     "No completed examinations yet. Start a Practice or TOPIK Mock session above to track your score history.",

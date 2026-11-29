@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.motion.sharedContainer
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.components.DojangSeal
 import com.armstrang.baeum.ui.icons.HanjiIcons
@@ -103,10 +104,13 @@ internal fun QuickStudioPebble(
     accent: Color,
     testTag: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    sharedKey: String? = null
 ) {
     BaeumGlassCard(
-        modifier = modifier.testTag(testTag),
+        modifier = modifier
+            .then(if (sharedKey != null) Modifier.sharedContainer(sharedKey, BaeumShapes.M) else Modifier)
+            .testTag(testTag),
         style = BaeumGlassStyle.SUBTLE,
         accentGlowColor = accent,
         contentPadding = PaddingValues(vertical = 15.dp, horizontal = 6.dp),

@@ -1,5 +1,10 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.geometry.Offset
+import com.armstrang.baeum.ui.motion.revealFeedback
+import com.armstrang.baeum.ui.motion.trackTapOrigin
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
@@ -553,11 +558,16 @@ fun ActiveQuizScreen(
                                 else -> extended.cardBorder.copy(alpha = 0.65f)
                             }
                             val targetBg = when {
-                                state.isChecked && isCorrectOpt -> extended.mint.copy(alpha = 0.16f)
-                                state.isChecked && isSelected && !isCorrectOpt -> extended.cherryPink.copy(alpha = 0.16f)
-                                isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.62f)
+                                isSelected && !state.isChecked -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.62f)
                                 else -> extended.glassFillTop
                             }
+                            // Result colour spreads from where the learner tapped (see revealFeedback).
+                            val revealColor = when {
+                                state.isChecked && isCorrectOpt -> extended.mint.copy(alpha = 0.18f)
+                                state.isChecked && isSelected -> extended.cherryPink.copy(alpha = 0.18f)
+                                else -> Color.Transparent
+                            }
+                            val tapOrigin = remember(state.currentIndex) { mutableStateOf<Offset?>(null) }
                             val optAnimMs = if (extended.reducedMotion) 0 else 220
                             val borderColor by animateColorAsState(
                                 targetValue = targetBorder,
@@ -574,6 +584,7 @@ fun ActiveQuizScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(BaeumShapes.L)
+                                    .trackTapOrigin(tapOrigin)
                                     .tactileClickable(enabled = !state.isChecked, pressedScale = 0.975f) { onSelectOption(opt) }
                                     .testTag("quiz_option_$idx"),
                                 shape = BaeumShapes.L,
@@ -583,6 +594,12 @@ fun ActiveQuizScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .revealFeedback(
+                                            active = revealColor != Color.Transparent,
+                                            color = revealColor,
+                                            origin = if (isSelected) tapOrigin.value else null,
+                                            celebrate = state.isChecked && isCorrectOpt && isSelected
+                                        )
                                         .padding(horizontal = 16.dp, vertical = 16.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.SpaceBetween

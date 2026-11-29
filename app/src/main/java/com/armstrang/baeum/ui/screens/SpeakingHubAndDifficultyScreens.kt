@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.motion.EmptyStateMark
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.components.DojangSeal
 import com.armstrang.baeum.ui.icons.HanjiIcons
@@ -404,6 +405,8 @@ fun SpeakingHistoryScreen(
         ) {
             if (sessions.isEmpty()) {
                 SeoulCard(modifier = Modifier.fillMaxWidth()) {
+                    EmptyStateMark(icon = HanjiIcons.History, accent = extended.mint)
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         bText("No speaking sessions recorded yet", "Belum ada sesi berbicara yang tersimpan"),
                         style = MaterialTheme.typography.titleMedium,

@@ -30,6 +30,14 @@ fun MacrobenchmarkScope.scrollCurrentScreen() {
     device.waitForIdle()
 }
 
+/** Container transform: a Home study tool blooms into its screen and back. */
+fun MacrobenchmarkScope.openToolAndBack(tag: String) {
+    device.findObject(By.res(tag))?.click() ?: return
+    device.waitForIdle()
+    device.pressBack()
+    device.waitForIdle()
+}
+
 /** The journeys every learner takes: Home → each tab → scroll. */
 fun MacrobenchmarkScope.coreJourney() {
     skipOnboardingIfShown()
@@ -37,5 +45,8 @@ fun MacrobenchmarkScope.coreJourney() {
     for (tab in listOf("learn", "speak", "exam", "progress", "home")) {
         openTab(tab)
         scrollCurrentScreen()
+    }
+    for (tool in listOf("shortcut_words", "shortcut_cards", "shortcut_quiz", "shortcut_grammar")) {
+        openToolAndBack(tool)
     }
 }

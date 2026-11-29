@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.motion.DojangStamp
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import androidx.compose.material.icons.rounded.Visibility
@@ -1288,13 +1289,14 @@ fun BeginnerLessonScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
-                                        Icon(
-                                            imageVector = HanjiIcons.Xp,
-                                            contentDescription = null,
-                                            tint = extended.gold,
-                                            modifier = Modifier.size(34.dp)
+                                        DojangStamp(
+                                            icon = if (earnedPerfect) HanjiIcons.Stamp else HanjiIcons.Xp,
+                                            color = if (earnedPerfect) extended.gold else extended.mint,
+                                            key = lesson.id,
+                                            size = 64.dp,
+                                            stamped = true
                                         )
-                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Spacer(modifier = Modifier.height(10.dp))
                                         // Sequential Elastic 3-Star Gold Mastery Seal Reveal (★ → ★★ → ★★★)
                                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                             repeat(3) { starIdx ->

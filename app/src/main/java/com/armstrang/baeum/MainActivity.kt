@@ -1,5 +1,6 @@
 package com.armstrang.baeum
 
+import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
@@ -86,6 +87,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val themePrefs by viewModel.themePreferences.collectAsStateWithLifecycle()
+            val systemAnimationsOff = remember {
+                android.provider.Settings.Global.getFloat(
+                    contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f
+                ) == 0f
+            }
             val systemDark = isSystemInDarkTheme()
             val isDark = when (themePrefs.themeMode) {
                 ThemeMode.DARK -> true
@@ -102,7 +108,8 @@ class MainActivity : ComponentActivity() {
             BaeumTheme(
                 themeMode = themePrefs.themeMode,
                 fontScale = themePrefs.fontScale,
-                reducedMotion = themePrefs.reducedMotion
+                // Honour both the in-app toggle and Android's "Remove animations" setting.
+                reducedMotion = themePrefs.reducedMotion || systemAnimationsOff
             ) {
                 // Exposes Compose testTags as resource ids for UiAutomator (Baseline Profile + Macrobenchmark).
                 androidx.compose.foundation.layout.Box(

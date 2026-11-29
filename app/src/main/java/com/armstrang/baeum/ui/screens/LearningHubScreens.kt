@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.navigation.BaeumRoutes
+import com.armstrang.baeum.ui.motion.containerKey
+import com.armstrang.baeum.ui.motion.sharedContainer
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -251,6 +254,7 @@ fun LearningHubScreen(
                     progress = progressByPathway[CurriculumPathway.HANGUL] ?: 0f,
                     accent = MaterialTheme.colorScheme.primary,
                     onClick = onSelectHangul,
+                    sharedKey = containerKey(BaeumRoutes.HANGUL_STUDIO),
                     testTag = "pathway_hangul"
                 )
             }
@@ -265,6 +269,7 @@ fun LearningHubScreen(
                     progress = progressByPathway[CurriculumPathway.TOPIK] ?: 0f,
                     accent = extended.mint,
                     onClick = onSelectTopik,
+                    sharedKey = containerKey(BaeumRoutes.TOPIK_CENTER),
                     testTag = "pathway_topik"
                 )
             }
@@ -279,6 +284,7 @@ fun LearningHubScreen(
                     progress = progressByPathway[CurriculumPathway.EPS_TOPIK] ?: 0f,
                     accent = extended.gold,
                     onClick = onSelectEpsTopik,
+                    sharedKey = containerKey(BaeumRoutes.EPS_CENTER),
                     testTag = "pathway_eps"
                 )
             }
@@ -293,6 +299,7 @@ fun LearningHubScreen(
                     progress = progressByPathway[CurriculumPathway.EVERYDAY] ?: 0f,
                     accent = extended.cherryPink,
                     onClick = onSelectEveryday,
+                    sharedKey = containerKey(BaeumRoutes.EVERYDAY_KOREAN),
                     testTag = "pathway_everyday"
                 )
             }
@@ -330,7 +337,8 @@ internal fun PathwayCard(
     progress: Float,
     accent: Color,
     onClick: () -> Unit,
-    testTag: String
+    testTag: String,
+    sharedKey: String? = null
 ) {
     val pct = (progress * 100).toInt()
     val emblemBrush = remember(accent) {
@@ -339,6 +347,7 @@ internal fun PathwayCard(
     BaeumGlassCard(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (sharedKey != null) Modifier.sharedContainer(sharedKey, BaeumShapes.L) else Modifier)
             .testTag(testTag),
         style = BaeumGlassStyle.STANDARD,
         accentGlowColor = accent,

@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.navigation.BaeumRoutes
+import com.armstrang.baeum.ui.motion.containerKey
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import com.armstrang.baeum.ui.icons.HanjiIcons
@@ -441,6 +443,7 @@ fun HomeDashboardScreen(
                     icon = BaeumIcons.Words,
                     accent = MaterialTheme.colorScheme.primary,
                     testTag = "shortcut_words",
+                    sharedKey = containerKey(BaeumRoutes.VOCABULARY),
                     onClick = onOpenVocabulary,
                     modifier = Modifier.weight(1f)
                 )
@@ -449,6 +452,7 @@ fun HomeDashboardScreen(
                     icon = BaeumIcons.Cards,
                     accent = extended.mint,
                     testTag = "shortcut_cards",
+                    sharedKey = containerKey(BaeumRoutes.FLASHCARD),
                     onClick = onOpenFlashcards,
                     modifier = Modifier.weight(1f)
                 )
@@ -457,6 +461,7 @@ fun HomeDashboardScreen(
                     icon = BaeumIcons.Quiz,
                     accent = extended.gold,
                     testTag = "shortcut_quiz",
+                    sharedKey = containerKey(BaeumRoutes.QUIZ_CENTER),
                     onClick = onOpenQuizCenter,
                     modifier = Modifier.weight(1f)
                 )
@@ -465,6 +470,7 @@ fun HomeDashboardScreen(
                     icon = BaeumIcons.Grammar,
                     accent = extended.cherryPink,
                     testTag = "shortcut_grammar",
+                    sharedKey = containerKey(BaeumRoutes.GRAMMAR_STUDIO),
                     onClick = onOpenGrammarStudio,
                     modifier = Modifier.weight(1f)
                 )

@@ -3,24 +3,24 @@
 3    package="com.armstrang.baeum.baselineprofile" >
 4
 5    <uses-sdk
-5-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:5:5-74
+5-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:5:5-74
 6        android:minSdkVersion="28"
-6-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:5:15-41
+6-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:5:15-41
 7        android:targetSdkVersion="36" />
-7-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:5:42-71
+7-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:5:42-71
 8
 9    <instrumentation
-9-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:7:5-11:85
+9-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:7:5-11:85
 10        android:name="androidx.test.runner.AndroidJUnitRunner"
-10-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:7:22-76
+10-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:7:22-76
 11        android:functionalTest="false"
-11-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:10:22-52
+11-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:10:22-52
 12        android:handleProfiling="false"
-12-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:9:22-53
+12-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:9:22-53
 13        android:label="Tests for com.armstrang.baeum.baselineprofile"
-13-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:11:22-83
+13-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:11:22-83
 14        android:targetPackage="com.armstrang.baeum.baselineprofile" />
-14-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest17883841399480290778.xml:8:22-81
+14-->/home/claude/baeum/baselineprofile/build/intermediates/tmp/manifest/benchmarkRelease/tempFile1ProcessTestManifest11056319225848741975.xml:8:22-81
 15    <!--
 16    This is needed to write benchmark report data to an external directory during instrumented
 17    tests to allow the accompanying androidx.benchmark gradle plugin to pull the reports onto host

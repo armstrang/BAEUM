@@ -47,8 +47,8 @@ class ScreenshotTour {
         rule.mainClock.advanceTimeBy(2_000)
     }
 
-    private fun shot(name: String) {
-        rule.mainClock.advanceTimeBy(1_500)
+    private fun shot(name: String, settleMs: Long = 1_500) {
+        rule.mainClock.advanceTimeBy(settleMs)
         val view = rule.activity.window.decorView
         val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         rule.runOnUiThread { view.draw(android.graphics.Canvas(bmp)) }
@@ -92,6 +92,27 @@ class ScreenshotTour {
             runCatching { rule.onAllNodesWithTag("nav_tab_$tab")[0].performClick() }
             rule.mainClock.advanceTimeBy(3_000)
             shot("light_tab_$tab")
+        }
+    }
+
+    /** Mid-flight frames of the Home → Flashcards container transform and the tab glide. */
+    @Test
+    fun tourTransitions() {
+        assumeTrue(System.getProperty("baeum.screenshots") == "true")
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(4_000)
+        skipOnboarding()
+        rule.onNodeWithTag("shortcut_cards").performClick()
+        for (ms in listOf(48L, 96L, 160L, 600L)) {
+            rule.mainClock.advanceTimeBy(if (ms == 48L) 48L else ms - listOf(48L, 96L, 160L, 600L)[listOf(48L, 96L, 160L, 600L).indexOf(ms) - 1])
+            shot("trans_card_${ms}ms", settleMs = 0)
+        }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.mainClock.advanceTimeBy(1_500)
+        rule.onAllNodesWithTag("nav_tab_exam")[0].performClick()
+        for (ms in listOf(64L, 128L)) {
+            rule.mainClock.advanceTimeBy(64L)
+            shot("trans_tab_${ms}ms", settleMs = 0)
         }
     }
 
