@@ -1,0 +1,29 @@
+# Changelog
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan versi pre-release `0.x-beta-N`.
+
+## [0.1-beta-5] — 2026-11-29
+
+Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
+
+### Fixed
+- **Progres pengguna aman saat update**: menghapus `fallbackToDestructiveMigration`; skema Room v1 di-commit; `RoomSchemaGuardTest` memastikan tiap versi skema punya JSON + migrasi.
+- **FSRS-5 konsisten**: 19 bobot default FSRS-5, *linear damping* difficulty, *mean reversion* ke D0(Easy), dan stabilitas dihitung dari difficulty sebelum update. Ditambah golden test.
+- Pesan "suara Korea belum terpasang" kini dwibahasa dan punya tombol **Pasang suara Korea**.
+- Cek izin notifikasi eksplisit sebelum mengirim pengingat (lint `MissingPermission`).
+- `!!` yang berisiko crash di layar Kuis, Ujian, Menulis Hangul diganti penanganan aman.
+
+### Changed
+- Kata "Autentik/Official/Resmi" pada simulasi diganti "bergaya TOPIK"; ditambah pernyataan tidak berafiliasi dengan NIIED/HRD Korea.
+- Band EPS-TOPIK & TOPIK Speaking diberi label *perkiraan* / *est.*
+- Aturan backup: hanya database & preferensi (bukan cache/rekaman).
+- Package `com.example` → `com.armstrang.baeum`.
+- Warna hardcoded di layar dipindah ke token tema; teks Hangul ditandai locale Korea untuk TalkBack; opsi ujian bersemantik radio button.
+- File UI/domain besar dipecah menjadi beberapa file (`*PartN.kt`).
+- Font tak terpakai (Outfit, Plus Jakarta Sans) dihapus.
+
+### CI
+- Menambah `lintDebug`; GitHub Release & AAB bertanda tangan hanya dibuat dari tag `v*` atau jalan manual.
+
+## [0.1-beta-4]
+- R8 DEX optimization & native debug symbols.
