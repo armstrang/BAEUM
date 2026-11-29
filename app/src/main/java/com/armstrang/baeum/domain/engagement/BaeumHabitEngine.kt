@@ -110,7 +110,9 @@ data class EngagementProfileState(
     val completedBeginnerLessonIds: Set<String> = emptySet(),
     val perfectSyllabusLessonIds: Set<String> = emptySet(),
     val defeatedStageBossNumbers: Set<Int> = emptySet(),
-    val mistakeVaultKeys: Set<String> = emptySet()
+    val mistakeVaultKeys: Set<String> = emptySet(),
+    /** Day key of the last newly completed syllabus lesson (drives Home's next step). */
+    val lastLessonDayKey: String = ""
 )
 
 /**
@@ -160,7 +162,8 @@ data class HabitDashboardSnapshot(
     val completedBeginnerLessonIds: Set<String> = emptySet(),
     val perfectSyllabusLessonIds: Set<String> = emptySet(),
     val defeatedStageBossNumbers: Set<Int> = emptySet(),
-    val mistakeVaultKeys: Set<String> = emptySet()
+    val mistakeVaultKeys: Set<String> = emptySet(),
+    val lessonCompletedToday: Boolean = false
 )
 
 /**

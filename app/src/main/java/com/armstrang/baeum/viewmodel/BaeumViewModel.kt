@@ -252,7 +252,8 @@ class BaeumViewModel(
             completedBeginnerLessonIds = eng.completedBeginnerLessonIds,
             perfectSyllabusLessonIds = eng.perfectSyllabusLessonIds,
             defeatedStageBossNumbers = eng.defeatedStageBossNumbers,
-            mistakeVaultKeys = eng.mistakeVaultKeys
+            mistakeVaultKeys = eng.mistakeVaultKeys,
+            lessonCompletedToday = eng.lastLessonDayKey == todayKey
         )
     }
         .conflate()

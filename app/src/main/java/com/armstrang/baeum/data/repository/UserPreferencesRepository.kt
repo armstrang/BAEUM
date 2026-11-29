@@ -185,6 +185,7 @@ class DataStoreUserPreferencesRepository(
         val UNLOCKED_STAMP_IDS = stringPreferencesKey("engagement_unlocked_stamps")
         val SOUND_EFFECTS_ENABLED = booleanPreferencesKey("engagement_sound_effects_enabled")
         val COMPLETED_BEGINNER_LESSONS = stringPreferencesKey("engagement_completed_beginner_lessons")
+        val LAST_LESSON_DAY_KEY = stringPreferencesKey("engagement_last_lesson_day")
         val PERFECT_SYLLABUS_LESSONS = stringPreferencesKey("engagement_perfect_syllabus_lessons")
         val DEFEATED_STAGE_BOSSES = stringPreferencesKey("engagement_defeated_stage_bosses")
         val SYLLABUS_MISTAKE_VAULT = stringPreferencesKey("engagement_syllabus_mistake_vault")
@@ -579,6 +580,7 @@ class DataStoreUserPreferencesRepository(
                 newlyCompleted = true
                 val updated = existing + cleanId
                 prefs[Keys.COMPLETED_BEGINNER_LESSONS] = updated.sorted().joinToString(",")
+                prefs[Keys.LAST_LESSON_DAY_KEY] = BaeumRepository.localDayKey()
                 bonusXp += xpReward.coerceAtLeast(0)
 
                 val track = catalog.lessonById(cleanId)?.track ?: com.armstrang.baeum.domain.curriculum.SyllabusTrack.BEGINNER
@@ -709,7 +711,8 @@ class DataStoreUserPreferencesRepository(
         completedBeginnerLessonIds = parseStampIds(prefs[Keys.COMPLETED_BEGINNER_LESSONS]),
         perfectSyllabusLessonIds = parseStampIds(prefs[Keys.PERFECT_SYLLABUS_LESSONS]),
         defeatedStageBossNumbers = parseIntIds(prefs[Keys.DEFEATED_STAGE_BOSSES]),
-        mistakeVaultKeys = parseStampIds(prefs[Keys.SYLLABUS_MISTAKE_VAULT])
+        mistakeVaultKeys = parseStampIds(prefs[Keys.SYLLABUS_MISTAKE_VAULT]),
+        lastLessonDayKey = prefs[Keys.LAST_LESSON_DAY_KEY] ?: ""
     )
 
     private fun parseStampIds(raw: String?): Set<String> {
