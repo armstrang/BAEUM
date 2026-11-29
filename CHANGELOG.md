@@ -22,6 +22,17 @@ Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
 - File UI/domain besar dipecah menjadi beberapa file (`*PartN.kt`).
 - Font tak terpakai (Outfit, Plus Jakarta Sans) dihapus.
 
+### UI/UX (pass dengan screenshot tour)
+- **Ikon aplikasi baru yang menyatu**: vektor "배" + kilau (adaptive + *themed/monochrome* Android 13+), ikon notifikasi dengan bentuk yang sama. Sebelumnya foreground berupa JPEG berlatar sendiri dan tanpa lapisan monokrom.
+- Registri `BaeumIcons`: Kosakata/Kartu/Kuis/Tata Bahasa kini punya ikon berbeda (sebelumnya tiga ikon buku).
+- Emoji yang dipakai sebagai ikon (🎧 🧩 ⚡ 💡 👁) diganti ikon vektor; emoji dekoratif di judul/tombol dihapus.
+- Onboarding: pilihan tujuan memakai radio ring + semantik radio (bukan panah).
+- Beranda: label waktu (Pagi/Siang/Malam) kini sesuai sapaan; chip silabus tidak terpotong lagi.
+- Kartu ujian: notasi level seragam (N급 ≥ X); perkiraan diberi label.
+- Halaman Progres: tier & saran berikutnya kini berbahasa Indonesia.
+- Label TalkBack mengikuti bahasa di aplikasi; `values-in/strings.xml`; `locales_config` untuk bahasa per-aplikasi.
+- `ExamSessionController` dipisah dari `BaeumViewModel`.
+
 ### CI
 - Menambah `lintDebug`; GitHub Release & AAB bertanda tangan hanya dibuat dari tag `v*` atau jalan manual.
 
