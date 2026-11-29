@@ -686,7 +686,7 @@ object ExamEngine {
             recommendations += if (isId) {
                 "Kesiapan ujian sangat baik! Coba Simulasi TOPIK Penuh atau naik ke level ujian berikutnya."
             } else {
-                "Strong exam readiness! Try a Full Official Mock simulation or step up to the next TOPIK level."
+                "Strong exam readiness! Try a Full Mock simulation or step up to the next TOPIK level."
             }
         }
 

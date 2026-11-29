@@ -153,8 +153,8 @@ fun ExamCenterScreen(
                 BaeumBrandHeader(
                     title = bText("Exam Center", "Pusat Ujian"),
                     subtitle = bText(
-                        "Official-format TOPIK simulations with OMR, period timers & audio limits",
-                        "Simulasi TOPIK format asli lengkap dengan OMR, timer sesi & batas audio"
+                        "TOPIK-style simulations with OMR, period timers & audio limits. Not affiliated with NIIED or HRD Korea.",
+                        "Simulasi bergaya TOPIK dengan OMR, timer sesi & batas audio. Tidak berafiliasi dengan NIIED atau HRD Korea."
                     ),
                     onSettingsClick = onOpenSettings
                 )
@@ -472,7 +472,7 @@ private fun ExamBriefingDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = bText("EXAMINATION BRIEFING", "PANDUAN SIMULASI RESMI"),
+                            text = bText("EXAMINATION BRIEFING", "PANDUAN SIMULASI"),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = extended.gold
                         )
@@ -571,7 +571,7 @@ private fun ExamBriefingDialog(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = bText("OFFICIAL EXAM RULES (수험 유의사항)", "ATURAN SIMULASI TOPIK (수험 유의사항)"),
+                            text = bText("EXAM RULES (수험 유의사항)", "ATURAN SIMULASI TOPIK (수험 유의사항)"),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -1178,7 +1178,7 @@ fun ActiveExamScreen(
                                     text = when (speakingPhase) {
                                         "PREP" -> bText("Preparing... ${speakingPhaseSec}s left", "Persiapan... sisa ${speakingPhaseSec}dtk")
                                         "SPEAK" -> bText("Speaking phase... ${speakingPhaseSec}s left", "Waktu menjawab... sisa ${speakingPhaseSec}dtk")
-                                        else -> bText("Tap timer to simulate official IBT timing", "Ketuk timer untuk simulasi waktu resmi IBT")
+                                        else -> bText("Tap timer to simulate IBT-style timing", "Ketuk timer untuk simulasi waktu gaya IBT")
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -2043,7 +2043,7 @@ fun ExamReportScreen(
                 )
                 Text(
                     text = bText(
-                        "Compare your answers with the official answer keys, scripts, model answers, and explanations below.",
+                        "Compare your answers with the answer keys, scripts, model answers, and explanations below.",
                         "Bandingkan jawaban Anda dengan kunci jawaban benar, transkrip audio, contoh jawaban, serta pembahasan lengkap di bawah ini."
                     ),
                     style = MaterialTheme.typography.bodySmall,

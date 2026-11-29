@@ -9,7 +9,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose%20M3-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Build Android APK](https://github.com/armstrang/BAEUM/actions/workflows/build-apk.yml/badge.svg)](https://github.com/armstrang/BAEUM/actions/workflows/build-apk.yml)
 
-[📥 Unduh APK / AAB Beta (`v0.1-beta-3`)](https://github.com/armstrang/BAEUM/releases/tag/v0.1-beta-3) · [🗺️ Kurikulum 3 Jalur](#-3-jalur-silabus-terpandu) · [📝 Simulasi TOPIK](#-simulasi-ujian-topik--eps-topik-autentik) · [🔒 Kebijakan Privasi](PRIVACY_POLICY.md)
+[📥 Unduh APK / AAB Beta (`v0.1-beta-3`)](https://github.com/armstrang/BAEUM/releases/tag/v0.1-beta-3) · [🗺️ Kurikulum 3 Jalur](#-3-jalur-silabus-terpandu) · [📝 Simulasi TOPIK](#-simulasi-ujian-bergaya-topik--eps-topik) · [🔒 Kebijakan Privasi](PRIVACY_POLICY.md)
 
 </div>
 
@@ -46,9 +46,9 @@ BAEUM memisahkan arah belajar menjadi **3 silabus berbeda** yang saling menyambu
 
 ---
 
-## 📝 Simulasi Ujian TOPIK & EPS-TOPIK Autentik
+## 📝 Simulasi Ujian Bergaya TOPIK & EPS-TOPIK
 
-Dirancang menyerupai psikologi dan format ujian resmi NIIED:
+Dirancang menyerupai format dan psikologi ujian TOPIK. BAEUM adalah materi latihan independen dan **tidak berafiliasi dengan NIIED maupun HRD Korea**; skor yang ditampilkan hanyalah perkiraan latihan.
 - **Penilaian 100% di Akhir Ujian**: Tidak ada indikator hijau/merah saat sedang mengerjakan soal agar mental tetap fokus dan tidak *down* di tengah jalan.
 - **Rapor Lengkap Pasca-Ujian**: Skor total, estimasi level (`1급–6급`), pemecahan per bagian (*Listening / Reading / Writing*), serta **koreksi kunci jawaban benar & penjelasan lengkap** untuk setiap soal.
 - **Mencakup**: **TOPIK I**, **TOPIK II** (termasuk struktur dua periode & *Writing* #51–54), **EPS-TOPIK**, dan **TOPIK Speaking**.

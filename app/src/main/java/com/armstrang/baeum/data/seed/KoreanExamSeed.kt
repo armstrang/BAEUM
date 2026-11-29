@@ -11,7 +11,7 @@ enum class ExamPaperLength(
         badgeKo = "실전 압축"
     ),
     FULL_SIMULATION(
-        titleEn = "Full Official Mock",
+        titleEn = "Full Mock Simulation",
         titleId = "Simulasi TOPIK Penuh",
         badgeKo = "정규 실전"
     )
@@ -49,7 +49,7 @@ enum class ExamType(
         passingBandsEn = "Level 1 ≥ 80 • Level 2 ≥ 140",
         passingBandsId = "Level 1 ≥ 80 • Level 2 ≥ 140",
         hasTwoPeriods = false,
-        officialReferenceNote = "Authentic simulation modeled on NIIED TOPIK I (70 Qs, 100 min, 2× listening playback). Practice estimates are not an official certificate."
+        officialReferenceNote = "Independent practice simulation in the style of TOPIK I (70 Qs, 100 min, 2× listening playback). Practice estimates are not an official certificate."
     ),
     TOPIK_II(
         title = "TOPIK II",
@@ -66,7 +66,7 @@ enum class ExamType(
         passingBandsEn = "3급 ≥ 120 • 4급 ≥ 150 • 5급 ≥ 190 • 6급 ≥ 230",
         passingBandsId = "Level 3 ≥ 120 • Level 4 ≥ 150 • Level 5 ≥ 190 • Level 6 ≥ 230",
         hasTwoPeriods = true,
-        officialReferenceNote = "Authentic 2-period simulation modeled on NIIED TOPIK II (Period 1 Listening+Writing 51–54, Period 2 Reading). Writing uses local rubric scoring."
+        officialReferenceNote = "Independent 2-period practice simulation in the style of TOPIK II (Period 1 Listening+Writing 51–54, Period 2 Reading). Writing uses local rubric scoring."
     ),
     EPS_TOPIK(
         title = "EPS-TOPIK",
@@ -83,7 +83,7 @@ enum class ExamType(
         passingBandsEn = "Cutoff ≥ 110 • Competitive ≥ 140",
         passingBandsId = "Batas Lulus ≥ 110 • Kompetitif ≥ 140",
         hasTwoPeriods = false,
-        officialReferenceNote = "Authentic workplace UBT simulation modeled on HRD Korea EPS-TOPIK (40 Qs, 50 min, Reading then Listening). Independent study material."
+        officialReferenceNote = "Independent workplace UBT practice in the style of EPS-TOPIK (40 Qs, 50 min, Reading then Listening). Independent study material."
     ),
     TOPIK_SPEAKING(
         title = "TOPIK Speaking",
@@ -93,14 +93,14 @@ enum class ExamType(
         maxScore = 200,
         mockDurationMinutes = 20,
         fullDurationMinutes = 30,
-        standardQuestionSummaryEn = "6 Official Tasks (200 pts) • Timed Prep & Response • 20 min",
-        standardQuestionSummaryId = "6 Tugas Resmi (200 poin) • Waktu Persiapan & Jawab • 20 mnt",
-        fullQuestionSummaryEn = "6 Official Tasks (200 pts) • Full IBT Timing • 30 min",
-        fullQuestionSummaryId = "6 Tugas Resmi (200 poin) • Waktu IBT Penuh • 30 mnt",
+        standardQuestionSummaryEn = "6 TOPIK-style Tasks (200 pts) • Timed Prep & Response • 20 min",
+        standardQuestionSummaryId = "6 Tugas Gaya TOPIK (200 poin) • Waktu Persiapan & Jawab • 20 mnt",
+        fullQuestionSummaryEn = "6 TOPIK-style Tasks (200 pts) • Full IBT Timing • 30 min",
+        fullQuestionSummaryId = "6 Tugas Gaya TOPIK (200 poin) • Waktu IBT Penuh • 30 mnt",
         passingBandsEn = "1급 30 • 2급 60 • 3급 90 • 4급 120 • 5급 150 • 6급 170",
         passingBandsId = "Level 1: 30 • 2: 60 • 3: 90 • 4: 120 • 5: 150 • 6: 170",
         hasTwoPeriods = false,
-        officialReferenceNote = "Authentic 6-task simulation modeled on NIIED TOPIK Speaking IBT with voice capture & rubric evaluation. Local practice estimate."
+        officialReferenceNote = "Independent 6-task practice in the style of TOPIK Speaking IBT with voice capture & rubric evaluation. Local practice estimate."
     )
 }
 

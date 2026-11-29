@@ -297,7 +297,7 @@ object BaeumHabitEngine {
             sealKo = "토픽도전",
             titleEn = "TOPIK Challenger",
             titleId = "Penantang TOPIK",
-            conditionEn = "Complete an authentic TOPIK or EPS exam",
+            conditionEn = "Complete a TOPIK- or EPS-style mock exam",
             conditionId = "Selesaikan satu ujian TOPIK atau EPS",
             accentTag = "primary"
         )

@@ -2061,7 +2061,7 @@ object BeginnerSyllabusCatalog {
                 )
             ),
             practiceAction = BeginnerPracticeAction.TOPIK_I_EXAM,
-            practiceLabelEn = "Take Authentic TOPIK I Mock Exam",
+            practiceLabelEn = "Take TOPIK I-Style Mock Exam",
             practiceLabelId = "Mulai Simulasi Ujian TOPIK I",
             xpReward = TOPIK_I_LESSON_XP
         ),
@@ -2699,7 +2699,7 @@ object BeginnerSyllabusCatalog {
                 )
             ),
             practiceAction = BeginnerPracticeAction.TOPIK_II_EXAM,
-            practiceLabelEn = "Take Authentic TOPIK II Mock Exam",
+            practiceLabelEn = "Take TOPIK II-Style Mock Exam",
             practiceLabelId = "Mulai Simulasi Ujian TOPIK II",
             xpReward = TOPIK_II_LESSON_XP
         )

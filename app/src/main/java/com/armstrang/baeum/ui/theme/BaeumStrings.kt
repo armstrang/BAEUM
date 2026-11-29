@@ -81,7 +81,7 @@ fun ExamType.localizedSubtitle(): String = if (isIndonesian()) {
         ExamType.TOPIK_I -> "Menyimak + Membaca • Level 1–2급"
         ExamType.TOPIK_II -> "1교시 Menyimak · Menulis • 2교시 Membaca (3–6급)"
         ExamType.EPS_TOPIK -> "Membaca + Menyimak • Keselamatan & Dunia Kerja"
-        ExamType.TOPIK_SPEAKING -> "6 Tugas Resmi IBT • Respons Lisan Korea"
+        ExamType.TOPIK_SPEAKING -> "6 Tugas Gaya IBT • Respons Lisan Korea"
     }
 } else subtitle
 
