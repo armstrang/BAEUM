@@ -17,7 +17,7 @@
 
 ## ✨ Mengapa BAEUM?
 
-**BAEUM (`배움` — *"belajar"*)** adalah aplikasi belajar bahasa Korea *offline-first* berbahasa **Indonesia & Inggris** yang dirancang dengan estetika **Seoul Atelier** (*Dark & Light Mode*), memadukan ilmu akuisisi bahasa (*Second Language Acquisition*), algoritma pengulangan berjarak **FSRS-4.5**, serta desain interaksi yang **mudah dimulai untuk pemula total, namun tetap menantang dan bikin ketagihan**.
+**BAEUM (`배움` — *"belajar"*)** adalah aplikasi belajar bahasa Korea *offline-first* berbahasa **Indonesia & Inggris** yang dirancang dengan estetika **Seoul Atelier** (*Dark & Light Mode*), memadukan ilmu akuisisi bahasa (*Second Language Acquisition*), algoritma pengulangan berjarak **FSRS-5**, serta desain interaksi yang **mudah dimulai untuk pemula total, namun tetap menantang dan bikin ketagihan**.
 
 ---
 
@@ -39,7 +39,7 @@ BAEUM memisahkan arah belajar menjadi **3 silabus berbeda** yang saling menyambu
 3. **3. Cek Cepat (3 Soal)**: Evaluasi cepat termasuk latihan telinga (*minimal pairs* `가/카/까`, `어/오`) dengan penjelasan hangat seketika.
 4. **4. Stempel Emas `★★★` + Sinkronisasi FSRS + Brankas Kesalahan**:
    - **Tanpa hukuman hati/nyawa** — belajar tetap rileks, tetapi menuntaskan dengan **0 salah** membuka **Stempel Emas `★★★` (+25 XP Bonus)**.
-   - Kosakata pelajaran yang lulus otomatis disuntikkan ke antrean ulasan harian **FSRS-4.5**.
+   - Kosakata pelajaran yang lulus otomatis disuntikkan ke antrean ulasan harian **FSRS-5**.
    - Setiap jawaban yang sempat salah otomatis masuk ke **Brankas Balas Dendam Kesalahan (*Redemption Drill*)** — taklukkan kembali untuk **+20 XP Bonus**!
 5. **⚔️ Tantangan Bos Tahap (*Stage Boss 60–90 Detik*)**:
    - Di akhir setiap tahap (8 tahap total), hadapi gauntlet campuran cepat (*Audio + Susun Kalimat + Cepat Tepat*) untuk membuka **Stempel Dojang Bos Eksklusif** & bonus **+120 XP**.
@@ -57,7 +57,7 @@ Dirancang menyerupai format dan psikologi ujian TOPIK. BAEUM adalah materi latih
 
 ## 🔥 Seoul Atelier Habit & Flow Engine
 
-- **6.600+ Kosakata Terkurasi** (Hangul, TOPIK `1–6급`, EPS-TOPIK, Korea Sehari-hari) ditenagai **FSRS-4.5** (*Free Spaced Repetition Scheduler*) + fitur *Undo* atomik.
+- **6.600+ Kosakata Terkurasi** (Hangul, TOPIK `1–6급`, EPS-TOPIK, Korea Sehari-hari) ditenagai **FSRS-5** (*Free Spaced Repetition Scheduler*) + fitur *Undo* atomik.
 - **10 Peringkat Budaya Korea** (`새싹` hingga `세종 대가`), **Perisai Streak Otomatis** (*Streak Shield*), **Pita Ritme 7 Hari**, **Daily Seoul Spark**, **3 Misi Harian + Stempel Harian**, dan **12 Stempel Dojang**.
 - **60 Detik Seoul Blitz**: Mode *arcade* kecepatan tinggi dengan *SEOUL FEVER* & bonus waktu `+2s` pada kombo tinggi.
 - **Backup & Restore JSON Penuh**: Ekspor & pulihkan FSRS, riwayat ujian, XP, progres 30 pelajaran silabus, stempel `★★★`, Bos Tahap, Brankas Kesalahan, & Stempel Dojang lintas perangkat tanpa cloud wajib.
@@ -89,7 +89,7 @@ BAEUM menggunakan skema **Semantic Versioning Pre-Release** hingga siap rilis pu
 
 - **Bahasa & UI**: Kotlin, Jetpack Compose, Material 3, Navigation Compose
 - **Penyimpanan Lokal (*Offline-First*)**: Room Database + KSP, Jetpack Preferences DataStore
-- **Algoritma**: FSRS-4.5 Scheduler, Exam Engine, Habit & Blitz Engine, Stage Boss Engine
+- **Algoritma**: FSRS-5 Scheduler, Exam Engine, Habit & Blitz Engine, Stage Boss Engine
 - **Privasi**: 100% *offline-first* — baca selengkapnya di [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md)
 - **Persyaratan Build**: JDK 21, Gradle 9.3.1, Android SDK API 36
 

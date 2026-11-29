@@ -102,7 +102,7 @@ import com.armstrang.baeum.viewmodel.FlashcardFsrsUiState
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
-// SCREEN 11 / 24 — Smart Flashcard (Recall + FSRS-4.5/5 ViewModel Scheduler)
+// SCREEN 11 / 24 — Smart Flashcard (Recall + FSRS-5 ViewModel Scheduler)
 @Composable
 fun SmartFlashcardScreen(
     session: FlashcardFsrsUiState,
@@ -831,7 +831,7 @@ fun SmartFlashcardScreen(
                             testTag = "flashcard_reveal_button"
                         )
                     } else {
-                        // FSRS-4.5/5 live intervals computed inside FlashcardFsrsViewModel
+                        // FSRS-5 live intervals computed inside FlashcardFsrsViewModel
                         val previews = session.ratingPreviews
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -977,7 +977,7 @@ fun ReviewPlannerScreen(
     ) {
         BaeumTopBar(
             title = bText("Review Planner", "Perencana Ulasan"),
-            subtitle = bText("FSRS-4.5 spaced repetition", "Pengulangan berjarak FSRS-4.5"),
+            subtitle = bText("FSRS-5 spaced repetition", "Pengulangan berjarak FSRS-5"),
             onBack = onBack
         )
 

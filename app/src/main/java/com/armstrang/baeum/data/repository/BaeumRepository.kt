@@ -244,7 +244,7 @@ class BaeumRepository(
     }
 
     /**
-     * Atomically updates a card using genuine FSRS-4.5 scheduling, writes ReviewLog,
+     * Atomically updates a card using genuine FSRS-5 scheduling, writes ReviewLog,
      * and increments today's local-timezone DailyStudyEntity.
      */
     suspend fun submitFlashcardRating(

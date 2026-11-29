@@ -9,7 +9,10 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 /**
- * Genuine FSRS-4.5 (Free Spaced Repetition Scheduler) implementation.
+ * FSRS-5 (Free Spaced Repetition Scheduler) implementation with the 19 default FSRS-5
+ * parameters (same defaults as py-fsrs / ts-fsrs). App-specific additions on top of the
+ * reference: fixed learning steps for new cards, Hard×0.8 / Easy×1.3 interval modifiers,
+ * and caps on same-day short-term stability growth.
  * Computes Stability (S), Difficulty (D), Retrievability (R), and next review intervals
  * for Again (1), Hard (2), Good (3), and Easy (4) ratings.
  *
@@ -52,13 +55,13 @@ data class FsrsScheduleResult(
 )
 
 object FsrsScheduler {
-    // FSRS-4.5 default 17 parameters
-    private val w = doubleArrayOf(
-        0.4072, 1.1829, 3.1262, 15.4722,
-        7.2102, 0.5316, 1.0651, 0.0234,
-        1.616, 0.1544, 1.0824, 1.9813,
-        0.0953, 0.2975, 2.2042, 0.2407,
-        2.9466
+    // FSRS-5 default 19 parameters (w0..w18)
+    internal val w = doubleArrayOf(
+        0.40255, 1.18385, 3.173, 15.69105,
+        7.1949, 0.5345, 1.4604, 0.0046,
+        1.54575, 0.1192, 1.01925, 1.9395,
+        0.11, 0.29605, 2.2698, 0.2315,
+        2.9898, 0.51655, 0.6621
     )
 
     private const val DECAY = -0.5
@@ -71,10 +74,8 @@ object FsrsScheduler {
     private const val DEFAULT_RETENTION = 0.90
     private const val MASTERED_STABILITY_DAYS = 21.0
     private const val LEECH_LAPSE_THRESHOLD = 4
-    // FSRS-5 short-term same-day review stability parameters
-    private const val W17_SHORT_TERM = 0.51655
-    private const val W18_SHORT_TERM = 0.6621
-    private val D0_GOOD: Double = (w[4] - exp(w[5] * (FsrsRating.GOOD.value - 1)) + 1.0).coerceIn(1.0, 10.0)
+    // FSRS-5 mean-reversion target: initial difficulty of an EASY first review, D0(4)
+    private val D0_EASY: Double = (w[4] - exp(w[5] * (FsrsRating.EASY.value - 1)) + 1.0).coerceIn(1.0, 10.0)
 
     fun retrievability(elapsedDays: Double, stability: Double): Double {
         if (!elapsedDays.isFinite() || !stability.isFinite() || stability <= 0.0) return 0.0
@@ -169,7 +170,7 @@ object FsrsScheduler {
                 newStability = if (isSameDayShortTerm) {
                     shortTermStability(safeS, rating)
                 } else {
-                    nextForgetStability(newDifficulty, safeS, r)
+                    nextForgetStability(safeD, safeS, r)
                 }
                 newLapses = safeLapses + 1
                 intervalDays = 5.0 / (24.0 * 60.0) // 5 min relearn step
@@ -177,7 +178,7 @@ object FsrsScheduler {
                 newStability = if (isSameDayShortTerm) {
                     shortTermStability(safeS, rating)
                 } else {
-                    nextRecallStability(newDifficulty, safeS, r, rating)
+                    nextRecallStability(safeD, safeS, r, rating)
                 }
                 newLapses = safeLapses
                 val rawInterval = nextInterval(newStability, retention)
@@ -242,13 +243,15 @@ object FsrsScheduler {
     private fun initStability(rating: FsrsRating): Double =
         w[rating.value - 1].coerceIn(MIN_STABILITY_DAYS, MAX_STABILITY_DAYS)
 
-    private fun initDifficulty(rating: FsrsRating): Double =
+    internal fun initDifficulty(rating: FsrsRating): Double =
         (w[4] - exp(w[5] * (rating.value - 1)) + 1.0).coerceIn(1.0, 10.0)
 
-    private fun nextDifficulty(currentD: Double, rating: FsrsRating): Double {
-        val nextD = currentD - w[6] * (rating.value - 3)
-        // Mean reversion toward precomputed initial Good difficulty
-        return (w[7] * D0_GOOD + (1.0 - w[7]) * nextD).coerceIn(1.0, 10.0)
+    internal fun nextDifficulty(currentD: Double, rating: FsrsRating): Double {
+        val deltaD = -w[6] * (rating.value - 3)
+        // FSRS-5 linear damping: changes shrink as difficulty approaches 10
+        val damped = currentD + deltaD * (10.0 - currentD) / 9.0
+        // Mean reversion toward D0(EASY)
+        return (w[7] * D0_EASY + (1.0 - w[7]) * damped).coerceIn(1.0, 10.0)
     }
 
     private fun nextRecallStability(
@@ -294,7 +297,7 @@ object FsrsScheduler {
      */
     private fun shortTermStability(s: Double, rating: FsrsRating): Double {
         val safeS = s.coerceIn(MIN_STABILITY_DAYS, MAX_STABILITY_DAYS)
-        val factor = exp(W17_SHORT_TERM * (rating.value - 3 + W18_SHORT_TERM))
+        val factor = exp(w[17] * (rating.value - 3 + w[18]))
         val updated = safeS * factor
         val finite = if (updated.isFinite()) updated else safeS
         return when (rating) {

@@ -42,7 +42,7 @@ data class VocabEntity(
     val hanja: String = "",
     val relatedWords: String = "",
     val isBookmarked: Boolean = false,
-    // FSRS-4.5 State
+    // FSRS-5 State
     val stability: Double = 0.0,
     val difficulty: Double = 0.0,
     val elapsedDays: Double = 0.0,

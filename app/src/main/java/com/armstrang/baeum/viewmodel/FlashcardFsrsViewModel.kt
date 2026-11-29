@@ -162,7 +162,7 @@ private data class FsrsUndoSnapshot(
  *
  * Responsibilities:
  * - Builds adaptive, forgetting-risk-prioritized flashcard decks using [FlashcardSessionAlgorithm].
- * - Computes live FSRS-4.5/5 Stability (S), Difficulty (D), Retrievability (R), and next-interval
+ * - Computes live FSRS-5 Stability (S), Difficulty (D), Retrievability (R), and next-interval
  *   previews for `AGAIN`, `HARD`, `GOOD`, and `EASY` ratings inside the ViewModel.
  * - Executes FSRS state transitions via [FsrsScheduler.schedule], tracks actual per-card recall
  *   latency, applies intra-session re-queueing for lapsed/difficult cards, and persists results.
