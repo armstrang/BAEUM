@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.focus.DisclosureSection
 import com.armstrang.baeum.ui.icons.HanjiIcons
 import com.armstrang.baeum.ui.motion.EmptyStateMark
 import com.armstrang.baeum.ui.theme.Motion
@@ -120,7 +121,8 @@ internal val EXAM_WHITESPACE_REGEX = Regex("\\s+")
 fun ExamCenterScreen(
     attempts: List<ExamAttemptEntity>,
     onOpenSettings: () -> Unit,
-    onStartExam: (ExamType, ExamSessionMode, ExamPaperLength) -> Unit
+    onStartExam: (ExamType, ExamSessionMode, ExamPaperLength) -> Unit,
+    recommendedExam: ExamType = ExamType.TOPIK_I
 ) {
     var showHistory by remember { mutableStateOf(false) }
     var expandedAttemptId by remember { mutableStateOf<Long?>(null) }
@@ -163,159 +165,45 @@ fun ExamCenterScreen(
                 )
             }
 
-            ExamType.entries.forEachIndexed { idx, examType ->
-                val accent = when (idx % 3) {
-                    0 -> primary
-                    1 -> extended.mint
-                    else -> extended.gold
+            val ordered = remember(recommendedExam) { listOf(recommendedExam) + ExamType.entries.filter { it != recommendedExam } }
+            fun accentFor(t: ExamType) = when (ExamType.entries.indexOf(t) % 3) {
+                0 -> primary
+                1 -> extended.mint
+                else -> extended.gold
+            }
+            fun bestFor(t: ExamType) = attempts.filter { it.examType == t.name }.maxByOrNull { it.totalScore }
+            StaggeredEntrance(index = 1) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = bText("RECOMMENDED FOR YOU", "DIREKOMENDASIKAN UNTUKMU"),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    ExamTypeCard(
+                        examType = recommendedExam,
+                        accent = accentFor(recommendedExam),
+                        bestAttempt = bestFor(recommendedExam),
+                        recommended = true,
+                        onStartExam = onStartExam,
+                        onOpenBriefing = { briefingExamType = it }
+                    )
                 }
-                val bestAttempt = remember(attempts, examType) {
-                    attempts.filter { it.examType == examType.name }.maxByOrNull { it.totalScore }
-                }
-
-                StaggeredEntrance(index = idx + 1) {
-                    BaeumGlassCard(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("exam_card_${examType.name}"),
-                        style = BaeumGlassStyle.STANDARD,
-                        accentGlowColor = accent
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = examType.title,
-                                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = examType.localizedSubtitle(),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Box(
-                                modifier = Modifier
-                                    .clip(BaeumShapes.M)
-                                    .background(accent.copy(alpha = 0.16f))
-                                    .border(1.dp, accent.copy(alpha = 0.36f), BaeumShapes.M)
-                                    .padding(horizontal = 10.dp, vertical = 5.dp)
-                            ) {
-                                Text(
-                                    text = examType.badgeKo,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = accent
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Official format spec strip
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = BaeumShapes.M,
-                            color = extended.elevatedSurface.copy(alpha = 0.6f),
-                            border = BorderStroke(1.dp, extended.cardBorder)
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                                verticalArrangement = Arrangement.spacedBy(3.dp)
-                            ) {
-                                Text(
-                                    text = if (isId) examType.fullQuestionSummaryId else examType.fullQuestionSummaryEn,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        text = if (isId) examType.passingBandsId else examType.passingBandsEn,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    if (bestAttempt != null) {
-                                        Text(
-                                            text = bText(
-                                                "Best ${bestAttempt.totalScore}/${bestAttempt.maxScore}",
-                                                "Terbaik ${bestAttempt.totalScore}/${bestAttempt.maxScore}"
-                                            ),
-                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = extended.mint
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(14.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .clip(BaeumShapes.M)
-                                    .background(extended.elevatedSurface.copy(alpha = 0.78f))
-                                    .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
-                                    .tactileClickable(pressedScale = 0.95f) {
-                                        onStartExam(examType, ExamSessionMode.PRACTICE, ExamPaperLength.STANDARD)
-                                    }
-                                    .testTag("exam_practice_${examType.name}"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = bText("Practice", "Latihan"),
-                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .clip(BaeumShapes.M)
-                                    .background(
-                                        Brush.horizontalGradient(
-                                            listOf(accent.copy(alpha = 0.24f), accent.copy(alpha = 0.12f))
-                                        )
-                                    )
-                                    .border(1.dp, accent.copy(alpha = 0.52f), BaeumShapes.M)
-                                    .tactileClickable(pressedScale = 0.95f) {
-                                        briefingExamType = examType
-                                    }
-                                    .testTag("exam_mock_${examType.name}"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = bText("Mock exam", "Simulasi TOPIK"),
-                                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                        color = accent
-                                    )
-                                    Spacer(modifier = Modifier.width(2.dp))
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                        contentDescription = null,
-                                        tint = accent,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
+            }
+            StaggeredEntrance(index = 2) {
+                DisclosureSection(
+                    title = bText("Other exams", "Ujian lainnya"),
+                    summary = ordered.drop(1).joinToString(" · ") { it.title },
+                    testTag = "exam_other_exams"
+                ) {
+                    ordered.drop(1).forEach { t ->
+                        ExamTypeCard(
+                            examType = t,
+                            accent = accentFor(t),
+                            bestAttempt = bestFor(t),
+                            recommended = false,
+                            onStartExam = onStartExam,
+                            onOpenBriefing = { briefingExamType = it }
+                        )
                     }
                 }
             }
@@ -439,6 +327,168 @@ fun ExamCenterScreen(
         }
     }
 }
+
+/** One exam card. The recommended exam gets the screen's only primary button. */
+@Composable
+internal fun ExamTypeCard(
+    examType: ExamType,
+    accent: Color,
+    bestAttempt: ExamAttemptEntity?,
+    recommended: Boolean,
+    onStartExam: (ExamType, ExamSessionMode, ExamPaperLength) -> Unit,
+    onOpenBriefing: (ExamType) -> Unit,
+) {
+    val extended = LocalBaeumColors.current
+    val isId = isIndonesian()
+    BaeumGlassCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("exam_card_${examType.name}"),
+        style = BaeumGlassStyle.STANDARD,
+        accentGlowColor = if (recommended) accent else Color.Transparent
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = examType.title,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = examType.localizedSubtitle(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .clip(BaeumShapes.M)
+                    .background(accent.copy(alpha = 0.16f))
+                    .border(1.dp, accent.copy(alpha = 0.36f), BaeumShapes.M)
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            ) {
+                Text(
+                    text = examType.badgeKo,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = accent
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Official format spec strip
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = BaeumShapes.M,
+            color = extended.elevatedSurface.copy(alpha = 0.6f),
+            border = BorderStroke(1.dp, extended.cardBorder)
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                Text(
+                    text = if (isId) examType.fullQuestionSummaryId else examType.fullQuestionSummaryEn,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (bestAttempt != null) {
+                        Text(
+                            text = bText(
+                                "Best ${bestAttempt.totalScore}/${bestAttempt.maxScore}",
+                                "Terbaik ${bestAttempt.totalScore}/${bestAttempt.maxScore}"
+                            ),
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = extended.mint
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (recommended) {
+                BaeumPrimaryButton(
+                    text = bText("Practice", "Latihan"),
+                    onClick = { onStartExam(examType, ExamSessionMode.PRACTICE, ExamPaperLength.STANDARD) },
+                    modifier = Modifier.weight(1f),
+                    testTag = "exam_practice_${examType.name}"
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clip(BaeumShapes.M)
+                        .background(extended.elevatedSurface.copy(alpha = 0.78f))
+                        .border(1.dp, extended.glassHighlightBorder, BaeumShapes.M)
+                        .tactileClickable(pressedScale = 0.95f) {
+                            onStartExam(examType, ExamSessionMode.PRACTICE, ExamPaperLength.STANDARD)
+                        }
+                        .testTag("exam_practice_${examType.name}"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = bText("Practice", "Latihan"),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clip(BaeumShapes.M)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(accent.copy(alpha = 0.24f), accent.copy(alpha = 0.12f))
+                        )
+                    )
+                    .border(1.dp, accent.copy(alpha = 0.52f), BaeumShapes.M)
+                    .tactileClickable(pressedScale = 0.95f) {
+                        onOpenBriefing(examType)
+                    }
+                    .testTag("exam_mock_${examType.name}"),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = bText("Mock exam", "Simulasi"),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                        color = accent
+                    )
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
 
 // ==================== PRE-EXAM OFFICIAL TOPIK BRIEFING DIALOG ====================
 @Composable

@@ -36,8 +36,10 @@ class ClutterBudgetTest {
         "home" to Budget(tappables = 7, texts = 18),
         "learn" to Budget(tappables = 6, texts = 20),
         "speak" to Budget(tappables = 6, texts = 20),
-        "exam" to Budget(tappables = 4, texts = 14),
-        "progress" to Budget(tappables = 4, texts = 16),
+        // Exam: recommended exam (2 buttons) + "Other exams" + history toggle.
+        "exam" to Budget(tappables = 5, texts = 14),
+        // Progress: 4 collapsed detail sections, no buttons competing with the summary.
+        "progress" to Budget(tappables = 5, texts = 16),
     )
 
     private fun waitFor(tag: String, seconds: Int = 40): Boolean {
@@ -64,7 +66,8 @@ class ClutterBudgetTest {
         for ((tab, budget) in budgets) {
             rule.onAllNodesWithTag("nav_tab_$tab")[0].performClick()
             rule.mainClock.advanceTimeBy(3_000)
-            val root = rule.onRoot(useUnmergedTree = true).fetchSemanticsNode()
+            // Merged tree = items as a user (and TalkBack) perceives them; a card or header row counts once.
+            val root = rule.onRoot(useUnmergedTree = false).fetchSemanticsNode()
             val viewportBottom = root.size.height
             val nodes = mutableListOf<SemanticsNode>()
             fun walk(n: SemanticsNode) { nodes += n; n.children.forEach(::walk) }

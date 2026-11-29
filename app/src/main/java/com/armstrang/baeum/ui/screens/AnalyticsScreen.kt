@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.focus.DisclosureSection
 import com.armstrang.baeum.ui.theme.Motion
 import com.armstrang.baeum.ui.theme.BaeumShapes
 import androidx.compose.animation.core.animateFloatAsState
@@ -158,7 +159,7 @@ fun AnalyticsScreen(
         StaggeredEntrance(index = 0) {
             BaeumBrandHeader(
                 title = bText("Your Progress", "Progres Anda"),
-                subtitle = bText("Every step counts.", "Setiap langkah berarti."),
+                subtitle = "", // the numbers below say it; less to read
                 onSettingsClick = onOpenSettings
             )
         }
@@ -174,15 +175,6 @@ fun AnalyticsScreen(
                         bText("Study streak", "Runtun belajar")
                     }
                     KpiCard(bText("$animatedStreak days", "$animatedStreak hari"), streakLabel, extended.gold, Modifier.weight(1f))
-                }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    KpiCard(studyTimeLabel, bText("Study time", "Waktu belajar"), extended.mint, Modifier.weight(1f))
-                    KpiCard(
-                        value = summary.quizAccuracyPercent?.let { "$it%" } ?: "—",
-                        label = bText("Quiz accuracy", "Akurasi kuis"),
-                        accent = extended.cherryPink,
-                        modifier = Modifier.weight(1f)
-                    )
                 }
             }
         }
@@ -230,7 +222,15 @@ fun AnalyticsScreen(
                             accentColor = extended.mint
                         )
                     }
-                    Spacer(modifier = Modifier.height(14.dp))
+
+                }
+            }
+            StaggeredEntrance(index = 2) {
+                DisclosureSection(
+                    title = bText("Skills & details", "Keterampilan & detail"),
+                    summary = bText("Memory · quiz · exam · speaking · study time", "Memori · kuis · ujian · bicara · waktu belajar"),
+                    testTag = "progress_skills_details"
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -253,79 +253,172 @@ fun AnalyticsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        KpiCard(studyTimeLabel, bText("Study time", "Waktu belajar"), extended.mint, Modifier.weight(1f))
+                        KpiCard(
+                            value = summary.quizAccuracyPercent?.let { "$it%" } ?: "—",
+                            label = bText("Quiz accuracy", "Akurasi kuis"),
+                            accent = extended.cherryPink,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
         }
 
-        // Smooth Silk Bezier Vocabulary Growth Chart (cached Path + Brush with silk reveal)
-        StaggeredEntrance(index = 3) {
-            BaeumGlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                style = BaeumGlassStyle.STANDARD,
-                accentGlowColor = primary
-            ) {
-                Text(
-                    text = bText("Vocabulary growth", "Pertumbuhan kosakata"),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                if (growthSeries.size < 2) {
+        DisclosureSection(
+            title = bText("Growth & activity", "Pertumbuhan & aktivitas"),
+            summary = bText("Vocabulary curve · 28-day heatmap", "Kurva kosakata · peta 28 hari"),
+            testTag = "progress_growth_activity"
+        ) {
+            // Smooth Silk Bezier Vocabulary Growth Chart (cached Path + Brush with silk reveal)
+            StaggeredEntrance(index = 3) {
+                BaeumGlassCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    style = BaeumGlassStyle.STANDARD,
+                    accentGlowColor = primary
+                ) {
                     Text(
-                        text = bText(
-                            "Complete flashcard reviews across at least 2 days to chart your real vocabulary growth curve.",
-                            "Selesaikan ulasan flashcard minimal di 2 hari berbeda untuk menampilkan kurva pertumbuhan kosakata Anda."
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        text = bText("Vocabulary growth", "Pertumbuhan kosakata"),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onSurface
                     )
-                } else {
-                    val maxVal = remember(growthSeries) { growthSeries.max().coerceAtLeast(1) }
-                    val mint = extended.mint
+                    Spacer(modifier = Modifier.height(12.dp))
+                    if (growthSeries.size < 2) {
+                        Text(
+                            text = bText(
+                                "Complete flashcard reviews across at least 2 days to chart your real vocabulary growth curve.",
+                                "Selesaikan ulasan flashcard minimal di 2 hari berbeda untuk menampilkan kurva pertumbuhan kosakata Anda."
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        val maxVal = remember(growthSeries) { growthSeries.max().coerceAtLeast(1) }
+                        val mint = extended.mint
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(104.dp)
+                                .drawWithCache {
+                                    val padY = 12f
+                                    val usableH = size.height - padY * 2f
+                                    val stepX = size.width / (growthSeries.size - 1).coerceAtLeast(1)
+                                    val pts = growthSeries.mapIndexed { idx, value ->
+                                        Offset(
+                                            x = idx * stepX,
+                                            y = size.height - padY - ((value.toFloat() / maxVal) * usableH)
+                                        )
+                                    }
+                                    val linePath = Path().apply {
+                                        moveTo(pts.first().x, pts.first().y)
+                                        for (i in 0 until pts.lastIndex) {
+                                            val p0 = pts[i]
+                                            val p1 = pts[i + 1]
+                                            val midX = (p0.x + p1.x) / 2f
+                                            cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
+                                        }
+                                    }
+                                    val fillPath = Path().apply {
+                                        addPath(linePath)
+                                        lineTo(pts.last().x, size.height)
+                                        lineTo(pts.first().x, size.height)
+                                        close()
+                                    }
+                                    val fillBrush = Brush.verticalGradient(
+                                        colors = listOf(primary.copy(alpha = 0.28f), Color.Transparent)
+                                    )
+                                    val lineBrush = Brush.horizontalGradient(listOf(primary, mint))
+                                    val lineStroke = Stroke(width = 5.5f, cap = StrokeCap.Round)
+                                    val haloColor = primary.copy(alpha = 0.28f)
+
+                                    onDrawBehind {
+                                        val revealW = size.width * chartRevealState.value
+                                        clipRect(right = revealW) {
+                                            drawPath(path = fillPath, brush = fillBrush)
+                                            drawPath(path = linePath, brush = lineBrush, style = lineStroke)
+                                            for (p in pts) {
+                                                drawCircle(color = haloColor, radius = 10f, center = p)
+                                                drawCircle(color = mint, radius = 5f, center = p)
+                                            }
+                                        }
+                                    }
+                                }
+                        )
+                    }
+                }
+            }
+
+            // 28-Day Learning Activity Heatmap (single GPU-cached Canvas replacing 28 layout Boxes)
+            StaggeredEntrance(index = 4) {
+                BaeumGlassCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    style = BaeumGlassStyle.STANDARD,
+                    accentGlowColor = extended.mint
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = bText("Learning activity (28 days)", "Aktivitas belajar (28 hari)"),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = bText("${speakingCount} speak • ${examCount} exams", "${speakingCount} bicara • ${examCount} ujian"),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(14.dp))
+                    val mintColor = extended.mint
+                    val emptyBase = extended.elevatedSurface
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(104.dp)
+                            .height(117.dp) // 4 rows * 24dp + 3 gaps * 7dp
                             .drawWithCache {
-                                val padY = 12f
-                                val usableH = size.height - padY * 2f
-                                val stepX = size.width / (growthSeries.size - 1).coerceAtLeast(1)
-                                val pts = growthSeries.mapIndexed { idx, value ->
-                                    Offset(
-                                        x = idx * stepX,
-                                        y = size.height - padY - ((value.toFloat() / maxVal) * usableH)
-                                    )
-                                }
-                                val linePath = Path().apply {
-                                    moveTo(pts.first().x, pts.first().y)
-                                    for (i in 0 until pts.lastIndex) {
-                                        val p0 = pts[i]
-                                        val p1 = pts[i + 1]
-                                        val midX = (p0.x + p1.x) / 2f
-                                        cubicTo(midX, p0.y, midX, p1.y, p1.x, p1.y)
-                                    }
-                                }
-                                val fillPath = Path().apply {
-                                    addPath(linePath)
-                                    lineTo(pts.last().x, size.height)
-                                    lineTo(pts.first().x, size.height)
-                                    close()
-                                }
-                                val fillBrush = Brush.verticalGradient(
-                                    colors = listOf(primary.copy(alpha = 0.28f), Color.Transparent)
+                                val cols = 7
+                                val rows = 4
+                                val gapPx = 7.dp.toPx()
+                                val cellW = (size.width - gapPx * (cols - 1)) / cols
+                                val cellH = (size.height - gapPx * (rows - 1)) / rows
+                                val corner = CornerRadius(8.dp.toPx(), 8.dp.toPx())
+                                val rimStroke = Stroke(width = 0.75.dp.toPx())
+                                val emptyBrush = Brush.verticalGradient(
+                                    listOf(emptyBase.copy(alpha = 0.85f), emptyBase.copy(alpha = 0.50f))
                                 )
-                                val lineBrush = Brush.horizontalGradient(listOf(primary, mint))
-                                val lineStroke = Stroke(width = 5.5f, cap = StrokeCap.Round)
-                                val haloColor = primary.copy(alpha = 0.28f)
+                                val levelBrushes = mapOf(
+                                    0.25f to Brush.verticalGradient(listOf(primary.copy(alpha = 0.25f), mintColor.copy(alpha = 0.18f))),
+                                    0.45f to Brush.verticalGradient(listOf(primary.copy(alpha = 0.45f), mintColor.copy(alpha = 0.32f))),
+                                    0.72f to Brush.verticalGradient(listOf(primary.copy(alpha = 0.72f), mintColor.copy(alpha = 0.52f))),
+                                    1.0f to Brush.verticalGradient(listOf(primary, mintColor.copy(alpha = 0.72f)))
+                                )
 
                                 onDrawBehind {
-                                    val revealW = size.width * chartRevealState.value
-                                    clipRect(right = revealW) {
-                                        drawPath(path = fillPath, brush = fillBrush)
-                                        drawPath(path = linePath, brush = lineBrush, style = lineStroke)
-                                        for (p in pts) {
-                                            drawCircle(color = haloColor, radius = 10f, center = p)
-                                            drawCircle(color = mint, radius = 5f, center = p)
+                                    for (idx in 0 until 28) {
+                                        val r = idx / cols
+                                        val c = idx % cols
+                                        val left = c * (cellW + gapPx)
+                                        val top = r * (cellH + gapPx)
+                                        val intensity = heatmapLevels[idx]
+                                        val brush = if (intensity <= 0f) emptyBrush else (levelBrushes[intensity] ?: emptyBrush)
+                                        drawRoundRect(
+                                            brush = brush,
+                                            topLeft = Offset(left, top),
+                                            size = Size(cellW, cellH),
+                                            cornerRadius = corner
+                                        )
+                                        if (intensity > 0f) {
+                                            drawRoundRect(
+                                                color = Color.White.copy(alpha = 0.22f * intensity),
+                                                topLeft = Offset(left, top),
+                                                size = Size(cellW, cellH),
+                                                cornerRadius = corner,
+                                                style = rimStroke
+                                            )
                                         }
                                     }
                                 }
@@ -335,261 +428,175 @@ fun AnalyticsScreen(
             }
         }
 
-        // 28-Day Learning Activity Heatmap (single GPU-cached Canvas replacing 28 layout Boxes)
-        StaggeredEntrance(index = 4) {
-            BaeumGlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                style = BaeumGlassStyle.STANDARD,
-                accentGlowColor = extended.mint
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+        DisclosureSection(
+            title = bText("By curriculum", "Per kurikulum"),
+            summary = bText("Hangul · TOPIK · EPS · Everyday", "Hangul · TOPIK · EPS · Sehari-hari"),
+            testTag = "progress_by_curriculum"
+        ) {
+            // Progress by Curriculum Pathway
+            StaggeredEntrance(index = 5) {
+                SeoulCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = bText("Learning activity (28 days)", "Aktivitas belajar (28 hari)"),
+                        text = bText("Progress by curriculum", "Progres per kurikulum"),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Text(
-                        text = bText("${speakingCount} speak • ${examCount} exams", "${speakingCount} bicara • ${examCount} ujian"),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    Spacer(modifier = Modifier.height(12.dp))
+                    listOf(
+                        Triple(CurriculumPathway.HANGUL, bText("Hangul Fundamentals", "Dasar Hangul"), primary),
+                        Triple(CurriculumPathway.TOPIK, "TOPIK (1–6급)", extended.mint),
+                        Triple(CurriculumPathway.EPS_TOPIK, bText("EPS-TOPIK Workplace", "EPS-TOPIK Dunia Kerja"), extended.gold),
+                        Triple(CurriculumPathway.EVERYDAY, bText("Everyday Korean", "Korea Sehari-hari"), extended.cherryPink)
+                    ).forEach { (key, label, accent) ->
+                        val (studied, size) = curriculumStats[key] ?: (0 to 0)
+                        val total = size.coerceAtLeast(1)
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+                            Text("$studied / $size", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        ProgressBarSlim(progress = studied.toFloat() / total, color = accent)
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+                }
+            }
+        }
+
+        DisclosureSection(
+            title = bText("Rank & stamp collection", "Peringkat & koleksi stempel"),
+            summary = bText("Atelier rank · 12 dojang stamps", "Peringkat atelier · 12 stempel dojang"),
+            testTag = "progress_rank_stamps"
+        ) {
+            // Seoul Atelier Mastery Rank & 12 Collectible Traditional Dojang Seal Stamps Vault
+            StaggeredEntrance(index = 6) {
+                val rankProg = habitSnapshot.rankProgress
+                val curRank = rankProg.currentRank
+                val unlockedCount = habitSnapshot.unlockedStampIds.size
+                val totalStamps = habitSnapshot.allStamps.size
+                var selectedStamp by remember(habitSnapshot.allStamps) {
+                    mutableStateOf<DojangStamp?>(
+                        habitSnapshot.allStamps.firstOrNull { it.id in habitSnapshot.unlockedStampIds }
+                            ?: habitSnapshot.allStamps.firstOrNull()
                     )
                 }
-                Spacer(modifier = Modifier.height(14.dp))
-                val mintColor = extended.mint
-                val emptyBase = extended.elevatedSurface
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(117.dp) // 4 rows * 24dp + 3 gaps * 7dp
-                        .drawWithCache {
-                            val cols = 7
-                            val rows = 4
-                            val gapPx = 7.dp.toPx()
-                            val cellW = (size.width - gapPx * (cols - 1)) / cols
-                            val cellH = (size.height - gapPx * (rows - 1)) / rows
-                            val corner = CornerRadius(8.dp.toPx(), 8.dp.toPx())
-                            val rimStroke = Stroke(width = 0.75.dp.toPx())
-                            val emptyBrush = Brush.verticalGradient(
-                                listOf(emptyBase.copy(alpha = 0.85f), emptyBase.copy(alpha = 0.50f))
-                            )
-                            val levelBrushes = mapOf(
-                                0.25f to Brush.verticalGradient(listOf(primary.copy(alpha = 0.25f), mintColor.copy(alpha = 0.18f))),
-                                0.45f to Brush.verticalGradient(listOf(primary.copy(alpha = 0.45f), mintColor.copy(alpha = 0.32f))),
-                                0.72f to Brush.verticalGradient(listOf(primary.copy(alpha = 0.72f), mintColor.copy(alpha = 0.52f))),
-                                1.0f to Brush.verticalGradient(listOf(primary, mintColor.copy(alpha = 0.72f)))
-                            )
+                val stampRows = remember(habitSnapshot.allStamps) { habitSnapshot.allStamps.chunked(3) }
 
-                            onDrawBehind {
-                                for (idx in 0 until 28) {
-                                    val r = idx / cols
-                                    val c = idx % cols
-                                    val left = c * (cellW + gapPx)
-                                    val top = r * (cellH + gapPx)
-                                    val intensity = heatmapLevels[idx]
-                                    val brush = if (intensity <= 0f) emptyBrush else (levelBrushes[intensity] ?: emptyBrush)
-                                    drawRoundRect(
-                                        brush = brush,
-                                        topLeft = Offset(left, top),
-                                        size = Size(cellW, cellH),
-                                        cornerRadius = corner
-                                    )
-                                    if (intensity > 0f) {
-                                        drawRoundRect(
-                                            color = Color.White.copy(alpha = 0.22f * intensity),
-                                            topLeft = Offset(left, top),
-                                            size = Size(cellW, cellH),
-                                            cornerRadius = corner,
-                                            style = rimStroke
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                )
-            }
-        }
-
-        // Progress by Curriculum Pathway
-        StaggeredEntrance(index = 5) {
-            SeoulCard(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = bText("Progress by curriculum", "Progres per kurikulum"),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                listOf(
-                    Triple(CurriculumPathway.HANGUL, bText("Hangul Fundamentals", "Dasar Hangul"), primary),
-                    Triple(CurriculumPathway.TOPIK, "TOPIK (1–6급)", extended.mint),
-                    Triple(CurriculumPathway.EPS_TOPIK, bText("EPS-TOPIK Workplace", "EPS-TOPIK Dunia Kerja"), extended.gold),
-                    Triple(CurriculumPathway.EVERYDAY, bText("Everyday Korean", "Korea Sehari-hari"), extended.cherryPink)
-                ).forEach { (key, label, accent) ->
-                    val (studied, size) = curriculumStats[key] ?: (0 to 0)
-                    val total = size.coerceAtLeast(1)
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
-                        Text("$studied / $size", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Spacer(modifier = Modifier.height(6.dp))
-                    ProgressBarSlim(progress = studied.toFloat() / total, color = accent)
-                    Spacer(modifier = Modifier.height(12.dp))
-                }
-            }
-        }
-
-        // Seoul Atelier Mastery Rank & 12 Collectible Traditional Dojang Seal Stamps Vault
-        StaggeredEntrance(index = 6) {
-            val rankProg = habitSnapshot.rankProgress
-            val curRank = rankProg.currentRank
-            val unlockedCount = habitSnapshot.unlockedStampIds.size
-            val totalStamps = habitSnapshot.allStamps.size
-            var selectedStamp by remember(habitSnapshot.allStamps) {
-                mutableStateOf<DojangStamp?>(
-                    habitSnapshot.allStamps.firstOrNull { it.id in habitSnapshot.unlockedStampIds }
-                        ?: habitSnapshot.allStamps.firstOrNull()
-                )
-            }
-            val stampRows = remember(habitSnapshot.allStamps) { habitSnapshot.allStamps.chunked(3) }
-
-            BaeumGlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                style = BaeumGlassStyle.STANDARD,
-                accentGlowColor = extended.gold
-            ) {
-                Row(
+                BaeumGlassCard(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    style = BaeumGlassStyle.STANDARD,
+                    accentGlowColor = extended.gold
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = bText("ATELIER RANK & DOJANG VAULT · 도장 컬렉션", "PERINGKAT & KOLEKSI STEMPEL · 도장 컬렉션"),
-                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp, fontWeight = FontWeight.Bold),
-                            color = extended.gold
-                        )
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = "Lv.${curRank.level} ${curRank.titleKo} · ${bText(curRank.titleEn, curRank.titleId)}",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = bText(
-                                "${rankProg.totalXp} XP • Blitz Best ${habitSnapshot.blitzBestScore} • Peak ${habitSnapshot.bestComboEver}x",
-                                "${rankProg.totalXp} XP • Rekor Blitz ${habitSnapshot.blitzBestScore} • Kombo ${habitSnapshot.bestComboEver}x"
-                            ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .clip(BaeumShapes.M)
-                            .background(extended.gold.copy(alpha = 0.16f))
-                            .border(1.dp, extended.gold.copy(alpha = 0.45f), BaeumShapes.M)
-                            .padding(horizontal = 10.dp, vertical = 5.dp)
-                    ) {
-                        Text(
-                            text = "$unlockedCount / $totalStamps",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
-                            color = extended.gold
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-                ProgressBarSlim(progress = rankProg.progressFraction, color = extended.gold)
-                Spacer(modifier = Modifier.height(14.dp))
-
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    stampRows.forEach { row ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            row.forEach { stamp ->
-                                val unlocked = stamp.id in habitSnapshot.unlockedStampIds
-                                DojangStampSeal(
-                                    stamp = stamp,
-                                    unlocked = unlocked,
-                                    selected = selectedStamp?.id == stamp.id,
-                                    onClick = { selectedStamp = stamp },
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                            repeat(3 - row.size) {
-                                Spacer(modifier = Modifier.weight(1f))
-                            }
-                        }
-                    }
-                }
-
-                selectedStamp?.let { active ->
-                    val isUnlocked = active.id in habitSnapshot.unlockedStampIds
-                    Spacer(modifier = Modifier.height(12.dp))
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(BaeumShapes.M)
-                            .background(extended.elevatedSurface.copy(alpha = 0.72f))
-                            .border(
-                                1.dp,
-                                if (isUnlocked) extended.gold.copy(alpha = 0.42f) else extended.glassHighlightBorder,
-                                BaeumShapes.M
-                            )
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "${active.sealKo} · ${bText(active.titleEn, active.titleId)}",
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = if (isUnlocked) extended.gold else MaterialTheme.colorScheme.onSurface
+                                text = bText("ATELIER RANK & DOJANG VAULT · 도장 컬렉션", "PERINGKAT & KOLEKSI STEMPEL · 도장 컬렉션"),
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.1.sp, fontWeight = FontWeight.Bold),
+                                color = extended.gold
+                            )
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = "Lv.${curRank.level} ${curRank.titleKo} · ${bText(curRank.titleEn, curRank.titleId)}",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = bText(active.conditionEn, active.conditionId),
-                                style = MaterialTheme.typography.bodySmall,
+                                text = bText(
+                                    "${rankProg.totalXp} XP • Blitz Best ${habitSnapshot.blitzBestScore} • Peak ${habitSnapshot.bestComboEver}x",
+                                    "${rankProg.totalXp} XP • Rekor Blitz ${habitSnapshot.blitzBestScore} • Kombo ${habitSnapshot.bestComboEver}x"
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = if (isUnlocked) bText("Stamped ✓", "Terbuka ✓") else bText("Locked", "Terkunci"),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = if (isUnlocked) extended.mint else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Box(
+                            modifier = Modifier
+                                .clip(BaeumShapes.M)
+                                .background(extended.gold.copy(alpha = 0.16f))
+                                .border(1.dp, extended.gold.copy(alpha = 0.45f), BaeumShapes.M)
+                                .padding(horizontal = 10.dp, vertical = 5.dp)
+                        ) {
+                            Text(
+                                text = "$unlockedCount / $totalStamps",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
+                                color = extended.gold
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+                    ProgressBarSlim(progress = rankProg.progressFraction, color = extended.gold)
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        stampRows.forEach { row ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                row.forEach { stamp ->
+                                    val unlocked = stamp.id in habitSnapshot.unlockedStampIds
+                                    DojangStampSeal(
+                                        stamp = stamp,
+                                        unlocked = unlocked,
+                                        selected = selectedStamp?.id == stamp.id,
+                                        onClick = { selectedStamp = stamp },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                repeat(3 - row.size) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+
+                    selectedStamp?.let { active ->
+                        val isUnlocked = active.id in habitSnapshot.unlockedStampIds
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(BaeumShapes.M)
+                                .background(extended.elevatedSurface.copy(alpha = 0.72f))
+                                .border(
+                                    1.dp,
+                                    if (isUnlocked) extended.gold.copy(alpha = 0.42f) else extended.glassHighlightBorder,
+                                    BaeumShapes.M
+                                )
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "${active.sealKo} · ${bText(active.titleEn, active.titleId)}",
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                    color = if (isUnlocked) extended.gold else MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = bText(active.conditionEn, active.conditionId),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = if (isUnlocked) bText("Stamped ✓", "Terbuka ✓") else bText("Locked", "Terkunci"),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = if (isUnlocked) extended.mint else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
         }
 
-        // Data-driven recommendation footer
-        StaggeredEntrance(index = 7) {
-            BaeumGlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                style = BaeumGlassStyle.STANDARD,
-                onClick = onRecommendedAction,
-                borderColor = primary.copy(alpha = 0.55f),
-                accentGlowColor = primary
-            ) {
-                Text(
-                    text = bText("RECOMMENDED NEXT STEP", "LANGKAH BERIKUTNYA"),
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.4.sp),
-                    color = primary
-                )
-                Spacer(modifier = Modifier.height(5.dp))
-                Text(
-                    text = summary.recommendedFocus,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-        }
+        // (Next-step recommendation lives on Home's hero — not repeated here.)
+
 
         Spacer(modifier = Modifier.height(12.dp))
         }

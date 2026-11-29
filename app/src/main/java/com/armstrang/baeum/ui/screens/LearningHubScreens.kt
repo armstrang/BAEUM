@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.BaeumPrimaryButton
 import com.armstrang.baeum.ui.navigation.BaeumRoutes
 import com.armstrang.baeum.ui.motion.containerKey
 import com.armstrang.baeum.ui.motion.sharedContainer
@@ -118,14 +119,15 @@ fun LearningHubScreen(
             StaggeredEntrance(index = 0) {
                 BaeumBrandHeader(
                     title = bText("Learn Korean", "Belajar Korea"),
-                    subtitle = bText("Clear guided tracks from zero to TOPIK II", "Jalur belajar terarah dari nol hingga TOPIK II"),
+                    subtitle = "", // "Your track" card says where you are
                     onSettingsClick = onOpenSettings
                 )
             }
 
             Spacer(modifier = Modifier.height(2.dp))
 
-            // #1 Featured 3-Track Guided Syllabus Hub (Pemula Nol -> TOPIK I -> TOPIK II)
+            // #1 Current track first (Pemula Nol -> TOPIK I -> TOPIK II), with one Continue action
+            val activeTrack = remember(completedBeginnerLessons) { BeginnerSyllabusCatalog.activeTrackFor(completedBeginnerLessons) }
             StaggeredEntrance(index = 1) {
                 BaeumGlassCard(
                     modifier = Modifier
@@ -134,7 +136,7 @@ fun LearningHubScreen(
                     style = BaeumGlassStyle.HERO,
                     accentGlowColor = extended.mint,
                     borderColor = extended.mint.copy(alpha = 0.45f),
-                    onClick = { onOpenSyllabusTrack(BeginnerSyllabusCatalog.activeTrackFor(completedBeginnerLessons)) }
+                    onClick = null
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -166,7 +168,7 @@ fun LearningHubScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = bText("3-Track Guided Syllabi", "3 Jalur Silabus Terpandu"),
+                                    text = bText("Your track", "Jalur kamu"),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -178,10 +180,9 @@ fun LearningHubScreen(
                             }
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = bText(
-                                    "Distinct interactive syllabi with Sentence Building: Zero → TOPIK I → TOPIK II",
-                                    "Silabus berbeda di tiap level + latihan Susun Kalimat: Pemula Nol → TOPIK I → TOPIK II"
-                                ),
+                                text = bText(activeTrack.titleEn, activeTrack.titleId),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -190,56 +191,14 @@ fun LearningHubScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
                     ProgressBarSlim(progress = totalSyllabusProgress, color = extended.mint)
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    // 3 Direct Track Entry Pills
-                    Row(
+                    Spacer(modifier = Modifier.height(14.dp))
+                    // One clear action; track switching lives inside the syllabus screen.
+                    BaeumPrimaryButton(
+                        text = bText("Continue ${activeTrack.shortLabelEn}", "Lanjutkan ${activeTrack.shortLabelId}"),
+                        onClick = { onOpenSyllabusTrack(activeTrack) },
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        SyllabusTrack.entries.forEach { track ->
-                            val tAccent = when (track) {
-                                SyllabusTrack.BEGINNER -> extended.mint
-                                SyllabusTrack.TOPIK_I -> primary
-                                SyllabusTrack.TOPIK_II -> extended.gold
-                            }
-                            val tDone = BeginnerSyllabusCatalog.completionCount(completedBeginnerLessons, track)
-                            val tTotal = BeginnerSyllabusCatalog.lessonsForTrack(track).size
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .clip(TrackChipShape)
-                                    .background(tAccent.copy(alpha = 0.14f))
-                                    .border(1.dp, tAccent.copy(alpha = 0.45f), TrackChipShape)
-                                    .tactileClickable(pressedScale = 0.95f) { onOpenSyllabusTrack(track) }
-                                    .testTag("learn_track_pill_${track.name.lowercase()}")
-                                    .padding(horizontal = 6.dp, vertical = 6.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(
-                                        text = bText(track.shortLabelEn, track.shortLabelId),
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.ExtraBold
-                                        ),
-                                        color = tAccent,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = "$tDone/$tTotal",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
-                            }
-                        }
-                    }
+                        testTag = "learn_continue_track"
+                    )
                 }
             }
 
@@ -350,7 +309,7 @@ internal fun PathwayCard(
             .then(if (sharedKey != null) Modifier.sharedContainer(sharedKey, BaeumShapes.L) else Modifier)
             .testTag(testTag),
         style = BaeumGlassStyle.STANDARD,
-        accentGlowColor = accent,
+        accentGlowColor = Color.Transparent, // glow is reserved for the one primary card
         onClick = onClick
     ) {
         Row(
@@ -383,17 +342,21 @@ internal fun PathwayCard(
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Text(
-                        text = "$pct%",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = accent
-                    )
+                    if (pct > 0) {
+                        Text(
+                            text = "$pct%",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            color = accent
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

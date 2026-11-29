@@ -344,8 +344,17 @@ internal fun BaeumMainShell(
 
                                 baeumComposable(BaeumRoutes.EXAM) {
                                     val examAttempts by viewModel.examAttempts.collectAsStateWithLifecycle()
+                                    val examHabit by viewModel.habitSnapshot.collectAsStateWithLifecycle()
                                     ExamCenterScreen(
                                         attempts = examAttempts,
+                                        // Onboarding goal decides which exam is featured; others stay one tap away.
+                                        recommendedExam = when (settings.selectedGoal) {
+                                            com.armstrang.baeum.data.local.CurriculumPathway.EPS_TOPIK -> com.armstrang.baeum.data.seed.ExamType.EPS_TOPIK
+                                            else -> if (com.armstrang.baeum.domain.curriculum.BeginnerSyllabusCatalog.isTrackGraduated(
+                                                    examHabit.completedBeginnerLessonIds,
+                                                    com.armstrang.baeum.domain.curriculum.SyllabusTrack.TOPIK_I
+                                                )) com.armstrang.baeum.data.seed.ExamType.TOPIK_II else com.armstrang.baeum.data.seed.ExamType.TOPIK_I
+                                        },
                                         onOpenSettings = { navController.navigate(BaeumRoutes.SETTINGS) },
                                         onStartExam = { type, mode, length ->
                                             viewModel.startExam(type, mode, length)
