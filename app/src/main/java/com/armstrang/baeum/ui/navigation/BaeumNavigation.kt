@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.navigation
 
+import com.armstrang.baeum.ui.theme.ProvideInAppLanguageResources
 import com.armstrang.baeum.ui.theme.BaeumIcons
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
@@ -226,6 +227,7 @@ fun BaeumAppRoot(
     }
 
     CompositionLocalProvider(LocalBaeumLang provides settings.translationLanguage) {
+        ProvideInAppLanguageResources(settings.translationLanguage) {
         AnimatedContent(
             targetState = rootStage,
             transitionSpec = {
@@ -272,5 +274,6 @@ fun BaeumAppRoot(
                 }
             }
         }
-    }
+        }
+}
 }
