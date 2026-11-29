@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.material.icons.filled.Lightbulb
+import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -91,7 +93,7 @@ internal fun BossFeedbackStrip(
             borderColor = (if (isCorrect) extended.mint else extended.gold).copy(alpha = 0.55f)
         ) {
             Text(
-                text = if (isCorrect) bText("Direct Hit! ⚡", "Tepat Sasaran! ⚡") else bText("Counter-Tip:", "Catatan Cepat:"),
+                text = if (isCorrect) bText("Direct Hit!", "Tepat Sasaran!") else bText("Counter-Tip:", "Catatan Cepat:"),
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
                 color = if (isCorrect) extended.mint else extended.gold
             )
@@ -103,7 +105,7 @@ internal fun BossFeedbackStrip(
             )
         }
         BaeumPrimaryButton(
-            text = if (isLast) bText("Finish Boss Battle ⚔️", "Akhiri Pertarungan Bos ⚔️") else bText("Next Round →", "Ronde Berikutnya →"),
+            text = if (isLast) bText("Finish Boss Battle", "Akhiri Pertarungan Bos") else bText("Next Round →", "Ronde Berikutnya →"),
             onClick = onNext
         )
     }
@@ -175,7 +177,7 @@ fun MistakeRedemptionScreen(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = bText("Mistake Vault Cleared! ✨", "Brankas Kesalahan Bersih! ✨"),
+                                text = bText("Mistake Vault Cleared!", "Brankas Kesalahan Bersih!"),
                                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 textAlign = TextAlign.Center
@@ -291,8 +293,9 @@ fun MistakeRedemptionScreen(
                                 }
                                 if (wrongFlag) {
                                     Spacer(modifier = Modifier.height(8.dp))
-                                    Text(
-                                        text = "💡 " + bText(ex.hintEn, ex.hintId),
+                                    IconLabel(
+                                        icon = Icons.Filled.Lightbulb,
+                                        text = bText(ex.hintEn, ex.hintId),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = extended.gold
                                     )
@@ -390,8 +393,9 @@ fun MistakeRedemptionScreen(
                                 )
                                 if (wrongOpt != null) {
                                     Spacer(modifier = Modifier.height(8.dp))
-                                    Text(
-                                        text = "💡 " + bText(chk.explanationEn, chk.explanationId),
+                                    IconLabel(
+                                        icon = Icons.Filled.Lightbulb,
+                                        text = bText(chk.explanationEn, chk.explanationId),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = extended.gold
                                     )

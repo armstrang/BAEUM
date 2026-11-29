@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.material.icons.filled.Visibility
+import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -650,8 +652,9 @@ fun BeginnerLessonScreen(
                                         }
                                         if (!audioPromptRevealed) {
                                             Spacer(modifier = Modifier.height(6.dp))
-                                            Text(
-                                                text = bText("👁 Show meaning cue", "👁 Lihat arti petunjuk"),
+                                            IconLabel(
+                                                icon = Icons.Filled.Visibility,
+                                                text = bText("Show meaning cue", "Lihat arti petunjuk"),
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                                 color = trackAccent,
                                                 modifier = Modifier
@@ -866,7 +869,7 @@ fun BeginnerLessonScreen(
                                             ) {
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = bText("Perfect Korean! 🎉", "Kalimat Korea Tepat! 🎉"),
+                                                        text = bText("Perfect Korean!", "Kalimat Korea Tepat!"),
                                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
                                                         color = extended.mint
                                                     )
@@ -1219,7 +1222,7 @@ fun BeginnerLessonScreen(
                                         ) {
                                             Text(
                                                 text = if (isCorrect) {
-                                                    bText("Spot on! ✨", "Tepat sekali! ✨")
+                                                    bText("Spot on!", "Tepat sekali!")
                                                 } else {
                                                     bText("Good try — here's the trick:", "Bagus sudah mencoba — ini rahasianya:")
                                                 },
@@ -1238,7 +1241,7 @@ fun BeginnerLessonScreen(
                                             text = if (checkIndex + 1 < lesson.miniChecks.size) {
                                                 bText("Next Question →", "Soal Berikutnya →")
                                             } else {
-                                                bText("Complete Lesson ${lesson.number} 🎉", "Selesaikan Pelajaran ${lesson.number} 🎉")
+                                                bText("Complete Lesson ${lesson.number}", "Selesaikan Pelajaran ${lesson.number}")
                                             },
                                             onClick = {
                                                 if (checkIndex + 1 < lesson.miniChecks.size) {

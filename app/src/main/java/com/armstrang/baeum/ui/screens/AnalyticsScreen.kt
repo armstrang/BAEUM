@@ -213,7 +213,7 @@ fun AnalyticsScreen(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = readinessProfile.estimatedPracticeTier,
+                                text = bText(readinessProfile.estimatedPracticeTier, readinessProfile.estimatedPracticeTierId),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -243,10 +243,10 @@ fun AnalyticsScreen(
                         text = if (readinessProfile.leechCount > 0) {
                             bText(
                                 "FSRS retrievability: ${readinessProfile.avgRetrievabilityPercent}% • ${readinessProfile.leechCount} difficult card(s) flagged. ${readinessProfile.nextRecommendedFocus}",
-                                "Retensi FSRS: ${readinessProfile.avgRetrievabilityPercent}% • ${readinessProfile.leechCount} kartu sulit ditandai. ${readinessProfile.nextRecommendedFocus}"
+                                "Retensi FSRS: ${readinessProfile.avgRetrievabilityPercent}% • ${readinessProfile.leechCount} kartu sulit ditandai. ${readinessProfile.nextRecommendedFocusId}"
                             )
                         } else {
-                            readinessProfile.nextRecommendedFocus
+                            bText(readinessProfile.nextRecommendedFocus, readinessProfile.nextRecommendedFocusId)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

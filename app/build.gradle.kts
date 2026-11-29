@@ -67,7 +67,16 @@ android {
     compose = true
     buildConfig = true
   }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      all {
+        // Dev-only screenshot tour: ./gradlew testDebugUnitTest -Pbaeum.screenshots=true --tests '*ScreenshotTour*'
+        it.systemProperty("baeum.screenshots", project.findProperty("baeum.screenshots") ?: "false")
+        it.systemProperty("baeum.screenshotDir", layout.buildDirectory.dir("screenshots").get().asFile.absolutePath)
+      }
+    }
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true

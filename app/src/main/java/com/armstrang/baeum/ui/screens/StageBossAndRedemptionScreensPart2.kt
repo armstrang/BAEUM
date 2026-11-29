@@ -1,5 +1,8 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Extension
+import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -292,8 +295,9 @@ fun StageBossScreen(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
-                                            Text(
-                                                text = bText("🎧 LISTENING ROUND", "🎧 RONDE DENGAR"),
+                                            IconLabel(
+                                                icon = Icons.Filled.Headphones,
+                                                text = bText("LISTENING ROUND", "RONDE DENGAR"),
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     letterSpacing = 1.4.sp,
                                                     fontWeight = FontWeight.ExtraBold
@@ -398,8 +402,9 @@ fun StageBossScreen(
                                         accentGlowColor = extended.gold,
                                         contentPadding = PaddingValues(20.dp)
                                     ) {
-                                        Text(
-                                            text = bText("🧩 BOSS SENTENCE BUILD", "🧩 SUSUN KALIMAT BOS"),
+                                        IconLabel(
+                                            icon = Icons.Filled.Extension,
+                                            text = bText("BOSS SENTENCE BUILD", "SUSUN KALIMAT BOS"),
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 letterSpacing = 1.4.sp,
                                                 fontWeight = FontWeight.ExtraBold
@@ -549,8 +554,9 @@ fun StageBossScreen(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalAlignment = Alignment.CenterHorizontally
                                         ) {
-                                            Text(
-                                                text = bText("⚡ RAPID BOSS CHECK", "⚡ CEK KILAT BOS"),
+                                            IconLabel(
+                                                icon = Icons.Filled.Bolt,
+                                                text = bText("RAPID BOSS CHECK", "CEK KILAT BOS"),
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     letterSpacing = 1.4.sp,
                                                     fontWeight = FontWeight.ExtraBold
@@ -662,7 +668,7 @@ fun StageBossScreen(
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
                                 text = if (victory) {
-                                    bText("Stage Boss Defeated! ⚔️", "Bos Tahap Tumbang! ⚔️")
+                                    bText("Stage Boss Defeated!", "Bos Tahap Tumbang!")
                                 } else {
                                     bText("So Close — Try Again!", "Sedikit Lagi — Coba Lagi!")
                                 },
@@ -704,7 +710,7 @@ fun StageBossScreen(
 
                     if (!victory) {
                         BaeumPrimaryButton(
-                            text = bText("Rematch Stage Boss ⚔️", "Tantang Ulang Bos ⚔️"),
+                            text = bText("Rematch Stage Boss", "Tantang Ulang Bos"),
                             onClick = { attemptSeed += 1 }
                         )
                     }

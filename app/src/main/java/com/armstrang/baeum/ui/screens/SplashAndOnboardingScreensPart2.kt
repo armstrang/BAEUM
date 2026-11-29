@@ -1,5 +1,9 @@
 package com.armstrang.baeum.ui.screens
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import com.armstrang.baeum.ui.theme.SplashMottoAccent
 import com.armstrang.baeum.ui.theme.SplashMottoText
 import com.armstrang.baeum.ui.theme.SplashMottoShadow
@@ -127,6 +131,10 @@ internal fun OnboardingOptionCard(
             .background(bgBrush)
             .border(width = if (selected) 1.5.dp else 1.dp, color = borderColor, shape = OnboardingCardShape)
             .tactileClickable(pressedScale = 0.975f, onClick = onClick)
+            .semantics(mergeDescendants = true) {
+                role = Role.RadioButton
+                this.selected = selected
+            }
             .testTag(testTag)
     ) {
         Row(
@@ -160,16 +168,18 @@ internal fun OnboardingOptionCard(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Check,
-                        contentDescription = "Selected",
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(16.dp)
                     )
                 }
             } else {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                // Empty radio ring: same footprint as the selected check, so the choice
+                // reads as "pick one" instead of "navigate" (chevron).
+                Box(
+                    modifier = Modifier
+                        .size(30.dp)
+                        .border(1.5.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), CircleShape)
                 )
             }
         }

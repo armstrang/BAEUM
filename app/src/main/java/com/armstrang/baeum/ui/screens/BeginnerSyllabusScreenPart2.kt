@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.IconLabel
 import com.armstrang.baeum.ui.components.korean
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -357,7 +358,7 @@ fun BeginnerSyllabusScreen(
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = if (activeGrad) {
-                                        bText("Track Graduated! 🎉", "Silabus Lulus! 🎉")
+                                        bText("Track Graduated!", "Silabus Lulus!")
                                     } else {
                                         bText(
                                             "$activeDone / $activeTotal lessons done",

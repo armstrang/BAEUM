@@ -46,8 +46,8 @@ enum class ExamType(
         standardQuestionSummaryId = "20 Soal (10 Menyimak + 10 Membaca) • 30 mnt",
         fullQuestionSummaryEn = "70 Qs (30 Listening + 40 Reading) • 100 min",
         fullQuestionSummaryId = "70 Soal (30 Menyimak + 40 Membaca) • 100 mnt",
-        passingBandsEn = "Level 1 ≥ 80 • Level 2 ≥ 140",
-        passingBandsId = "Level 1 ≥ 80 • Level 2 ≥ 140",
+        passingBandsEn = "1급 ≥ 80 • 2급 ≥ 140",
+        passingBandsId = "1급 ≥ 80 • 2급 ≥ 140",
         hasTwoPeriods = false,
         officialReferenceNote = "Independent practice simulation in the style of TOPIK I (70 Qs, 100 min, 2× listening playback). Practice estimates are not an official certificate."
     ),
@@ -64,7 +64,7 @@ enum class ExamType(
         fullQuestionSummaryEn = "64 Qs (P1: 30 Listening + 4 Writing 51–54 • P2: 30 Reading) • 150 min",
         fullQuestionSummaryId = "64 Soal (Sesi 1: 30 Menyimak + 4 Menulis 51–54 • Sesi 2: 30 Membaca) • 150 mnt",
         passingBandsEn = "3급 ≥ 120 • 4급 ≥ 150 • 5급 ≥ 190 • 6급 ≥ 230",
-        passingBandsId = "Level 3 ≥ 120 • Level 4 ≥ 150 • Level 5 ≥ 190 • Level 6 ≥ 230",
+        passingBandsId = "3급 ≥ 120 • 4급 ≥ 150 • 5급 ≥ 190 • 6급 ≥ 230",
         hasTwoPeriods = true,
         officialReferenceNote = "Independent 2-period practice simulation in the style of TOPIK II (Period 1 Listening+Writing 51–54, Period 2 Reading). Writing uses local rubric scoring."
     ),
@@ -80,8 +80,8 @@ enum class ExamType(
         standardQuestionSummaryId = "20 Soal (10 Membaca + 10 Menyimak) • 25 mnt",
         fullQuestionSummaryEn = "40 Qs (20 Reading + 20 Listening • 5 pts each) • 50 min",
         fullQuestionSummaryId = "40 Soal (20 Membaca + 20 Menyimak • 5 poin/soal) • 50 mnt",
-        passingBandsEn = "Cutoff ≥ 110 • Competitive ≥ 140",
-        passingBandsId = "Batas Lulus ≥ 110 • Kompetitif ≥ 140",
+        passingBandsEn = "Est. cutoff ≥ 110 • Competitive ≥ 140",
+        passingBandsId = "Perkiraan batas lulus ≥ 110 • Kompetitif ≥ 140",
         hasTwoPeriods = false,
         officialReferenceNote = "Independent workplace UBT practice in the style of EPS-TOPIK (40 Qs, 50 min, Reading then Listening). Independent study material."
     ),
@@ -97,8 +97,8 @@ enum class ExamType(
         standardQuestionSummaryId = "6 Tugas Gaya TOPIK (200 poin) • Waktu Persiapan & Jawab • 20 mnt",
         fullQuestionSummaryEn = "6 TOPIK-style Tasks (200 pts) • Full IBT Timing • 30 min",
         fullQuestionSummaryId = "6 Tugas Gaya TOPIK (200 poin) • Waktu IBT Penuh • 30 mnt",
-        passingBandsEn = "1급 30 • 2급 60 • 3급 90 • 4급 120 • 5급 150 • 6급 170",
-        passingBandsId = "Level 1: 30 • 2: 60 • 3: 90 • 4: 120 • 5: 150 • 6: 170",
+        passingBandsEn = "Est. 1급 ≥ 30 • 2급 ≥ 60 • 3급 ≥ 90 • 4급 ≥ 120 • 5급 ≥ 150 • 6급 ≥ 170",
+        passingBandsId = "Perkiraan 1급 ≥ 30 • 2급 ≥ 60 • 3급 ≥ 90 • 4급 ≥ 120 • 5급 ≥ 150 • 6급 ≥ 170",
         hasTwoPeriods = false,
         officialReferenceNote = "Independent 6-task practice in the style of TOPIK Speaking IBT with voice capture & rubric evaluation. Local practice estimate."
     )

@@ -1,5 +1,7 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.IconLabel
+import androidx.compose.ui.text.style.TextAlign
 import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HeroScrimLight
 import com.armstrang.baeum.ui.theme.HeroScrimDark
@@ -376,7 +378,7 @@ internal fun BeginnerSyllabusHomeCard(
 
         Text(
             text = if (allGraduated) {
-                bText("All 3 Korean Syllabi Mastered! 🎉", "Seluruh 3 Silabus Korea Lulus! 🎉")
+                bText("All 3 Korean Syllabi Mastered!", "Seluruh 3 Silabus Korea Lulus!")
             } else {
                 bText(
                     "Lesson ${nextLesson.number}: ${nextLesson.titleEn}",
@@ -428,19 +430,28 @@ internal fun BeginnerSyllabusHomeCard(
                             HabitPillShape
                         )
                         .tactileClickable(pressedScale = 0.95f) { onOpenTrack(track) }
+                        .defaultMinSize(minHeight = 48.dp)
                         .padding(horizontal = 6.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "${bText(track.shortLabelEn, track.shortLabelId)} $tDone/$tTotal",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 10.sp,
-                            fontWeight = if (isCurrent) FontWeight.ExtraBold else FontWeight.SemiBold
-                        ),
-                        color = if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    // Label and count on separate lines so nothing gets ellipsized on narrow phones.
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = bText(track.shortLabelEn, track.shortLabelId),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 11.sp,
+                                fontWeight = if (isCurrent) FontWeight.ExtraBold else FontWeight.SemiBold
+                            ),
+                            color = if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2
+                        )
+                        Text(
+                            text = "$tDone/$tTotal",
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            color = (if (isCurrent) tAccent else MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = 0.8f)
+                        )
+                    }
                 }
             }
         }

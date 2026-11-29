@@ -122,5 +122,7 @@ data class LearnerReadinessProfile(
     val estimatedPracticeTier: String,
     val leechCount: Int,
     val avgRetrievabilityPercent: Int,
-    val nextRecommendedFocus: String
+    val nextRecommendedFocus: String,
+    val estimatedPracticeTierId: String = estimatedPracticeTier,
+    val nextRecommendedFocusId: String = nextRecommendedFocus
 )

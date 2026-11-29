@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.theme.BaeumIcons
 import com.armstrang.baeum.ui.components.korean
 import com.armstrang.baeum.ui.theme.HeroScrimLight
 import com.armstrang.baeum.ui.theme.HeroScrimDark
@@ -157,6 +158,14 @@ fun HomeDashboardScreen(
         }
     }
 
+    // What the clock says (drives the pill label + greeting), independent of the
+    // theme-driven visual sky: dark mode always paints the night sky.
+    val timeOfDay = when (currentHour) {
+        in 5..10 -> SeoulSkyAtmosphere.MORNING
+        in 11..16 -> SeoulSkyAtmosphere.DAY
+        else -> SeoulSkyAtmosphere.NIGHT
+    }
+
     val (greetingKo, greetingSub) = when {
         currentHour in 5..10 -> "좋은 아침이에요!" to bText(
             "Fresh Seoul morning momentum for Korean.",
@@ -286,7 +295,7 @@ fun HomeDashboardScreen(
                             ),
                             color = eyebrowColor
                         )
-                        val activeSkyLabel = bText(activeSky.labelEn, activeSky.labelId)
+                        val activeSkyLabel = bText(timeOfDay.labelEn, timeOfDay.labelId)
                         Row(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(16.dp))
@@ -298,13 +307,13 @@ fun HomeDashboardScreen(
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
                             Icon(
-                                imageVector = activeSky.icon,
+                                imageVector = timeOfDay.icon,
                                 contentDescription = null,
                                 tint = skyPillContent,
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
-                                text = "${activeSky.labelKo} · $activeSkyLabel",
+                                text = "${timeOfDay.labelKo} · $activeSkyLabel",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = skyPillContent
                             )
@@ -442,7 +451,7 @@ fun HomeDashboardScreen(
             ) {
                 QuickStudioPebble(
                     label = bText("Words", "Kosakata"),
-                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                    icon = BaeumIcons.Words,
                     accent = MaterialTheme.colorScheme.primary,
                     testTag = "shortcut_words",
                     onClick = onOpenVocabulary,
@@ -450,7 +459,7 @@ fun HomeDashboardScreen(
                 )
                 QuickStudioPebble(
                     label = bText("Cards", "Kartu"),
-                    icon = Icons.Filled.Style,
+                    icon = BaeumIcons.Cards,
                     accent = extended.mint,
                     testTag = "shortcut_cards",
                     onClick = onOpenFlashcards,
@@ -458,15 +467,15 @@ fun HomeDashboardScreen(
                 )
                 QuickStudioPebble(
                     label = bText("Quiz", "Kuis"),
-                    icon = Icons.Filled.Psychology,
+                    icon = BaeumIcons.Quiz,
                     accent = extended.gold,
                     testTag = "shortcut_quiz",
                     onClick = onOpenQuizCenter,
                     modifier = Modifier.weight(1f)
                 )
                 QuickStudioPebble(
-                    label = bText("Grammar", "Tata Bhs"),
-                    icon = Icons.Filled.AutoStories,
+                    label = bText("Grammar", "Tata Bahasa"),
+                    icon = BaeumIcons.Grammar,
                     accent = extended.cherryPink,
                     testTag = "shortcut_grammar",
                     onClick = onOpenGrammarStudio,

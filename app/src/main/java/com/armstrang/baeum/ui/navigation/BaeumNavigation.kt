@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.navigation
 
+import com.armstrang.baeum.ui.theme.BaeumIcons
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -199,11 +200,11 @@ internal data class TopLevelTab(
 )
 
 internal val topLevelTabs = listOf(
-    TopLevelTab(BaeumRoutes.HOME, "home", "Home", "Beranda", Icons.Filled.Home, Icons.Outlined.Home),
-    TopLevelTab(BaeumRoutes.LEARN, "learn", "Learn", "Belajar", Icons.AutoMirrored.Filled.MenuBook, Icons.AutoMirrored.Outlined.MenuBook),
-    TopLevelTab(BaeumRoutes.SPEAK, "speak", "Speak", "Bicara", Icons.Filled.Mic, Icons.Outlined.MicNone),
-    TopLevelTab(BaeumRoutes.EXAM, "exam", "Exam", "Ujian", Icons.AutoMirrored.Filled.Assignment, Icons.AutoMirrored.Outlined.Assignment),
-    TopLevelTab(BaeumRoutes.PROGRESS, "progress", "Progress", "Progres", Icons.Filled.BarChart, Icons.Outlined.BarChart)
+    TopLevelTab(BaeumRoutes.HOME, "home", "Home", "Beranda", BaeumIcons.Home, BaeumIcons.HomeOff),
+    TopLevelTab(BaeumRoutes.LEARN, "learn", "Learn", "Belajar", BaeumIcons.Learn, BaeumIcons.LearnOff),
+    TopLevelTab(BaeumRoutes.SPEAK, "speak", "Speak", "Bicara", BaeumIcons.Speak, BaeumIcons.SpeakOff),
+    TopLevelTab(BaeumRoutes.EXAM, "exam", "Exam", "Ujian", BaeumIcons.Exam, BaeumIcons.ExamOff),
+    TopLevelTab(BaeumRoutes.PROGRESS, "progress", "Progress", "Progres", BaeumIcons.Progress, BaeumIcons.ProgressOff)
 )
 
 internal enum class AppRootStage { SPLASH, ONBOARDING, MAIN }

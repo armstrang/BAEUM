@@ -521,22 +521,30 @@ object LearningScoringEngine {
             ((weightedTotal / weightSum) * breadthFactor).roundToInt().coerceIn(0, 100)
         } else 0
 
-        val tier = when {
-            overall >= 85 && mastered >= 80 -> "TOPIK II Advanced Track (5–6급)"
-            overall >= 70 && mastered >= 35 -> "TOPIK II Intermediate Track (3–4급)"
-            overall >= 50 && reviewedCount >= 20 -> "TOPIK I Upper Beginner (2급)"
-            overall >= 20 -> "TOPIK I Foundation (1급)"
-            else -> "Getting Started (Hangul & 1급)"
+        // (EN, ID) pairs so the Progress screen is fully localized.
+        val (tier, tierId) = when {
+            overall >= 85 && mastered >= 80 -> "TOPIK II Advanced Track (5–6급)" to "Jalur TOPIK II Mahir (5–6급)"
+            overall >= 70 && mastered >= 35 -> "TOPIK II Intermediate Track (3–4급)" to "Jalur TOPIK II Menengah (3–4급)"
+            overall >= 50 && reviewedCount >= 20 -> "TOPIK I Upper Beginner (2급)" to "TOPIK I Pemula Atas (2급)"
+            overall >= 20 -> "TOPIK I Foundation (1급)" to "Dasar TOPIK I (1급)"
+            else -> "Getting Started (Hangul & 1급)" to "Baru Mulai (Hangul & 1급)"
         }
 
-        val nextAction = when {
-            reviewedCount == 0 -> "Complete your first Smart Flashcard session to initialize FSRS tracking."
-            leechCount >= 3 -> "Clear $leechCount difficult leech word(s) using Weak Items Quiz."
-            recentQuizzes.isEmpty() -> "Take a Smart Quiz to benchmark active vocabulary recall."
-            recentExams.isEmpty() -> "Try a timed TOPIK I or EPS-TOPIK Mock Exam for baseline scoring."
-            recentSpeaking.isEmpty() -> "Practice a Speaking scenario to activate communication scoring."
-            examScore < quizScore - 15 -> "Focus on timed Mock Exam pacing and Reading/Listening comprehension."
-            else -> "Maintain your daily FSRS reviews and step up to the next TOPIK level."
+        val (nextAction, nextActionId) = when {
+            reviewedCount == 0 -> "Complete your first Smart Flashcard session to initialize FSRS tracking." to
+                "Selesaikan sesi Flashcard Pintar pertamamu untuk mulai melacak hafalan (FSRS)."
+            leechCount >= 3 -> "Clear $leechCount difficult leech word(s) using Weak Items Quiz." to
+                "Taklukkan $leechCount kata sulit lewat Kuis Kata Lemah."
+            recentQuizzes.isEmpty() -> "Take a Smart Quiz to benchmark active vocabulary recall." to
+                "Ikuti Kuis Pintar untuk mengukur ingatan kosakata aktifmu."
+            recentExams.isEmpty() -> "Try a timed TOPIK I or EPS-TOPIK Mock Exam for baseline scoring." to
+                "Coba Simulasi TOPIK I atau EPS-TOPIK berwaktu untuk skor awal."
+            recentSpeaking.isEmpty() -> "Practice a Speaking scenario to activate communication scoring." to
+                "Latih satu skenario Bicara untuk mengaktifkan skor komunikasi."
+            examScore < quizScore - 15 -> "Focus on timed Mock Exam pacing and Reading/Listening comprehension." to
+                "Fokus pada tempo Simulasi Ujian dan pemahaman Membaca/Menyimak."
+            else -> "Maintain your daily FSRS reviews and step up to the next TOPIK level." to
+                "Pertahankan ulasan FSRS harian dan naik ke level TOPIK berikutnya."
         }
 
         return LearnerReadinessProfile(
@@ -548,7 +556,9 @@ object LearningScoringEngine {
             estimatedPracticeTier = tier,
             leechCount = leechCount,
             avgRetrievabilityPercent = avgRetPct,
-            nextRecommendedFocus = nextAction
+            nextRecommendedFocus = nextAction,
+            estimatedPracticeTierId = tierId,
+            nextRecommendedFocusId = nextActionId
         )
     }
 
