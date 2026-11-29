@@ -33,6 +33,14 @@ Perbaikan hasil audit pra-rilis Play Store (`docs/AUDIT_REPORT.md`).
 - Label TalkBack mengikuti bahasa di aplikasi; `values-in/strings.xml`; `locales_config` untuk bahasa per-aplikasi.
 - `ExamSessionController` dipisah dari `BaeumViewModel`.
 
+### Desain premium + optimasi (lanjutan)
+- **Ikon "Hanji Line" buatan sendiri** (28 ikon duotone bermotif Korea) menggantikan ikon Material untuk semua fitur; wadah **Dojang Seal** berbentuk squircle dengan kilau tepi.
+- **AAB 13,9 → 8,4 MB**: font Pretendard di-subset (6,2 → 1,66 MB), banner ke WebP (2,5 MB → 153 KB).
+- Animasi latar & kilau tombol tidak lagi berjalan 60 fps terus-menerus; berhenti saat Hemat Baterai.
+- TTS diinisialisasi setelah app terbuka; pencarian kosakata tidak membebani thread utama.
+- Splash Android 12+ memakai logo 배; `reportFullyDrawn()`.
+- Modul Baseline Profile + Macrobenchmark dan job CI emulator. Lihat `docs/PERF_REPORT.md`.
+
 ### CI
 - Menambah `lintDebug`; GitHub Release & AAB bertanda tangan hanya dibuat dari tag `v*` atau jalan manual.
 
