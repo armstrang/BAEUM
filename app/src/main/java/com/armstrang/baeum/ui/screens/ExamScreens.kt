@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.TtsUnavailableNotice
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -1063,14 +1064,7 @@ fun ActiveExamScreen(
 
                     if (ttsStatus is TtsStatus.Unavailable) {
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = bText(
-                                "Korean TTS voice pack unavailable: ${ttsStatus.reason}",
-                                "Suara TTS Korea tidak tersedia: ${ttsStatus.reason}"
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = extended.cherryPink
-                        )
+                        TtsUnavailableNotice(status = ttsStatus)
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))

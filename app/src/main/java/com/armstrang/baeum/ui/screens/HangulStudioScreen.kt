@@ -1,5 +1,6 @@
 package com.armstrang.baeum.ui.screens
 
+import com.armstrang.baeum.ui.components.TtsUnavailableNotice
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -145,16 +146,7 @@ fun HangulStudioScreen(
 
             if (ttsStatus is TtsStatus.Unavailable) {
                 Spacer(modifier = Modifier.height(8.dp))
-                SeoulCard(
-                    borderColor = extended.gold.copy(alpha = 0.6f),
-                    contentPadding = PaddingValues(12.dp)
-                ) {
-                    Text(
-                        text = ttsStatus.reason,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = extended.gold
-                    )
-                }
+                TtsUnavailableNotice(status = ttsStatus)
             }
 
             Spacer(modifier = Modifier.height(14.dp))

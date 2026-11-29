@@ -24,7 +24,20 @@ sealed interface TtsStatus {
     data object Initializing : TtsStatus
     data object Ready : TtsStatus
     data class Speaking(val text: String) : TtsStatus
-    data class Unavailable(val reason: String) : TtsStatus
+    data class Unavailable(
+        val reason: String,
+        val kind: TtsUnavailableKind = TtsUnavailableKind.PLAYBACK_FAILED
+    ) : TtsStatus
+}
+
+/** Why Korean TTS can't speak; the UI localizes this and offers a fix where possible. */
+enum class TtsUnavailableKind {
+    /** Korean (ko-KR) voice data not installed — very common on budget phones. */
+    MISSING_VOICE,
+    /** No TTS engine on the device at all. */
+    ENGINE_UNAVAILABLE,
+    /** Transient playback error; retrying usually works. */
+    PLAYBACK_FAILED
 }
 
 sealed interface SpeechCaptureState {
@@ -192,7 +205,8 @@ class KoreanAudioController(context: Context) {
                 if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                     pendingSpeakText = null
                     _ttsStatus.value = TtsStatus.Unavailable(
-                        "Korean (ko-KR) voice pack is not installed on this device. Install Korean TTS in Android Settings."
+                        "Korean (ko-KR) voice pack is not installed on this device. Install Korean TTS in Android Settings.",
+                        TtsUnavailableKind.MISSING_VOICE
                     )
                 } else {
                     current.setSpeechRate(speechRate)
@@ -229,7 +243,7 @@ class KoreanAudioController(context: Context) {
                 }
             } else {
                 pendingSpeakText = null
-                _ttsStatus.value = TtsStatus.Unavailable("Text-to-Speech engine unavailable on this device.")
+                _ttsStatus.value = TtsStatus.Unavailable("Text-to-Speech engine unavailable on this device.", TtsUnavailableKind.ENGINE_UNAVAILABLE)
             }
         }
         createdEngine = engine
